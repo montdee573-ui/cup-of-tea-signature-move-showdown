@@ -1,21 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FocusEvent } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, Sparkles } from 'lucide-react';
-import fadeawayArt from '@assets/The_Fadeaway_Basketball_Print_1795888492641.png';
-import fastFeetArt from '@assets/Fast_Feet_Footwork_Showdown_1795888452585.png';
-import ownMoveArt from '@assets/Own_your_move_crown_graphic_1795888411220.png';
-import spinArt from '@assets/Teal_and_Gold_Spin_Move_1795888411221.png';
-import chicagoArt from '@assets/Chicago_Moves_Skyline_Emblem_1795888492641.png';
-import heavyBagArt from '@assets/Cup_of_Tea_Heavy_Bag_Boxer_1795888366220.png';
-import baseballArt from '@assets/Neon_pull-side_baseball_swing_1795888411218.png';
-import pomPomArt from '@assets/Cup_of_Tea__Pom-Pom_Routine_1795888555234.png';
-import crossoverArt from '@assets/The_Crossover_Basketball_in_Motion_1795888492641.png';
-import fourSecondsArt from '@assets/Four_Seconds_Stopwatch_Showdown_1795888452586.png';
-import crownedCupArt from '@assets/Crowned_Cup_of_Tea_1795888555234.png';
-import motionClubArt from '@assets/Motion_Card_Club_Lightning_Trio_1795888492639.png';
-import chestCrownCupMockup from '@assets/Black_T-Shirt_with_Gold_Crown_and_Teacup_Emblem_1795888567327.png';
-import fourSecondsGraphic from '@assets/Name-free_standalone_T-shirt_graphic_1795888452587.png';
-import fastFeetGraphic from '@assets/Name-free_vintage_T-shirt_graphic(1)_1795888452587.png';
+const recoveryArt = import.meta.glob<string>('../../../../attached_assets/*.png', { eager: true, query: '?url', import: 'default' });
+const fadeawayArt = recoveryArt["../../../../attached_assets/The_Fadeaway_Basketball_Print_1795888492641.png"] ?? '';
+const fastFeetArt = recoveryArt["../../../../attached_assets/Fast_Feet_Footwork_Showdown_1795888452585.png"] ?? '';
+const ownMoveArt = recoveryArt["../../../../attached_assets/Own_your_move_crown_graphic_1795888411220.png"] ?? '';
+const spinArt = recoveryArt["../../../../attached_assets/Teal_and_Gold_Spin_Move_1795888411221.png"] ?? '';
+const chicagoArt = recoveryArt["../../../../attached_assets/Chicago_Moves_Skyline_Emblem_1795888492641.png"] ?? '';
+const heavyBagArt = recoveryArt["../../../../attached_assets/Cup_of_Tea_Heavy_Bag_Boxer_1795888366220.png"] ?? '';
+const baseballArt = recoveryArt["../../../../attached_assets/Neon_pull-side_baseball_swing_1795888411218.png"] ?? '';
+const pomPomArt = recoveryArt["../../../../attached_assets/Cup_of_Tea__Pom-Pom_Routine_1795888555234.png"] ?? '';
+const crossoverArt = recoveryArt["../../../../attached_assets/The_Crossover_Basketball_in_Motion_1795888492641.png"] ?? '';
+const fourSecondsArt = recoveryArt["../../../../attached_assets/Four_Seconds_Stopwatch_Showdown_1795888452586.png"] ?? '';
+const crownedCupArt = recoveryArt["../../../../attached_assets/Crowned_Cup_of_Tea_1795888555234.png"] ?? '';
+const motionClubArt = recoveryArt["../../../../attached_assets/Motion_Card_Club_Lightning_Trio_1795888492639.png"] ?? '';
+const chestCrownCupMockup = recoveryArt["../../../../attached_assets/Black_T-Shirt_with_Gold_Crown_and_Teacup_Emblem_1795888567327.png"] ?? '';
+const fourSecondsGraphic = recoveryArt["../../../../attached_assets/Name-free_standalone_T-shirt_graphic_1795888452587.png"] ?? '';
+const fastFeetGraphic = recoveryArt["../../../../attached_assets/Name-free_vintage_T-shirt_graphic(1)_1795888452587.png"] ?? '';
 
 type MoveSlide = {
   title: string;
@@ -126,6 +127,8 @@ export default function MoveMerchCollection() {
   const onBlur = (event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsFocused(false);
   };
+
+  if (slides.some(slide => !slide.art || slide.garmentArt === '' || slide.mockupArt === '') || !motionClubArt) return <section className="move-merch" aria-label="Merchandise recovery"><p>Merchandise artwork is temporarily unavailable. This collection is not available for ordering.</p></section>;
 
   return (
     <section
