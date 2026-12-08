@@ -1,6 +1,8 @@
 name: Publish recovery frontend
 on:
   workflow_dispatch:
+  push:
+    branches: [recovery-independent-hosting]
 permissions:
   contents: read
   pages: write
