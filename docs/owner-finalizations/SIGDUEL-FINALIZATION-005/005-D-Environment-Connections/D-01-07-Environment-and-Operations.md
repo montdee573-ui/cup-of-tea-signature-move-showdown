@@ -1,0 +1,5 @@
+# Environment connections
+Home → optional Stage 1 or direct free Stage 2 → Stage 3 qualification and brackets → awards and permanent archive. Stage 1 connects upload/render/payment/motion archive/share; Stage 2 connects still creator/profile/voting/archive/share; Stage 3 connects qualification/sorting/brackets/judging/scoring/awards.
+Viral Reel processing/storage/presentation; Pro Cards references; C.O.R.E. future assistance; Whop payment verification; Replicate rendering; Printful fulfillment; promotion referral/commission/settlement; character and music systems; notifications.
+Operating states: Development, Preview (no real transactions), Registration, Live, Paused, Closed, Settlement, Archived. Independent stage and campaign controls.
+Hidden owner/staff: Reel Studio, moderation, voting integrity, qualification, brackets, judging/awards, animation/music, promotions, payments/merchandise/commissions, archives and recovery. Preserve original artwork and prior finalizations. Actual connections unverified.
