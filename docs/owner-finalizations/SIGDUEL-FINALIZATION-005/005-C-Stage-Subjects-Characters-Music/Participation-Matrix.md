@@ -1,0 +1,1 @@
+Home, How to Play, creation, archive, Pro Cards, voting, brackets and showdown: all three character groups participate. Merchandise and promotions: Elk Rat and Lil Darrl, Pro Cards optional. My Account: all optional. Help: Lil Darrl, others optional.
