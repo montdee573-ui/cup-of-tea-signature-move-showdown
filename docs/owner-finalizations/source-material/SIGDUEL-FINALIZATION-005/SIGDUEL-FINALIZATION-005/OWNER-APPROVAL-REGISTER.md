@@ -1,0 +1,1 @@
+Owner Dee Mont: Part A approved Dec 13; Parts B, C and D approved Dec 14 2026. Part D includes D-01–18. Approval is specification-level only. Later explicit three-stage correction governs. Prior #001–004 unchanged.

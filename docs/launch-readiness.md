@@ -28,8 +28,7 @@ The current workspace revision has not been republished.
   December 7–16, 2026 is only the initial promoter campaign. Exact May dates and
   stage deadlines remain pending. Final Faceoff, verified official announcement,
   Physical Champion Card and the target of 500 owner-approved professional cards are stated.
-- Three stages use the owner-confirmed names. An unapproved 1,000-like qualification
-  proposal is no longer displayed as the qualification threshold.
+- Three stages follow the December 14 owner-approved specification: Stage 1 motion, Stage 2 free still cards/voting, Stage 3 qualification at 1,000 verified likes and brackets. This replaces the earlier threshold-pending statement; runtime verification remains pending.
 - Managed promoter sign-in is separate from team-studio authentication.
   Primary email verification is checked server-side; client bodies cannot choose identity.
 - Individual application/status/dashboard routes and account pages are connected.
@@ -55,13 +54,13 @@ The current workspace revision has not been republished.
 | Area | Current result | Required before declaring production-ready |
 | --- | --- | --- |
 | Stage 1 — Create & Submit | Existing anonymous submission, professional-move attempts, review and private creator access have passing API regressions | Final integrated participant/browser acceptance on the release revision |
-| Stage 2 — Signature Move Showdown | Existing free exhibition voting remains; official qualification pages are informational | Owner-approved qualification/voter policy, deadlines and official source integration |
-| Stage 3 — Championship Brackets | Existing clearance/correction history works in regressions; bracket pages remain informational | Verified official bracket/qualifier data, advancement rules, final source and owner-approved deadlines |
+| Stage 2 — Signature Move Showdown | Existing free exhibition voting remains; official qualification pages are informational | Per-still-card verified voting implementation; Stage 3 eligibility policy details, deadlines and official source integration |
+| Stage 3 — Championship Brackets | Existing clearance/correction history works in regressions; bracket pages remain informational | 1,000 verified likes, 64-contestant standard (63 matches), verified qualifier data, advancement, judging and owner-approved deadlines |
 | Professional athlete library | Five published cards observed from the live API; 500 is a target, not a completed library | Rights/likeness clearance, generation-cost approval and owner review before scaling |
 | $2 motion cards | Existing Whop purchase, tax validation, refunds and gated generation regressions pass | Verify live-mode configuration, taxes, return flow and an authorized end-to-end payment/generation/refund check; no new real charge was made |
 | Promoter program | New secure individual account paths and owner controls connected; activation remains off | Organization intake approval, work/consent requirements, campaign accounting boundaries/timezone, refund/clawback and payout rules, assisted-sale permissions |
 | Commission reliability | Duplicate-key protection, bounded credits and verified-read reversals exist | Fully automated external-refund reconciliation, payout reconciliation and broader identity/fraud controls; never enable payouts based only on browser referral codes |
-| Merchandise | Existing catalog/mockup code preserved; private mockup screen connected | Printful store-product request currently returns HTTP 401. Restore access; confirm three synced designs/variants, prices, fulfillment/shipping/tax/returns and checkout payment configuration. Physical checkout is not implemented/live |
+| Merchandise | Existing catalog/mockup code preserved; private mockup screen connected | Printful store-product request currently returns HTTP 401. Restore access; confirm #006–007 editions, products, prices, full-set-only shoe rule, variants, fulfillment/shipping/tax/returns and checkout payment configuration. Physical checkout is not implemented/live |
 | Champion award | Award intent stated correctly | Verified winner, final art, printer/shipping consent and fulfillment approval |
 | Email/results | Existing official-result and delivery regressions pass | Confirm production sender/destination, final official result source and permissions. No invitations were sent |
 | Domain/authentication | Existing domain serves the sports app; targeted development account test passes. Read-only production schema check confirms the four promoter tables are absent | Publish applies the development schema; verify production authentication proxy and secure cookies on the custom domain, then complete release-specific production acceptance |

@@ -125,3 +125,7 @@ No email has been sent as part of this plan update.
 
 If any gate is incomplete, keep the campaign in planning and do not represent the
 launch as approved.
+
+## December 14, 2026 specification reconciliation — review proposed
+
+The original launch-plan text above is historical; use [CURRENT-SPECIFICATION](docs/owner-finalizations/CURRENT-SPECIFICATION.md) for later approvals. Stage 1 motion cards; Stage 2 free still-card entry and verified likes; Stage 3 alone evaluates the 1,000-like threshold, sorts qualified cards and runs the 64-contestant standard bracket and Final Showdown. Christmas caps do not carry over to later promotions. February 14, 2027 is a planning target only. Do not infer live readiness.

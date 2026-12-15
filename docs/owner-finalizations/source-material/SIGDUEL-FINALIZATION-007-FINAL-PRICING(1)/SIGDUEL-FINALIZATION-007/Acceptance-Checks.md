@@ -1,0 +1,11 @@
+# Pending implementation checks
+- All eight category buttons open actual product galleries.
+- Both editions and original artwork retained.
+- Approved prices enforced; missing prices block checkout.
+- All three matching styles available only where supplier variants verified.
+- Standalone shoes and incomplete shoe bundles rejected server-side.
+- Complete set supports independent sizes and coordinated artwork.
+- Free design submission does not require payment.
+- Verify payment, fulfillment, tracking, refunds and eligible commissions.
+- Verify artwork rights and print readiness, supplier costs and availability.
+- Production readiness verification required; retail and set prices already owner-approved.

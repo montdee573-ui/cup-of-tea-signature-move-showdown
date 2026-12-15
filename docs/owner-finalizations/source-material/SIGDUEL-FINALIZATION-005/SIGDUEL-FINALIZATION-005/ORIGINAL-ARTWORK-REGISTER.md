@@ -1,0 +1,1 @@
+Original SigDuel artwork, card templates, Elk Rat, Lil Darrl profile, Mike Tyson Pro Card and original music: preserve unchanged; source assets not included or recovered in this package. No substitute images generated.

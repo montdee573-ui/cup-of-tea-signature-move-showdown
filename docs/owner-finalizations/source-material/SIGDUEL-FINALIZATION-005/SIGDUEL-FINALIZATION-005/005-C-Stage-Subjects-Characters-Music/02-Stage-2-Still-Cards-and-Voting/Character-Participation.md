@@ -1,0 +1,1 @@
+Elk Rat musical performances and voting reactions; Lil Darrl introductions and voting announcements; Pro Cards still references and animated communication; future C.O.R.E. still recognition/comparison.

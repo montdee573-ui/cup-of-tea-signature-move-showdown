@@ -1,0 +1,2 @@
+# Approval and recovery
+Parts A–D owner-approved at specification level December 14, 2026. Original Part C reportedly 17 files; Part D 47 files plus six package-level master documents; full original package reportedly 87 files. These counts are historical reports, not verified inventories. Recover exact D-01–D-18, all original generator, camera, recognition, legal, navigation and stage files. Preserve original artwork, music and email database separately. Reconcile with #001–004 and #006 without changing their approvals. No implementation or testing certified.

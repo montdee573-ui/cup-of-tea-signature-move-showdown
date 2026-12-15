@@ -1,0 +1,1 @@
+42 virtual operations: 16 motion, 12 still, 14 championship. See individual inventories. Shared engine: subject recognition, tracking, framing, background processing, lighting, effects, templates, quality verification.

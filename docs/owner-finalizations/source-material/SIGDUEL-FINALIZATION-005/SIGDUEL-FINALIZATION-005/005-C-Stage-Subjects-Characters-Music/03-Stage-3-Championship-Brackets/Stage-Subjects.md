@@ -1,0 +1,1 @@
+1,000-like still entries, qualified sorting, sports/categories/divisions, Original Move, Pro Recreation, Merch Design, special event brackets, 64-entry standard, head-to-head, judging, advancement, Final Showdown, awards/archive.

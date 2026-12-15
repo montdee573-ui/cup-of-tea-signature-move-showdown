@@ -1,0 +1,192 @@
+[
+  {
+    "archive": "SIGDUEL-FINALIZATION-001.zip",
+    "sha256": "7f56712a2c78651f10948a788c5631aeea911970de4992ba58eae00d0b9e1cf0",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-001/SIGDUEL-001-Approved-Contest-Expansion.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-002.zip",
+    "sha256": "ec75cf0e3008b7fdfba0f658bbdaf42506e75c249a977321c91ed790e487f64a",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-002/SIGDUEL-002-Championship-Bracket-Operations.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-003.zip",
+    "sha256": "0a633c8dcbc0668c20000859e8e2071ac038aed88955f5420295bc493d479a92",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-003/SIGDUEL-003-Championship-Judging-Scoring-Awards.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-004.zip",
+    "sha256": "4736c1240080a220d24925f82a434b329d42ebc1e8a3ee0fdf8216433d4b7217",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-004/SIGDUEL-004-Contest-Promotion-Commission-System.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-005.zip",
+    "sha256": "9a7f81965ae2733b8e9e4209f9519038a55857ab2a368b32f2c2dd7d12d23a46",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-005/005-A-Contest-Navigation/Character-Navigation.md",
+      "SIGDUEL-FINALIZATION-005/005-A-Contest-Navigation/Contestant-Journey.md",
+      "SIGDUEL-FINALIZATION-005/005-A-Contest-Navigation/Navigation.md",
+      "SIGDUEL-FINALIZATION-005/005-A-Contest-Navigation/Roles.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/01-Home.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/02-How-to-Play.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/03-Create-a-Card.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/04-Viral-Reel-Archive.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/05-Pro-Athlete-Cards.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/06-Vote.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/07-Championship-Brackets.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/08-Final-Showdown.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/09-Merchandise.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/10-Promotional-Opportunities.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/11-My-Account.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/12-Help-and-Rules.md",
+      "SIGDUEL-FINALIZATION-005/005-B-Interactive-Environments/13-Hidden-Owner-Staff.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/01-Stage-1-Motion-Cards/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/01-Stage-1-Motion-Cards/Music-and-Animation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/01-Stage-1-Motion-Cards/Stage-Subjects.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/02-Stage-2-Still-Cards-and-Voting/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/02-Stage-2-Still-Cards-and-Voting/Music-and-Animation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/02-Stage-2-Still-Cards-and-Voting/Stage-Subjects.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/03-Stage-3-Championship-Brackets/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/03-Stage-3-Championship-Brackets/Music-and-Animation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/03-Stage-3-Championship-Brackets/Stage-Subjects.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/04-Original-Character-References/CORE/REFERENCE.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/04-Original-Character-References/Elk-Rat/REFERENCE.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/04-Original-Character-References/Lil-Darrl/REFERENCE.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/04-Original-Character-References/Pro-Athlete-Cards/REFERENCE.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/05-Original-Music/Animation-Synchronization.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/05-Original-Music/Music-Preservation.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/OWNER-APPROVAL-REGISTER.md",
+      "SIGDUEL-FINALIZATION-005/005-C-Stage-Subjects-Characters-Music/Participation-Matrix.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-01-07-Environment-and-Operations.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Automatic-Shot-Selection.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/CORE-Integration.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Camera-Angles.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Camera-Inventory.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Card-Design.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Output-Specification.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Production-Sequence.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/001-Motion-Card-Generator/Visual-Effects.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Automatic-Shot-Selection.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/CORE-Integration.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Camera-Angles.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Camera-Inventory.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Card-Design.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Output-Specification.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Production-Sequence.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/002-Still-Card-Generator/Visual-Effects.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Automatic-Shot-Selection.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/CORE-Integration.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Camera-Angles.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Camera-Inventory.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Card-Design.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Character-Participation.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Output-Specification.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Production-Sequence.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/003-Championship-Card-Generator/Visual-Effects.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/MASTER-CAMERA-REGISTER.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-08-10-Card-Generators/Shared-Camera-Engine/Subject-Recognition.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-11-12-Athlete-and-Character-Recognition.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/01-Official-Contest-Rules.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/02-Contestant-Terms-and-Conditions.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/03-Content-Ownership-and-Consent.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/04-Professional-Athlete-Rights.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/05-AI-Card-Generator-Policy.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/06-Merchandise-and-Design-Rights.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/07-Youth-and-Guardian-Protection.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/08-Promotion-and-Employment-Compliance.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/09-Payment-and-Refund-Policy.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/10-Privacy-and-Data-Protection.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/11-Judging-Disputes-and-Appeals.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/12-Copyright-and-Takedown-Policy.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/13-Music-and-Character-Rights.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-13-Legal-and-Compliance/14-Legal-Approval-Register.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-14-Temporary-Licensing.md",
+      "SIGDUEL-FINALIZATION-005/005-D-Environment-Connections/D-15-18-Seasonal-Promotions.md",
+      "SIGDUEL-FINALIZATION-005/IMPLEMENTATION-STATUS.md",
+      "SIGDUEL-FINALIZATION-005/MASTER-CONTEST-STAGE-REGISTER.md",
+      "SIGDUEL-FINALIZATION-005/ORIGINAL-ARTWORK-REGISTER.md",
+      "SIGDUEL-FINALIZATION-005/OWNER-APPROVAL-REGISTER.md",
+      "SIGDUEL-FINALIZATION-005/README.md",
+      "SIGDUEL-FINALIZATION-005/SYSTEM-CONNECTION-REGISTER.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-005-UPDATED.zip",
+    "sha256": "6f86136ebd924e8c3a72d130b00cc3d43d4663d5dd9ed543ac2908a919394358",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-005-RECOVERED/README.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-B/Application-system.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-A/Navigation-and-user-flow.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-D/Legal-and-licensing.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-D/Camera-and-recognition.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-D/Seasonal-promotions.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-D/Approval-and-recovery.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-D/Generator-register.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-C/Stage-operations.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-C/Characters-music-animation.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Employment-and-Promotion/Christmas-2026/Agreement-reference.md",
+      "SIGDUEL-FINALIZATION-005-RECOVERED/Part-C/Pro-Athlete-Card-and-Bracket-Supplement.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-006-FINAL-PRICING(1).zip",
+    "sha256": "5b0cf4e6be21574e809cbbead3e0df9a4eadf4fbc51d5a2d926e333010ba8916",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-006/README.md",
+      "SIGDUEL-FINALIZATION-006/Supplement-A-Dual-Merchandise-Editions/README.md",
+      "SIGDUEL-FINALIZATION-006/Supplement-B-Matching-Merchandise/README.md",
+      "SIGDUEL-FINALIZATION-006/Supplement-C-Individual-Retail-Pricing.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": [
+      "SIGDUEL-FINALIZATION-006/Supplement-A-Dual-Merchandise-Editions/Collection-Edition/Original-Collection-Board.png",
+      "SIGDUEL-FINALIZATION-006/Supplement-A-Dual-Merchandise-Editions/Gold-Edition/Approved-Gold-Board.png",
+      "SIGDUEL-FINALIZATION-006/Supplement-B-Matching-Merchandise/Approved-Matching-Sets.png",
+      "SIGDUEL-FINALIZATION-006/Supplement-B-Matching-Merchandise/Garment-Templates-Reference.png",
+      "SIGDUEL-FINALIZATION-006/Supplement-B-Matching-Merchandise/Original-Shirt-Artwork-Reference.png",
+      "SIGDUEL-FINALIZATION-006/artwork/01-Gold-Edition.png",
+      "SIGDUEL-FINALIZATION-006/artwork/02-Approved-Design-Options.png",
+      "SIGDUEL-FINALIZATION-006/artwork/03-Blank-Templates.png",
+      "SIGDUEL-FINALIZATION-006/artwork/04-Shoes-Hoodies.png"
+    ]
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-007-FINAL-PRICING(1).zip",
+    "sha256": "f2a8c40f800b053a05e69a4ece1b4d4922e320083933cb3171f54cc075fead28",
+    "text_files": [
+      "SIGDUEL-FINALIZATION-007/Acceptance-Checks.md",
+      "SIGDUEL-FINALIZATION-007/Matching-Sets.md",
+      "SIGDUEL-FINALIZATION-007/Pricing.md",
+      "SIGDUEL-FINALIZATION-007/Printful-Publishing.md",
+      "SIGDUEL-FINALIZATION-007/README.md",
+      "SIGDUEL-FINALIZATION-007/Storefront.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  },
+  {
+    "archive": "SIGDUEL-FINALIZATION-008-APPROVED.zip",
+    "sha256": "a607b2806927a45afbeb1fda9a582ba0adcad3cdeeea76bf599ee75c20ce3c66",
+    "text_files": [
+      "SIGDUEL-008/008-Library-Specification.md",
+      "SIGDUEL-008/008-Move-Catalog.csv",
+      "SIGDUEL-008/README.md",
+      "SIGDUEL-008/OWNER-APPROVAL.md"
+    ],
+    "nontext_files_preserved_in_original_archive_not_in_patch": []
+  }
+]

@@ -1,0 +1,1 @@
+See Part D D-01-07 and D-08-10. All integrations are specification requirements, not verified live connections. Whop, Replicate, Printful, Viral Reel, Pro Cards, C.O.R.E., promotion, characters, music and notifications.

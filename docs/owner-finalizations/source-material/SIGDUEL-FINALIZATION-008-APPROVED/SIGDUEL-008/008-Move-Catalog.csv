@@ -1,0 +1,336 @@
+﻿Card ID,Library,Subject,Category,Move,Status
+AN-000001,Animal,Pit Bull-type dog,Animal movement,Sprint,Candidate; media not generated
+AN-000002,Animal,Pit Bull-type dog,Animal movement,Power jump,Candidate; media not generated
+AN-000003,Animal,Pit Bull-type dog,Animal movement,Agility turn,Candidate; media not generated
+AN-000004,Animal,Pit Bull-type dog,Animal movement,Play bow,Candidate; media not generated
+AN-000005,Animal,Rottweiler,Animal movement,Trot,Candidate; media not generated
+AN-000006,Animal,Rottweiler,Animal movement,Power stance,Candidate; media not generated
+AN-000007,Animal,Rottweiler,Animal movement,Agility turn,Candidate; media not generated
+AN-000008,Animal,Rottweiler,Animal movement,Play bow,Candidate; media not generated
+AN-000009,Animal,German Shepherd,Animal movement,Obstacle jump,Candidate; media not generated
+AN-000010,Animal,German Shepherd,Animal movement,Trot,Candidate; media not generated
+AN-000011,Animal,German Shepherd,Animal movement,Quick turn,Candidate; media not generated
+AN-000012,Animal,Labrador Retriever,Animal movement,Retrieve,Candidate; media not generated
+AN-000013,Animal,Labrador Retriever,Animal movement,Swim,Candidate; media not generated
+AN-000014,Animal,Labrador Retriever,Animal movement,Tail wag,Candidate; media not generated
+AN-000015,Animal,Golden Retriever,Animal movement,Retrieve,Candidate; media not generated
+AN-000016,Animal,Golden Retriever,Animal movement,Bound,Candidate; media not generated
+AN-000017,Animal,Golden Retriever,Animal movement,Swim,Candidate; media not generated
+AN-000018,Animal,Border Collie,Animal movement,Herding crouch,Candidate; media not generated
+AN-000019,Animal,Border Collie,Animal movement,Quick pivot,Candidate; media not generated
+AN-000020,Animal,Border Collie,Animal movement,Sprint,Candidate; media not generated
+AN-000021,Animal,Poodle,Animal movement,Prance,Candidate; media not generated
+AN-000022,Animal,Poodle,Animal movement,Jump,Candidate; media not generated
+AN-000023,Animal,Poodle,Animal movement,Spin,Candidate; media not generated
+AN-000024,Animal,Husky,Animal movement,Trot,Candidate; media not generated
+AN-000025,Animal,Husky,Animal movement,Bound,Candidate; media not generated
+AN-000026,Animal,Husky,Animal movement,Stretch,Candidate; media not generated
+AN-000027,Animal,Beagle,Animal movement,Scent trail,Candidate; media not generated
+AN-000028,Animal,Beagle,Animal movement,Trot,Candidate; media not generated
+AN-000029,Animal,Beagle,Animal movement,Head tilt,Candidate; media not generated
+AN-000030,Animal,Boxer,Animal movement,Play bow,Candidate; media not generated
+AN-000031,Animal,Boxer,Animal movement,Bounce,Candidate; media not generated
+AN-000032,Animal,Boxer,Animal movement,Pivot,Candidate; media not generated
+AN-000033,Animal,Doberman,Animal movement,Sprint,Candidate; media not generated
+AN-000034,Animal,Doberman,Animal movement,Trot,Candidate; media not generated
+AN-000035,Animal,Doberman,Animal movement,Alert stance,Candidate; media not generated
+AN-000036,Animal,Chihuahua,Animal movement,Quick step,Candidate; media not generated
+AN-000037,Animal,Chihuahua,Animal movement,Head tilt,Candidate; media not generated
+AN-000038,Animal,Chihuahua,Animal movement,Stretch,Candidate; media not generated
+AN-000039,Animal,Dachshund,Animal movement,Dig,Candidate; media not generated
+AN-000040,Animal,Dachshund,Animal movement,Trot,Candidate; media not generated
+AN-000041,Animal,Dachshund,Animal movement,Scent trail,Candidate; media not generated
+AN-000042,Animal,Bulldog,Animal movement,Waddle,Candidate; media not generated
+AN-000043,Animal,Bulldog,Animal movement,Stretch,Candidate; media not generated
+AN-000044,Animal,Bulldog,Animal movement,Head tilt,Candidate; media not generated
+AN-000045,Animal,Domestic cat,Animal movement,Pounce,Candidate; media not generated
+AN-000046,Animal,Domestic cat,Animal movement,Balance walk,Candidate; media not generated
+AN-000047,Animal,Domestic cat,Animal movement,Stretch,Candidate; media not generated
+AN-000048,Animal,Domestic cat,Animal movement,Tail flick,Candidate; media not generated
+AN-000049,Animal,Domestic cat,Animal movement,Climb,Candidate; media not generated
+AN-000050,Animal,Rat,Animal movement,Quick dash,Candidate; media not generated
+AN-000051,Animal,Rat,Animal movement,Climb,Candidate; media not generated
+AN-000052,Animal,Rat,Animal movement,Groom,Candidate; media not generated
+AN-000053,Animal,Rat,Animal movement,Balance,Candidate; media not generated
+AN-000054,Animal,Mouse,Animal movement,Scurry,Candidate; media not generated
+AN-000055,Animal,Mouse,Animal movement,Climb,Candidate; media not generated
+AN-000056,Animal,Mouse,Animal movement,Groom,Candidate; media not generated
+AN-000057,Animal,Squirrel,Animal movement,Tree leap,Candidate; media not generated
+AN-000058,Animal,Squirrel,Animal movement,Acrobatic landing,Candidate; media not generated
+AN-000059,Animal,Squirrel,Animal movement,Climb,Candidate; media not generated
+AN-000060,Animal,Squirrel,Animal movement,Tail flick,Candidate; media not generated
+AN-000061,Animal,Rabbit,Animal movement,Rapid hop,Candidate; media not generated
+AN-000062,Animal,Rabbit,Animal movement,Binky,Candidate; media not generated
+AN-000063,Animal,Rabbit,Animal movement,Ear swivel,Candidate; media not generated
+AN-000064,Animal,Hamster,Animal movement,Burrow,Candidate; media not generated
+AN-000065,Animal,Hamster,Animal movement,Groom,Candidate; media not generated
+AN-000066,Animal,Hamster,Animal movement,Scurry,Candidate; media not generated
+AN-000067,Animal,Guinea pig,Animal movement,Popcorn jump,Candidate; media not generated
+AN-000068,Animal,Guinea pig,Animal movement,Scurry,Candidate; media not generated
+AN-000069,Animal,Horse,Animal movement,Gallop,Candidate; media not generated
+AN-000070,Animal,Horse,Animal movement,Canter,Candidate; media not generated
+AN-000071,Animal,Horse,Animal movement,Trot,Candidate; media not generated
+AN-000072,Animal,Horse,Animal movement,High step,Candidate; media not generated
+AN-000073,Animal,Donkey,Animal movement,Trot,Candidate; media not generated
+AN-000074,Animal,Donkey,Animal movement,Ear swivel,Candidate; media not generated
+AN-000075,Animal,Goat,Animal movement,Rock climb,Candidate; media not generated
+AN-000076,Animal,Goat,Animal movement,Hop,Candidate; media not generated
+AN-000077,Animal,Goat,Animal movement,Balance,Candidate; media not generated
+AN-000078,Animal,Sheep,Animal movement,Bound,Candidate; media not generated
+AN-000079,Animal,Sheep,Animal movement,Trot,Candidate; media not generated
+AN-000080,Animal,Cow,Animal movement,Trot,Candidate; media not generated
+AN-000081,Animal,Cow,Animal movement,Tail swish,Candidate; media not generated
+AN-000082,Animal,Pig,Animal movement,Root,Candidate; media not generated
+AN-000083,Animal,Pig,Animal movement,Trot,Candidate; media not generated
+AN-000084,Animal,Deer,Animal movement,Bound,Candidate; media not generated
+AN-000085,Animal,Deer,Animal movement,Leap,Candidate; media not generated
+AN-000086,Animal,Deer,Animal movement,Ear swivel,Candidate; media not generated
+AN-000087,Animal,Elk,Animal movement,Trot,Candidate; media not generated
+AN-000088,Animal,Elk,Animal movement,Bound,Candidate; media not generated
+AN-000089,Animal,Moose,Animal movement,Wade,Candidate; media not generated
+AN-000090,Animal,Moose,Animal movement,Trot,Candidate; media not generated
+AN-000091,Animal,Cheetah,Animal movement,Sprint,Candidate; media not generated
+AN-000092,Animal,Cheetah,Animal movement,Rapid turn,Candidate; media not generated
+AN-000093,Animal,Lion,Animal movement,Stalk,Candidate; media not generated
+AN-000094,Animal,Lion,Animal movement,Stretch,Candidate; media not generated
+AN-000095,Animal,Lion,Animal movement,Pounce,Candidate; media not generated
+AN-000096,Animal,Tiger,Animal movement,Stalk,Candidate; media not generated
+AN-000097,Animal,Tiger,Animal movement,Swim,Candidate; media not generated
+AN-000098,Animal,Tiger,Animal movement,Pounce,Candidate; media not generated
+AN-000099,Animal,Leopard,Animal movement,Tree climb,Candidate; media not generated
+AN-000100,Animal,Leopard,Animal movement,Leap,Candidate; media not generated
+AN-000101,Animal,Jaguar,Animal movement,Swim,Candidate; media not generated
+AN-000102,Animal,Jaguar,Animal movement,Climb,Candidate; media not generated
+AN-000103,Animal,Wolf,Animal movement,Trot,Candidate; media not generated
+AN-000104,Animal,Wolf,Animal movement,Lope,Candidate; media not generated
+AN-000105,Animal,Fox,Animal movement,Snow pounce,Candidate; media not generated
+AN-000106,Animal,Fox,Animal movement,Trot,Candidate; media not generated
+AN-000107,Animal,Bear,Animal movement,Upright stance,Candidate; media not generated
+AN-000108,Animal,Bear,Animal movement,Walk,Candidate; media not generated
+AN-000109,Animal,Bear,Animal movement,Swim,Candidate; media not generated
+AN-000110,Animal,Panda,Animal movement,Roll,Candidate; media not generated
+AN-000111,Animal,Panda,Animal movement,Climb,Candidate; media not generated
+AN-000112,Animal,Gorilla,Animal movement,Chest beat,Candidate; media not generated
+AN-000113,Animal,Gorilla,Animal movement,Knuckle walk,Candidate; media not generated
+AN-000114,Animal,Chimpanzee,Animal movement,Swing,Candidate; media not generated
+AN-000115,Animal,Chimpanzee,Animal movement,Climb,Candidate; media not generated
+AN-000116,Animal,Orangutan,Animal movement,Branch swing,Candidate; media not generated
+AN-000117,Animal,Orangutan,Animal movement,Reach,Candidate; media not generated
+AN-000118,Animal,Gibbon,Animal movement,Brachiation,Candidate; media not generated
+AN-000119,Animal,Gibbon,Animal movement,Leap,Candidate; media not generated
+AN-000120,Animal,Kangaroo,Animal movement,Power hop,Candidate; media not generated
+AN-000121,Animal,Kangaroo,Animal movement,Balance,Candidate; media not generated
+AN-000122,Animal,Koala,Animal movement,Tree climb,Candidate; media not generated
+AN-000123,Animal,Koala,Animal movement,Reach,Candidate; media not generated
+AN-000124,Animal,Sloth,Animal movement,Slow climb,Candidate; media not generated
+AN-000125,Animal,Sloth,Animal movement,Hang,Candidate; media not generated
+AN-000126,Animal,Elephant,Animal movement,Trunk reach,Candidate; media not generated
+AN-000127,Animal,Elephant,Animal movement,Walk,Candidate; media not generated
+AN-000128,Animal,Giraffe,Animal movement,Long stride,Candidate; media not generated
+AN-000129,Animal,Giraffe,Animal movement,Neck reach,Candidate; media not generated
+AN-000130,Animal,Zebra,Animal movement,Gallop,Candidate; media not generated
+AN-000131,Animal,Zebra,Animal movement,Trot,Candidate; media not generated
+AN-000132,Animal,Rhinoceros,Animal movement,Walk,Candidate; media not generated
+AN-000133,Animal,Rhinoceros,Animal movement,Trot,Candidate; media not generated
+AN-000134,Animal,Hippopotamus,Animal movement,Water walk,Candidate; media not generated
+AN-000135,Animal,Hippopotamus,Animal movement,Surface rise,Candidate; media not generated
+AN-000136,Animal,Otter,Animal movement,Float,Candidate; media not generated
+AN-000137,Animal,Otter,Animal movement,Roll,Candidate; media not generated
+AN-000138,Animal,Otter,Animal movement,Swim,Candidate; media not generated
+AN-000139,Animal,Beaver,Animal movement,Tail slap,Candidate; media not generated
+AN-000140,Animal,Beaver,Animal movement,Swim,Candidate; media not generated
+AN-000141,Animal,Raccoon,Animal movement,Climb,Candidate; media not generated
+AN-000142,Animal,Raccoon,Animal movement,Reach,Candidate; media not generated
+AN-000143,Animal,Meerkat,Animal movement,Sentinel stance,Candidate; media not generated
+AN-000144,Animal,Meerkat,Animal movement,Dig,Candidate; media not generated
+AN-000145,Animal,Skunk,Animal movement,Walk,Candidate; media not generated
+AN-000146,Animal,Skunk,Animal movement,Tail raise,Candidate; media not generated
+AN-000147,Animal,Hedgehog,Animal movement,Curl,Candidate; media not generated
+AN-000148,Animal,Hedgehog,Animal movement,Scurry,Candidate; media not generated
+AN-000149,Animal,Armadillo,Animal movement,Dig,Candidate; media not generated
+AN-000150,Animal,Armadillo,Animal movement,Walk,Candidate; media not generated
+AN-000151,Animal,Bat,Animal movement,Flight turn,Candidate; media not generated
+AN-000152,Animal,Bat,Animal movement,Hang,Candidate; media not generated
+AN-000153,Animal,Eagle,Animal movement,Soar,Candidate; media not generated
+AN-000154,Animal,Eagle,Animal movement,Dive,Candidate; media not generated
+AN-000155,Animal,Eagle,Animal movement,Wing spread,Candidate; media not generated
+AN-000156,Animal,Hawk,Animal movement,Glide,Candidate; media not generated
+AN-000157,Animal,Hawk,Animal movement,Bank,Candidate; media not generated
+AN-000158,Animal,Owl,Animal movement,Head turn,Candidate; media not generated
+AN-000159,Animal,Owl,Animal movement,Silent glide,Candidate; media not generated
+AN-000160,Animal,Falcon,Animal movement,Dive,Candidate; media not generated
+AN-000161,Animal,Falcon,Animal movement,Bank,Candidate; media not generated
+AN-000162,Animal,Peacock,Animal movement,Feather display,Candidate; media not generated
+AN-000163,Animal,Peacock,Animal movement,Strut,Candidate; media not generated
+AN-000164,Animal,Penguin,Animal movement,Waddle,Candidate; media not generated
+AN-000165,Animal,Penguin,Animal movement,Belly slide,Candidate; media not generated
+AN-000166,Animal,Penguin,Animal movement,Swim,Candidate; media not generated
+AN-000167,Animal,Ostrich,Animal movement,Sprint,Candidate; media not generated
+AN-000168,Animal,Ostrich,Animal movement,Stride,Candidate; media not generated
+AN-000169,Animal,Flamingo,Animal movement,One-leg balance,Candidate; media not generated
+AN-000170,Animal,Flamingo,Animal movement,Wing spread,Candidate; media not generated
+AN-000171,Animal,Duck,Animal movement,Paddle,Candidate; media not generated
+AN-000172,Animal,Duck,Animal movement,Waddle,Candidate; media not generated
+AN-000173,Animal,Goose,Animal movement,Wing flap,Candidate; media not generated
+AN-000174,Animal,Goose,Animal movement,Walk,Candidate; media not generated
+AN-000175,Animal,Swan,Animal movement,Glide,Candidate; media not generated
+AN-000176,Animal,Swan,Animal movement,Wing spread,Candidate; media not generated
+AN-000177,Animal,Parrot,Animal movement,Climb,Candidate; media not generated
+AN-000178,Animal,Parrot,Animal movement,Head bob,Candidate; media not generated
+AN-000179,Animal,Hummingbird,Animal movement,Hover,Candidate; media not generated
+AN-000180,Animal,Hummingbird,Animal movement,Backward flight,Candidate; media not generated
+AN-000181,Animal,Woodpecker,Animal movement,Peck,Candidate; media not generated
+AN-000182,Animal,Woodpecker,Animal movement,Climb,Candidate; media not generated
+AN-000183,Animal,Crow,Animal movement,Hop,Candidate; media not generated
+AN-000184,Animal,Crow,Animal movement,Glide,Candidate; media not generated
+AN-000185,Animal,Pigeon,Animal movement,Head bob,Candidate; media not generated
+AN-000186,Animal,Pigeon,Animal movement,Flight turn,Candidate; media not generated
+AN-000187,Animal,Crane,Animal movement,Display dance,Candidate; media not generated
+AN-000188,Animal,Crane,Animal movement,Stride,Candidate; media not generated
+AN-000189,Animal,Dolphin,Animal movement,Water leap,Candidate; media not generated
+AN-000190,Animal,Dolphin,Animal movement,Spin,Candidate; media not generated
+AN-000191,Animal,Dolphin,Animal movement,Tail slap,Candidate; media not generated
+AN-000192,Animal,Orca,Animal movement,Breach,Candidate; media not generated
+AN-000193,Animal,Orca,Animal movement,Tail slap,Candidate; media not generated
+AN-000194,Animal,Humpback whale,Animal movement,Breach,Candidate; media not generated
+AN-000195,Animal,Humpback whale,Animal movement,Flipper slap,Candidate; media not generated
+AN-000196,Animal,Seal,Animal movement,Roll,Candidate; media not generated
+AN-000197,Animal,Seal,Animal movement,Swim,Candidate; media not generated
+AN-000198,Animal,Sea lion,Animal movement,Flipper walk,Candidate; media not generated
+AN-000199,Animal,Sea lion,Animal movement,Swim,Candidate; media not generated
+AN-000200,Animal,Shark,Animal movement,Glide,Candidate; media not generated
+AN-000201,Animal,Shark,Animal movement,Bank,Candidate; media not generated
+AN-000202,Animal,Manta ray,Animal movement,Wing-like glide,Candidate; media not generated
+AN-000203,Animal,Manta ray,Animal movement,Roll,Candidate; media not generated
+AN-000204,Animal,Octopus,Animal movement,Arm reach,Candidate; media not generated
+AN-000205,Animal,Octopus,Animal movement,Jet swim,Candidate; media not generated
+AN-000206,Animal,Squid,Animal movement,Jet swim,Candidate; media not generated
+AN-000207,Animal,Squid,Animal movement,Fin wave,Candidate; media not generated
+AN-000208,Animal,Crab,Animal movement,Sideways walk,Candidate; media not generated
+AN-000209,Animal,Crab,Animal movement,Claw display,Candidate; media not generated
+AN-000210,Animal,Lobster,Animal movement,Tail flip,Candidate; media not generated
+AN-000211,Animal,Lobster,Animal movement,Walk,Candidate; media not generated
+AN-000212,Animal,Sea turtle,Animal movement,Flipper stroke,Candidate; media not generated
+AN-000213,Animal,Sea turtle,Animal movement,Glide,Candidate; media not generated
+AN-000214,Animal,Tortoise,Animal movement,Slow walk,Candidate; media not generated
+AN-000215,Animal,Tortoise,Animal movement,Neck reach,Candidate; media not generated
+AN-000216,Animal,Crocodile,Animal movement,Swim,Candidate; media not generated
+AN-000217,Animal,Crocodile,Animal movement,Tail sweep,Candidate; media not generated
+AN-000218,Animal,Iguana,Animal movement,Head bob,Candidate; media not generated
+AN-000219,Animal,Iguana,Animal movement,Climb,Candidate; media not generated
+AN-000220,Animal,Gecko,Animal movement,Wall climb,Candidate; media not generated
+AN-000221,Animal,Gecko,Animal movement,Quick dash,Candidate; media not generated
+AN-000222,Animal,Chameleon,Animal movement,Slow reach,Candidate; media not generated
+AN-000223,Animal,Chameleon,Animal movement,Tongue extension,Candidate; media not generated
+AN-000224,Animal,Cobra,Animal movement,Hood display,Candidate; media not generated
+AN-000225,Animal,Cobra,Animal movement,Sway,Candidate; media not generated
+AN-000226,Animal,Python,Animal movement,Slither,Candidate; media not generated
+AN-000227,Animal,Python,Animal movement,Coil,Candidate; media not generated
+AN-000228,Animal,Frog,Animal movement,Hop,Candidate; media not generated
+AN-000229,Animal,Frog,Animal movement,Swim,Candidate; media not generated
+AN-000230,Animal,Salamander,Animal movement,Crawl,Candidate; media not generated
+AN-000231,Animal,Salamander,Animal movement,Swim,Candidate; media not generated
+AN-000232,Animal,Butterfly,Animal movement,Flutter,Candidate; media not generated
+AN-000233,Animal,Butterfly,Animal movement,Glide,Candidate; media not generated
+AN-000234,Animal,Dragonfly,Animal movement,Hover,Candidate; media not generated
+AN-000235,Animal,Dragonfly,Animal movement,Flight turn,Candidate; media not generated
+AN-000236,Animal,Bee,Animal movement,Hover,Candidate; media not generated
+AN-000237,Animal,Bee,Animal movement,Waggle dance,Candidate; media not generated
+AN-000238,Animal,Ant,Animal movement,Carry,Candidate; media not generated
+AN-000239,Animal,Ant,Animal movement,Trail walk,Candidate; media not generated
+AN-000240,Animal,Grasshopper,Animal movement,Leap,Candidate; media not generated
+AN-000241,Animal,Grasshopper,Animal movement,Climb,Candidate; media not generated
+AN-000242,Animal,Praying mantis,Animal movement,Sway,Candidate; media not generated
+AN-000243,Animal,Praying mantis,Animal movement,Reach,Candidate; media not generated
+AN-000244,Animal,Spider,Animal movement,Web walk,Candidate; media not generated
+AN-000245,Animal,Spider,Animal movement,Climb,Candidate; media not generated
+AN-000246,Animal,Snail,Animal movement,Glide,Candidate; media not generated
+AN-000247,Animal,Snail,Animal movement,Antenna reach,Candidate; media not generated
+PA-000001,Pro Athlete,Michael Jordan,Basketball,Fadeaway,Candidate; attribution and rights review pending
+PA-000002,Pro Athlete,Michael Jordan,Basketball,Reverse layup,Candidate; attribution and rights review pending
+PA-000003,Pro Athlete,Kareem Abdul-Jabbar,Basketball,Skyhook,Candidate; attribution and rights review pending
+PA-000004,Pro Athlete,Allen Iverson,Basketball,Crossover,Candidate; attribution and rights review pending
+PA-000005,Pro Athlete,Stephen Curry,Basketball,Quick-release three,Candidate; attribution and rights review pending
+PA-000006,Pro Athlete,Stephen Curry,Basketball,Dribble pull-up three,Candidate; attribution and rights review pending
+PA-000007,Pro Athlete,James Harden,Basketball,Step-back three,Candidate; attribution and rights review pending
+PA-000008,Pro Athlete,Hakeem Olajuwon,Basketball,Dream Shake,Candidate; attribution and rights review pending
+PA-000009,Pro Athlete,Dirk Nowitzki,Basketball,One-leg fadeaway,Candidate; attribution and rights review pending
+PA-000010,Pro Athlete,Magic Johnson,Basketball,No-look pass,Candidate; attribution and rights review pending
+PA-000011,Pro Athlete,Kobe Bryant,Basketball,Turnaround fadeaway,Candidate; attribution and rights review pending
+PA-000012,Pro Athlete,Tim Duncan,Basketball,Bank shot,Candidate; attribution and rights review pending
+PA-000013,Pro Athlete,Shaquille O’Neal,Basketball,Drop step,Candidate; attribution and rights review pending
+PA-000014,Pro Athlete,LeBron James,Basketball,Chase-down block,Candidate; attribution and rights review pending
+PA-000015,Pro Athlete,Kevin Durant,Basketball,Pull-up jumper,Candidate; attribution and rights review pending
+PA-000016,Pro Athlete,Kyrie Irving,Basketball,Spin layup,Candidate; attribution and rights review pending
+PA-000017,Pro Athlete,Vince Carter,Basketball,Windmill dunk,Candidate; attribution and rights review pending
+PA-000018,Pro Athlete,Cristiano Ronaldo,Soccer,Stepover,Candidate; attribution and rights review pending
+PA-000019,Pro Athlete,Cristiano Ronaldo,Soccer,Knuckleball free kick,Candidate; attribution and rights review pending
+PA-000020,Pro Athlete,Ronaldinho,Soccer,Elastico,Candidate; attribution and rights review pending
+PA-000021,Pro Athlete,Ronaldinho,Soccer,No-look pass,Candidate; attribution and rights review pending
+PA-000022,Pro Athlete,Johan Cruyff,Soccer,Cruyff turn,Candidate; attribution and rights review pending
+PA-000023,Pro Athlete,Zinedine Zidane,Soccer,Roulette,Candidate; attribution and rights review pending
+PA-000024,Pro Athlete,Neymar,Soccer,Rainbow flick,Candidate; attribution and rights review pending
+PA-000025,Pro Athlete,Lionel Messi,Soccer,Close-control dribble,Candidate; attribution and rights review pending
+PA-000026,Pro Athlete,David Beckham,Soccer,Bending free kick,Candidate; attribution and rights review pending
+PA-000027,Pro Athlete,Pelé,Soccer,Bicycle kick,Candidate; attribution and rights review pending
+PA-000028,Pro Athlete,Diego Maradona,Soccer,Slalom dribble,Candidate; attribution and rights review pending
+PA-000029,Pro Athlete,Andrés Iniesta,Soccer,La Croqueta,Candidate; attribution and rights review pending
+PA-000030,Pro Athlete,Kylian Mbappé,Soccer,Acceleration dribble,Candidate; attribution and rights review pending
+PA-000031,Pro Athlete,Mike Tyson,Boxing,Peek-a-boo slip,Candidate; attribution and rights review pending
+PA-000032,Pro Athlete,Mike Tyson,Boxing,Uppercut,Candidate; attribution and rights review pending
+PA-000033,Pro Athlete,Muhammad Ali,Boxing,Ali shuffle,Candidate; attribution and rights review pending
+PA-000034,Pro Athlete,Muhammad Ali,Boxing,Jab,Candidate; attribution and rights review pending
+PA-000035,Pro Athlete,Joe Frazier,Boxing,Left hook,Candidate; attribution and rights review pending
+PA-000036,Pro Athlete,Floyd Mayweather Jr.,Boxing,Shoulder roll,Candidate; attribution and rights review pending
+PA-000037,Pro Athlete,Manny Pacquiao,Boxing,Angle-step combination,Candidate; attribution and rights review pending
+PA-000038,Pro Athlete,Serena Williams,Tennis,Power serve,Candidate; attribution and rights review pending
+PA-000039,Pro Athlete,Serena Williams,Tennis,Two-handed backhand,Candidate; attribution and rights review pending
+PA-000040,Pro Athlete,Venus Williams,Tennis,Power serve,Candidate; attribution and rights review pending
+PA-000041,Pro Athlete,Roger Federer,Tennis,One-handed backhand,Candidate; attribution and rights review pending
+PA-000042,Pro Athlete,Roger Federer,Tennis,Forehand,Candidate; attribution and rights review pending
+PA-000043,Pro Athlete,Rafael Nadal,Tennis,Topspin forehand,Candidate; attribution and rights review pending
+PA-000044,Pro Athlete,Novak Djokovic,Tennis,Sliding backhand,Candidate; attribution and rights review pending
+PA-000045,Pro Athlete,Carlos Alcaraz,Tennis,Drop shot,Candidate; attribution and rights review pending
+PA-000046,Pro Athlete,Tiger Woods,Golf,Full swing,Candidate; attribution and rights review pending
+PA-000047,Pro Athlete,Tiger Woods,Golf,Chip shot,Candidate; attribution and rights review pending
+PA-000048,Pro Athlete,Phil Mickelson,Golf,Flop shot,Candidate; attribution and rights review pending
+PA-000049,Pro Athlete,Rory McIlroy,Golf,Driver swing,Candidate; attribution and rights review pending
+PA-000050,Pro Athlete,Ichiro Suzuki,Baseball,Contact swing,Candidate; attribution and rights review pending
+PA-000051,Pro Athlete,Ken Griffey Jr.,Baseball,Left-handed swing,Candidate; attribution and rights review pending
+PA-000052,Pro Athlete,Shohei Ohtani,Baseball,Power swing,Candidate; attribution and rights review pending
+PA-000053,Pro Athlete,Shohei Ohtani,Baseball,Pitching delivery,Candidate; attribution and rights review pending
+PA-000054,Pro Athlete,Mariano Rivera,Baseball,Cutter,Candidate; attribution and rights review pending
+PA-000055,Pro Athlete,Barry Sanders,American football,Cutback run,Candidate; attribution and rights review pending
+PA-000056,Pro Athlete,Jerry Rice,American football,Route cut,Candidate; attribution and rights review pending
+PA-000057,Pro Athlete,Patrick Mahomes,American football,Sidearm pass,Candidate; attribution and rights review pending
+PA-000058,Pro Athlete,Lamar Jackson,American football,Open-field cut,Candidate; attribution and rights review pending
+PA-000059,Pro Athlete,Simone Biles,Gymnastics,Double layout,Candidate; attribution and rights review pending
+PA-000060,Pro Athlete,Simone Biles,Gymnastics,Vault,Candidate; attribution and rights review pending
+PA-000061,Pro Athlete,Nadia Comăneci,Gymnastics,Balance beam routine,Candidate; attribution and rights review pending
+PA-000062,Pro Athlete,Tony Hawk,Skateboarding,900,Candidate; attribution and rights review pending
+PA-000063,Pro Athlete,Rodney Mullen,Skateboarding,Kickflip,Candidate; attribution and rights review pending
+PA-000064,Pro Athlete,Rodney Mullen,Skateboarding,Heelflip,Candidate; attribution and rights review pending
+PA-000065,Pro Athlete,Yuzuru Hanyu,Figure skating,Triple Axel,Candidate; attribution and rights review pending
+PA-000066,Pro Athlete,Michelle Kwan,Figure skating,Spiral,Candidate; attribution and rights review pending
+PA-000067,Pro Athlete,Michael Phelps,Swimming,Butterfly stroke,Candidate; attribution and rights review pending
+PA-000068,Pro Athlete,Katie Ledecky,Swimming,Freestyle stroke,Candidate; attribution and rights review pending
+PA-000069,Pro Athlete,Usain Bolt,Track and field,Sprint start,Candidate; attribution and rights review pending
+PA-000070,Pro Athlete,Allyson Felix,Track and field,Sprint stride,Candidate; attribution and rights review pending
+PA-000071,Pro Athlete,Michael Jackson,Dance,Moonwalk,Candidate; attribution and rights review pending
+PA-000072,Pro Athlete,Michael Jackson,Dance,Toe stand,Candidate; attribution and rights review pending
+PA-000073,Pro Athlete,James Brown,Dance,Glide,Candidate; attribution and rights review pending
+PA-000074,Pro Athlete,James Brown,Dance,Split step,Candidate; attribution and rights review pending
+PA-000075,Pro Athlete,Kurt Angle,Wrestling,Ankle lock,Candidate; attribution and rights review pending
+PA-000076,Pro Athlete,Rey Mysterio,Wrestling,619,Candidate; attribution and rights review pending
+PA-000077,Pro Athlete,Sachin Tendulkar,Cricket,Straight drive,Candidate; attribution and rights review pending
+PA-000078,Pro Athlete,Virat Kohli,Cricket,Cover drive,Candidate; attribution and rights review pending
+PA-000079,Pro Athlete,Ma Long,Table tennis,Forehand loop,Candidate; attribution and rights review pending
+PA-000080,Pro Athlete,Lin Dan,Badminton,Jump smash,Candidate; attribution and rights review pending
+PA-000081,Pro Athlete,Karch Kiraly,Volleyball,Spike,Candidate; attribution and rights review pending
+PA-000082,Pro Athlete,Wayne Gretzky,Hockey,Behind-net pass,Candidate; attribution and rights review pending
+PA-000083,Pro Athlete,Kelly Slater,Surfing,Cutback,Candidate; attribution and rights review pending
+PA-000084,Pro Athlete,Marianne Vos,Cycling,Sprint finish,Candidate; attribution and rights review pending
+PA-000085,Pro Athlete,Teddy Riner,Judo,Throw entry,Candidate; attribution and rights review pending
+PA-000086,Pro Athlete,Ryo Kiyuna,Karate,Kata sequence,Candidate; attribution and rights review pending
+PA-000087,Pro Athlete,Lasha Talakhadze,Weightlifting,Snatch,Candidate; attribution and rights review pending
+PA-000088,Pro Athlete,Shaun White,Snowboarding,Halfpipe spin,Candidate; attribution and rights review pending

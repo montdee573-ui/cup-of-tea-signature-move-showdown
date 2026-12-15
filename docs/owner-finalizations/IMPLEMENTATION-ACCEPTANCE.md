@@ -1,0 +1,14 @@
+# Proposed implementation acceptance (not test results)
+| Gate | Required evidence |
+|---|---|
+| Stage 1 | 4 and 90-sec input accepted; 3.99 and 90.01 rejected; exact 4-sec 9:16 independently probed; failure/refund recovery; no real charge without approval. |
+| Stage 2 | Direct free still creation; actual persistent still image; verified like endpoint keyed by card + stable verified voter; repeated/concurrent votes idempotent; distinct cards allowed; one matchup vote plus independent per-card likes, without counting matchup votes twice or as qualifying likes; invalid tokens rejected; no charge or mandatory public sign-in. |
+| Stage 3 | 999 not eligible, 1000 eligible on an approved uploaded still card under proposed free-entry interpretation; duplicate/unverified/revoked votes excluded; no use of exhibition totals; server-only decisions; category/division/pro assignment; withheld/rejected entries excluded. |
+| Brackets | 64 qualified entrants yield 63 matches, 6 rounds, one champion; smaller brackets under explicit seeding/bye decision; reject duplicate entrants and unauthorized advancements; separate exhibitions. |
+| Scoring | Valid range for each of seven categories, total <=100, original move uses challenge slot, authorized corrections audited; public normalization and tie formula owner-approved first. |
+| Generators | Three separately testable workflows, correct 16/12/14 camera inventories and 12 recognition functions, original asset checksums unchanged, output quality and rights/consent gates. |
+| Navigation | Twelve destinations and ten roles; mobile and desktop; no forced participant sign-in; owner/staff permission tests including direct URL; My Account privacy. |
+| Characters | Recurring rhythm-sync, preserved notes/tempo/identity, mute/reduced motion, stage-specific behavior and reference move communication. |
+| Merch | Dual editions, all category links, free Gold design submission, server price/bundle validation; block unverified suppliers/checkout; refund/commission checks. |
+| #008 | Import 335 unique candidate IDs with no auto-publication, rights and media status; paginate without hard limit; duplicate detection, subject/sport/move lookup; no animal recreation competition. |
+| Deployment | Rebuild and regenerate API clients after schema changes, migrations/rollback, API/browser integration tests and provider sandbox verification; no real payments or activation. |

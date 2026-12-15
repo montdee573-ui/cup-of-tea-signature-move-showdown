@@ -1,0 +1,2 @@
+# Seasonal promotion management
+Preserve Christmas 2026 campaign records and existing outreach email database; expand later. Valentine's Day February 14, 2027 is a planning target, not an authorized campaign schedule. Exact dates and compensation not approved. No new outreach authorized. Preserve #004 temporary contest-duration promotional rules, Christmas-specific $0.96 per verified $2 card, 48% eligible merchandise profit, $96 daily and $960 campaign incentive caps. Christmas postponed; employment activation not authorized.

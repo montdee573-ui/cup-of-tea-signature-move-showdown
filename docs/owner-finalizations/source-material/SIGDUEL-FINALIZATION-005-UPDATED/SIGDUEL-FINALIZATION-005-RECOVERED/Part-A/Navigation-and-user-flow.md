@@ -1,0 +1,2 @@
+# Part A — Navigation and user flow
+Owner-approved scope: ten user roles, twelve public navigation destinations, hidden owner/staff access, eight-step contestant journey, character participation and navigation requirements. Preserve existing colors, artwork and theme. Exact role names, destinations, journey steps and existing navigation reconciliation remain to be recovered. Hidden navigation must not substitute for authorization.

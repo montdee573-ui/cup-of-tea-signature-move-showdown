@@ -536,8 +536,8 @@ function Launch() {
 
 const stagePages = [
   { stage: 1, title: 'Create & Submit', pages: [['/', 'Main website and card gallery'], ['/submit', 'Signature move submission'], ['/creator-cards/:id', 'Creator card and motion-card access'], ['/community-cards/:id', 'Community trading cards'], ['/showdown', 'Free contest and voting'], ['/launch', 'Official show announcement'], ['/studio/results', 'Contest results']] },
-  { stage: 2, title: 'Signature Move Showdown', pages: [['/gallery', 'Public still trading-card collection'], ['/community-cards/:id', 'Individual trading card'], ['/leaderboard', 'Card standings'], ['/my-cards', 'Participant-owned cards'], ['/qualification', 'Qualification information'], ['/rules', 'Pre-bracket voting and qualification rules']] },
-  { stage: 3, title: 'Championship Brackets', pages: [['/championship', 'Championship entrance'], ['/qualified-cards', 'Qualified cards'], ['/bracket', 'Card-versus-card competition'], ['/matchup/:id', 'Individual championship matchup']] },
+  { stage: 2, title: 'Signature Move Showdown', pages: [['/gallery', 'Public still trading-card collection'], ['/community-cards/:id', 'Individual trading card'], ['/leaderboard', 'Card standings'], ['/my-cards', 'Participant-owned cards'], ['/rules', 'Pre-bracket voting and qualification rules']] },
+  { stage: 3, title: 'Championship Brackets', pages: [['/championship', 'Championship entrance'], ['/qualification', 'Stage 3 qualification information'], ['/qualified-cards', 'Qualified cards'], ['/bracket', 'Card-versus-card competition'], ['/matchup/:id', 'Individual championship matchup']] },
 ] as const;
 
 function TradingGallery() {
@@ -549,13 +549,13 @@ function TradingGallery() {
     <p>Browse approved community entries. Still-card conversion and verified likes are not yet connected.</p>
     <label className="search-field"><Search size={16}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search community cards" aria-label="Search community cards"/></label>
     {community.isLoading ? <LoadingState /> : community.isError ? <ErrorState onRetry={() => void community.refetch()} /> : cards.length === 0 ? <p role="status">No matching community cards.</p> : <div className="card-grid">{cards.map((card, index) => <MoveTile key={card.id} index={index} card={{ id: card.id, slug: 'community-' + card.id, href: '/community-cards/' + card.id, athleteName: card.displayName, sport: card.sport, era: 'Community', team: card.team ?? '', moveName: card.moveName, tagline: card.handle + ' · ' + card.category, coverImageUrl: null, sourceType: 'user_clip', isCommunity: true }} />)}</div>}
-    <Link href="/qualification">Qualification information</Link>
+    <Link href="/qualification">Stage 3 qualification information</Link>
   </section></main></Shell>;
 }
 
 function MerchandiseStore() {
   return <Shell><main className="page"><section className="archive">
-    <h1>Cup of Tea merchandise</h1><p>Three approved T-shirt designs only. Fulfilled through Printful once the store is verified.</p>
+    <h1>Cup of Tea merchandise</h1><p>Collection and Gold editions, eight merchandise categories and complete matching sets are approved specifications. The existing three-shirt preview below is not a complete storefront; purchasing stays disabled until Printful verification.</p>
     <div className="card-grid">{[1,2,3].map(number => <article className="state-panel" key={number}>
       <h2>Design {number}</h2><p>Approved artwork and Printful listing awaiting connection.</p>
       <label>Size <select disabled defaultValue=""><option value="">Availability pending</option>{['S','M','L','XL','2XL','3XL'].map(size => <option key={size}>{size}</option>)}</select></label>
@@ -569,9 +569,9 @@ function MerchandiseStore() {
 function PromoterProgram() {
   return <Shell><main className="page"><section className="state-panel">
     <h1>Official promoter program</h1><h2>What move would you put on your card?</h2>
-    <p>Earn $0.96 per verified $2 motion-card purchase and 48% of eligible T-shirt profit, up to $96 in combined daily commissions and $960 per ten-day campaign. No mandatory card quota. Earnings are not guaranteed; applicable wages remain separate.</p>
+    <p>Earn $0.96 per verified $2 motion-card purchase and 48% of eligible merchandise profit. Christmas 2026 only: up to $96 in daily commissions and $960 for the campaign. No mandatory card quota. Earnings are not guaranteed; applicable wages remain separate.</p>
     <p>Recruitment is not open yet. Eligibility, guardian consent where required, lawful work arrangements, payment verification and payout terms must be confirmed before participation.</p>
-    <p>Task 1: share your personal referral link. Task 2: assist customers with recording and submission. Both tasks may promote all three shirts in any available size. Online payments only.</p><Link href="/promoter/apply">Application information</Link>
+    <p>Task 1: share your personal referral link. Task 2: assist customers with recording and submission. Use only approved promotional materials and verified available merchandise. Online payments only.</p><Link href="/promoter/apply">Application information</Link>
   </section></main></Shell>;
 }
 function PromoterApply() {
@@ -707,11 +707,11 @@ export default function App() {
     <Route path="/gallery" component={TradingGallery} />
     <Route path="/leaderboard">{() => <StagePage heading="Leaderboard" description="Verified unique likes per still card." />}</Route>
     <Route path="/my-cards">{() => <StagePage heading="My cards" description="Private ownership access requires secure authentication." />}</Route>
-    <Route path="/qualification">{() => <StagePage heading="Qualification" description="Qualification thresholds, verified-voter rules and stage deadlines await owner approval. No unapproved threshold is enforced." />}</Route>
-    <Route path="/rules">{() => <StagePage heading="Pre-bracket rules" description="Free voting; one like per verified voter per card. No purchased votes. Final eligibility rules are pending." />}</Route>
-    <Route path="/championship">{() => <StagePage heading="Championship" description="Stage 3 entrance for qualified cards." />}</Route>
+    <Route path="/qualification">{() => <StagePage heading="Qualification" description="Upload a card through Create a Card. Stage 3 qualification requires 1,000 verified independent likes on that approved still card. Matchup votes are separate. Verification, eligibility processing and dates are not connected yet." />}</Route>
+    <Route path="/rules">{() => <StagePage heading="Pre-bracket rules" description="Stage 2 entry and voting are free: one vote per matchup, plus one independent verified like per voter per still card. Only independent verified likes count toward 1,000. Qualification occurs only in Stage 3. Verified still-card voting is not connected yet." />}</Route>
+    <Route path="/championship">{() => <StagePage heading="Championship" description="Stage 3 handles qualification at 1,000 verified likes, sorting and championship brackets. The standard is 64 contestants per eligible category; smaller brackets may be used. Official bracket processing is not connected yet." />}</Route>
     <Route path="/qualified-cards">{() => <StagePage heading="Qualified cards" description="Only server-verified eligible cards will appear here." />}</Route>
-    <Route path="/bracket">{() => <StagePage heading="Championship bracket" description="Official matchups will appear after verified qualification and bracket setup." />}</Route>
+    <Route path="/bracket">{() => <StagePage heading="Championship bracket" description="The approved standard is a 64-contestant single-elimination bracket (63 matchups), with smaller brackets as needed. Official matchups will appear after verified qualification and bracket setup." />}</Route>
     <Route path="/matchup/:id">{() => <StagePage heading="Championship matchup" description="Matchup data and voting are not yet connected." />}</Route>
     <Route path="/promoter" component={PromoterProgram} />
     <Route path="/promoter/apply" component={PromoterApply} />
