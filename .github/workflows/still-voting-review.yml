@@ -40,6 +40,7 @@ jobs:
           psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.sql
           psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.review-test.sql
           psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_championship_results_review.sql
+          psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_championship_match_ledger_review.sql
       - run: pnpm install --frozen-lockfile
       - name: Express route integration with disposable PostgreSQL
         working-directory: artifacts/api-server

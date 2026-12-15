@@ -33,6 +33,7 @@ import { FreeStillUpload, StillCardGallery, IndividualStillCard, StillCardOwnerR
 import CommunityCardPage from './pages/CommunityCard';
 import ChampionshipReview from './pages/ChampionshipReview';
 import ChampionshipResultsReview from './pages/ChampionshipResultsReview';
+import ChampionshipVoteReview from './pages/ChampionshipVoteReview';
 import Showdown from './pages/Showdown';
 import ContestResults from './pages/ContestResults';
 
@@ -717,6 +718,7 @@ export default function App() {
     <Route path="/community-gallery" component={TradingGallery} />
     <Route path="/create-still">{() => <Shell><main className="page"><FreeStillUpload/></main></Shell>}</Route>
     <Route path="/still-cards/:id" component={StillCardDetailRoute} />
+    <Route path="/championship-vote-review/:id/:matchId">{() => <Shell><main className="page"><ChampionshipVoteReview/></main></Shell>}</Route>
     <Route path="/owner/championship-results-review">{() => <main className="page"><ChampionshipResultsReview/></main>}</Route>
     <Route path="/owner/championship-review">{() => <main className="page"><ChampionshipReview/></main>}</Route>
     <Route path="/owner/still-cards">{() => <main className="page"><StillCardOwnerReview/></main>}</Route>

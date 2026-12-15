@@ -10,6 +10,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { pool } from "@workspace/db";
 import router from "./still-card-voting";
+import {legacyPublicGate} from "../lib/legacy-public-gate";
 import {buildChampionshipPreview} from "../lib/championship-preview";
 
 test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on actual API and PostgreSQL",async()=>{
@@ -23,7 +24,10 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
   delete process.env.SIGDUEL_STILL_VOTING_ENABLED;
   delete process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED;
   delete process.env.SIGDUEL_CHAMPIONSHIP_RESULTS_REVIEW_ENABLED;
-  const app=express();app.use(express.json());app.use(cookieParser());app.use("/api",router);
+  delete process.env.SIGDUEL_CHAMPIONSHIP_LEDGER_REVIEW_ENABLED;
+  delete process.env.SIGDUEL_LEGACY_UPLOAD_REVIEW_ENABLED;
+  delete process.env.SIGDUEL_LEGACY_EXHIBITION_REVIEW_ENABLED;
+  const app=express();app.use(express.json());app.use(cookieParser());app.use("/api",legacyPublicGate);app.use("/api",router);app.post("/api/move-submissions",(_req,res)=>{res.sendStatus(204);});app.get("/api/showdowns",(_req,res)=>{res.sendStatus(204);});
   const server=app.listen(0,"127.0.0.1");
   await new Promise<void>(resolve=>{server.once("listening",resolve);});
   const address=server.address();assert(address&&typeof address!=="string");
@@ -37,6 +41,10 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
   async function approvedCards(){const r=await fetch(base+"/stage3/qualification");assert.equal(r.status,200);return (await r.json() as {cards:{id:string;likes:number}[]}).cards;}
   try{
     assert.equal((await fetch(base+"/still-cards")).status,503);
+    assert.equal((await post("/move-submissions",{})).status,503);
+    assert.equal((await post("/MOVE-SUBMISSIONS",{})).status,503);
+    assert.equal((await fetch(base+"/showdowns")).status,503);
+    process.env.SIGDUEL_LEGACY_UPLOAD_REVIEW_ENABLED="true";assert.equal((await post("/move-submissions",{})).status,204);delete process.env.SIGDUEL_LEGACY_UPLOAD_REVIEW_ENABLED;
     process.env.SIGDUEL_STILL_VOTING_ENABLED="true";
     const image=join(folder,"fixture.png");
     execFileSync("ffmpeg",["-v","error","-f","lavfi","-i","color=c=blue:s=32x32","-frames:v","1","-threads","1",image]);
@@ -51,7 +59,7 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
       const {id,status}=await uploadResponse.json() as {id:string;status:string};assert.equal(status,"pending");cardIds.push(id);
       assert.equal((await fetch(base+"/still-cards/"+id)).status,404);
       assert.equal((await fetch(base+"/still-cards/"+id+"/image")).status,404);
-      assert.equal((await post("/still-cards/"+id+"/likes",{})).status,404);
+      assert.equal((await post("/still-cards/"+id+"/likes",{})).status,409);
       assert.equal((await post("/studio/still-cards/"+id+"/review",{status:"approved"})).status,401);
       assert.equal((await fetch(base+"/studio/still-cards/"+id+"/image")).status,401);
       assert.equal((await post("/studio/still-cards/"+id+"/review",{status:"approved"},ownerCookie)).status,200);
@@ -60,12 +68,16 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
       assert.equal(Buffer.from(await published.arrayBuffer()).subarray(0,2).toString("hex"),"ffd8");
     }
     const [first,second]=cardIds;
-    const vote=await post("/still-cards/"+first+"/likes",{likes:999999});
-    assert.equal(vote.status,200);
-    assert.deepEqual(await vote.json(),{likes:1,alreadyLiked:false});
-    const header=vote.headers.get("set-cookie");assert(header);
+    const uninitialized=await Promise.all([post("/still-cards/"+first+"/likes",{}),post("/still-cards/"+first+"/likes",{})]);
+    for(const r of uninitialized){assert.equal(r.status,409);assert.equal(r.headers.get("set-cookie"),null);}
+    const session=await post("/still-cards/voter-session",{});assert.equal(session.status,200);
+    const header=session.headers.get("set-cookie");assert(header);
     assert.match(header,/HttpOnly/i);assert.match(header,/SameSite=Lax/i);
     const cookie=header.split(";")[0];
+    const vote=await post("/still-cards/"+first+"/likes",{likes:999999},cookie);
+    assert.equal(vote.status,200);
+    assert.deepEqual(await vote.json(),{likes:1,alreadyLiked:false});
+    assert.equal(vote.headers.get("set-cookie"),null);
     const duplicates=await Promise.all([post("/still-cards/"+first+"/likes",{},cookie),post("/still-cards/"+first+"/likes",{},cookie)]);
     for(const response of duplicates){assert.equal(response.status,200);assert.deepEqual(await response.json(),{likes:1,alreadyLiked:true});}
     const other=await post("/still-cards/"+second+"/likes",{},cookie);
@@ -128,9 +140,39 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
     const reload=await fetch(base+resultsPath+"/"+record.id,{headers:{Cookie:ownerCookie}});assert.equal(reload.status,200);
     assert.equal((await reload.json() as {revision:number}).revision,4);
     assert.equal((await pool.query("SELECT count(*)::int AS n FROM sigduel_championship_review_history WHERE bracket_id=$1",[record.id])).rows[0].n,5);
+    // Authoritative closed matchup ledger in isolated review: one ballot per match/browser; manual counts rejected.
+    assert.equal((await post(resultsPath,{orderedCardIds:bracketIds.slice(0,2),voteSource:"ledger"},ownerCookie)).status,503);
+    process.env.SIGDUEL_CHAMPIONSHIP_LEDGER_REVIEW_ENABLED="true";
+    const ledgerCreated=await post(resultsPath,{orderedCardIds:bracketIds.slice(0,2),voteSource:"ledger"},ownerCookie);assert.equal(ledgerCreated.status,201,await ledgerCreated.clone().text());
+    const ledgerId=(await ledgerCreated.json() as {id:string}).id;
+    const ledgerPath=resultsPath+"/"+ledgerId+"/ledger/r1-m1",publicPath="/stage3/matchup-review/"+ledgerId+"/r1-m1";
+    const ledgerScore=(leftVotes:number,rightVotes:number)=>post(resultsPath+"/"+ledgerId+"/score",{revision:0,matchId:"r1-m1",action:"clear",left:rubric,right:rubric,leftVotes,rightVotes,reason:"Test ledger clearance"},ownerCookie);
+    assert.equal((await ledgerScore(0,0)).status,400);
+    assert.equal((await post(ledgerPath,{action:"open"})).status,401);
+    assert.equal((await post(ledgerPath,{action:"open"},ownerCookie)).status,201);
+    assert.equal((await fetch(base+publicPath)).status,200);
+    assert.equal((await post(publicPath+"/votes",{choiceId:bracketIds[0]})).status,409);
+    const voteLeft=await post(publicPath+"/votes",{choiceId:bracketIds[0]},cookie);assert.equal(voteLeft.status,200);assert.deepEqual(await voteLeft.json(),{reviewOnly:true,alreadyVoted:false,choiceId:bracketIds[0],voided:false});
+    const dup=await post(publicPath+"/votes",{choiceId:bracketIds[1]},cookie);assert.equal(dup.status,200);assert.deepEqual(await dup.json(),{reviewOnly:true,alreadyVoted:true,choiceId:bracketIds[0],voided:false});
+    const session2=await post("/still-cards/voter-session",{});const cookie2=session2.headers.get("set-cookie")?.split(";")[0];assert(cookie2);
+    assert.equal((await post(publicPath+"/votes",{choiceId:bracketIds[1]},cookie2)).status,200);
+    const ballots=await fetch(base+ledgerPath+"/ballots",{headers:{Cookie:ownerCookie}});assert.equal(ballots.status,200);
+    const rightBallot=(await ballots.json() as {ballots:{id:string;choice_id:string}[]}).ballots.find(v=>v.choice_id===bracketIds[1]);assert(rightBallot);
+    assert.equal((await post(ledgerPath+"/void",{ballotId:rightBallot.id,reason:"Synthetic invalid ballot"},ownerCookie)).status,200);
+    const closed=await post(ledgerPath,{action:"close"},ownerCookie);assert.equal(closed.status,200);assert.deepEqual([(await closed.clone().json() as {match:{left_count:number}}).match.left_count,(await closed.json() as {match:{right_count:number}}).match.right_count],[1,0]);
+    assert.equal((await post(publicPath+"/votes",{choiceId:bracketIds[0]},cookie2)).status,409);
+    assert.equal((await ledgerScore(99,0)).status,400);
+    const clearedLedger=await ledgerScore(0,0);assert.equal(clearedLedger.status,200,await clearedLedger.clone().text());
+    const ledgerResult=await clearedLedger.json() as {bracket:{championId:string};scoreRecords:Record<string,{evaluation:{leftTotal:number;rightTotal:number}}>};
+    assert.equal(ledgerResult.bracket.championId,bracketIds[0]);assert.equal(ledgerResult.scoreRecords["r1-m1"].evaluation.leftTotal,100);assert.equal(ledgerResult.scoreRecords["r1-m1"].evaluation.rightTotal,80);
     await pool.query("DELETE FROM sigduel_verified_card_likes WHERE card_id=$1 AND voter_id='synthetic-bracket-1000'",[bracketIds[0]]);
     assert.equal((await makePreview(bracketIds,results)).status,409);
     assert.equal((await fetch(base+resultsPath+"/"+record.id,{headers:{Cookie:ownerCookie}})).status,409);
+    const originalLike=(await pool.query("SELECT review_id FROM sigduel_verified_card_likes WHERE card_id=$1 AND voter_id NOT LIKE 'api-review-%' ORDER BY created_at LIMIT 1",[first])).rows[0];assert(originalLike);
+    assert.equal((await post("/studio/still-cards/"+first+"/likes/void",{likeId:originalLike.review_id,reason:"Synthetic abuse"})).status,401);
+    const voided=await post("/studio/still-cards/"+first+"/likes/void",{likeId:originalLike.review_id,reason:"Synthetic abuse"},ownerCookie);assert.equal(voided.status,200,await voided.clone().text());
+    assert.equal((await approvedCards()).some(c=>c.id===first),false);
+    const repeat=await post("/still-cards/"+first+"/likes",{},cookie);assert.equal(repeat.status,200);assert.deepEqual(await repeat.json(),{likes:999,alreadyLiked:true});
     assert.equal((await post("/studio/still-cards/"+first+"/review",{status:"rejected"},ownerCookie)).status,200);
     assert.equal((await approvedCards()).some(c=>c.id===first),false);
     assert.equal((await fetch(base+"/still-cards/"+first+"/image")).status,404);

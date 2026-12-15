@@ -14,10 +14,12 @@ import resendWebhookRouter from "./resend-webhook";
 import creatorCardsRouter from "./creator-cards";
 import campaignMediaRouter from "./campaign-media";
 import stillCardVotingRouter from "./still-card-voting";
+import {legacyPublicGate} from "../lib/legacy-public-gate";
 
 import promotersRouter from "./promoters";
 
 const router: IRouter = Router();
+router.use(legacyPublicGate);
 
 router.use(healthRouter);
 router.use(campaignMediaRouter);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ensureVotingSession } from "../lib/voting-session";
 import { captureStillFrame, suggestStillFrame } from "../lib/capture-still-frame";
 import { Link } from "wouter";
 
@@ -83,6 +84,7 @@ function StillCardTile({card,allowLike=true}:{card:Card;allowLike?:boolean}){
     if(busy||liked)return;
     setBusy(true);setMessage("");
     try{
+      await ensureVotingSession();
       const result=await request<{likes:number;alreadyLiked:boolean}>("/still-cards/"+encodeURIComponent(card.id)+"/likes",json({}));
       setLikes(result.likes);setLiked(true);setMessage(result.alreadyLiked?"You already liked this card.":"Like recorded.");
     }catch(e){setMessage(errorText(e));}finally{setBusy(false);}

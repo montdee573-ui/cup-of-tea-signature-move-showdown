@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, timestamp, index, primaryKey, check } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
 
 export const stillCardsTable = pgTable("sigduel_still_cards", {
   id: text("id").primaryKey(),
@@ -15,8 +15,11 @@ export const stillCardsTable = pgTable("sigduel_still_cards", {
 export const verifiedCardLikesTable = pgTable("sigduel_verified_card_likes", {
   cardId: text("card_id").notNull().references(() => stillCardsTable.id, { onDelete:"cascade" }),
   voterId: text("voter_id").notNull(),
+  reviewId: text("review_id").notNull().default(sql`gen_random_uuid()::text`),
+  voidedAt: timestamp("voided_at", {withTimezone:true}),
+  voidReason: text("void_reason"),
   createdAt: timestamp("created_at", { withTimezone:true }).notNull().defaultNow(),
-}, (t) => [primaryKey({name:"sigduel_verified_card_likes_pkey",columns:[t.cardId,t.voterId]})]);
+}, (t) => [primaryKey({name:"sigduel_verified_card_likes_pkey",columns:[t.cardId,t.voterId]}),uniqueIndex("sigduel_like_review_id_idx").on(t.reviewId)]);
 export const votingRateEventsTable = pgTable("sigduel_voting_rate_events", {
   id: text("id").primaryKey(),
   bucket: text("bucket").notNull(),
