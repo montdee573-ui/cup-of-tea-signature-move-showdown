@@ -65,4 +65,11 @@ jobs:
         env:
           PORT: "5173"
           BASE_PATH: /
+      - name: Built public navigation and accountless accessibility smoke
+        working-directory: artifacts/signature-move-showdown
+        run: |
+          if command -v google-chrome >/dev/null; then
+            export SIGDUEL_CHROMIUM_PATH="$(command -v google-chrome)"
+          fi
+          node --test tests/public-navigation.browser.review.test.mjs
       - run: pnpm --filter @workspace/api-server build

@@ -127,19 +127,19 @@ export default function Showdown() {
   };
 
   return <main className="showdown-page">
-    <div className="showdown-topline"><Link className="back-link" href="/"><ArrowLeft size={15} /> Back to archive</Link><span>FREE ENTRY · FREE VOTING</span></div>
+    <div className="showdown-topline"><Link className="back-link" href="/"><ArrowLeft size={15} /> Back to archive</Link><span>LEGACY VIDEO EXHIBITION · REVIEW ONLY</span></div>
     <header className="showdown-hero">
-      <span className="launch-label"><CircleDot size={13} /> COMMUNITY COMPETITION</span>
+      <span className="launch-label"><CircleDot size={13} /> LEGACY COMMUNITY EXHIBITION</span>
       <h1>Moves meet<br /><em>the community.</em></h1>
       <p>Build a same-sport matchup or a cross-sport exhibition from approved cards. Every entry and vote is free.</p>
       <div className="showdown-promise"><ShieldCheck size={17} /><span>Merchandise purchases never affect eligibility, voting, rankings, or winners.</span></div>
       <aside className="showdown-prize-status" aria-label="Champion card prize status" data-testid="showdown-prize-status">
         <span className="launch-label"><Trophy size={13} /> PHYSICAL CHAMPION CARD · PAUSED</span>
         <p>No prize is active or being offered. These free Replit pairwise matchups are community exhibitions and do not decide an official Cup of Tea champion or prize winner.</p>
-        <small>The internal rules draft is inactive and for qualified legal review only. No prize, artwork, mockup, order, or promotion is approved.</small>
+        <small>The internal rules draft is inactive and for qualified legal review only. No official award, order, or competition operation is activated in this review.</small>
         <div className="showdown-prize-links">
-          <a href="https://tea-clash-cards.base44.app" target="_blank" rel="noopener noreferrer">Official Cup of Tea bracket <ArrowRight size={13} /></a>
-          <a href="https://tea-clash-cards.base44.app/rules" target="_blank" rel="noopener noreferrer">Current contest rules <ArrowRight size={13} /></a>
+          <Link href="/championship">Championship Brackets <ArrowRight size={13} /></Link>
+          <Link href="/rules">Help &amp; Rules <ArrowRight size={13} /></Link>
         </div>
       </aside>
     </header>

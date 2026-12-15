@@ -93,9 +93,9 @@ function StillCardTile({card,allowLike=true}:{card:Card;allowLike?:boolean}){
     <img src={imagePath(card.id)} alt={card.displayName+" — "+card.moveName} loading="lazy" style={{width:"100%",height:"auto",maxHeight:"360px",objectFit:"contain"}}/>
     <h2>{card.moveName}</h2><p>{card.displayName} · {card.sport} · {card.division}</p>
     <p><strong>{likes.toLocaleString()}</strong> independent recorded likes</p>
-    {allowLike&&<button className="button-primary" disabled={busy||liked} onClick={()=>void like()}>{busy?"Recording…":liked?"Liked":"Like this card — free"}</button>}
+    {allowLike&&<button className="button-primary" disabled={busy||liked} aria-pressed={liked} aria-label={(liked?"Liked ":"Like ")+card.moveName+" by "+card.displayName} onClick={()=>void like()}>{busy?"Recording…":liked?"Liked":"Like this card — free"}</button>}
     <p role="status" aria-live="polite">{message}</p>
-    <Link href={"/still-cards/"+encodeURIComponent(card.id)}>Open / share card</Link>
+    <Link href={"/still-cards/"+encodeURIComponent(card.id)} aria-label={"Open or share "+card.moveName+" by "+card.displayName}>Open / share card</Link>
   </article>;
 }
 export function StillCardGallery({qualified=false,leaderboard=false}:{qualified?:boolean;leaderboard?:boolean}){
@@ -111,12 +111,12 @@ export function StillCardGallery({qualified=false,leaderboard=false}:{qualified?
   return <section className="archive">
     <div className="eyebrow">{qualified?"STAGE 3":"STAGE 2"}</div>
     <h1>{qualified?"Championship qualification":leaderboard?"Still-card leaderboard":"Free still-card voting"}</h1>
-    <p>{qualified?"Approved cards with at least 1,000 server-recorded qualifying likes appear here. Bracket placement remains subject to final review.":"Like any approved card for free. No account, email, or sign-in required. One independent like per anonymous browser identifier per card. Matchup voting is separate."}</p>
+    <p>{qualified?"Approved cards with at least 1,000 server-recorded qualifying likes appear here. Bracket placement remains subject to final review.":"Like any approved card for free. No account, email, or sign-in required. One independent like per anonymous browser identifier per card. Matchup voting is separate; the still-versus-still matchup workflow is not yet released."}</p>
     <p>{qualified?"Anonymous identifiers are not proof of unique people; official eligibility remains subject to voting integrity review.":"Only independent likes count toward Stage 3; repeat requests from the same browser identifier do not add likes."}</p>
     <Link href={qualified?"/gallery":"/create-still"} className="button-primary">{qualified?"Return to free voting":"Upload a free still card"}</Link>
     {error?<div role="alert"><p>{error}</p><button onClick={()=>setVersion(v=>v+1)}>Retry</button></div>:!listing?<p role="status">Loading…</p>:listing.cards.length===0?<p>No {qualified?"threshold-reaching":"approved"} cards yet.</p>:<div className="card-grid">{listing.cards.map(card=><StillCardTile key={card.id} card={card} allowLike={!qualified}/>)}</div>}
     <div><button disabled={offset===0} onClick={()=>setOffset(v=>Math.max(0,v-50))}>Previous</button><button disabled={!listing?.hasMore} onClick={()=>setOffset(v=>v+50)}>Next</button><button onClick={()=>setVersion(v=>v+1)}>Refresh</button></div>
-    {!qualified&&<><Link href="/qualification">Stage 3 qualification</Link> · <Link href="/community-gallery">Existing community video archive</Link> · <Link href="/showdown">Matchup voting</Link></>}
+    {!qualified&&<><Link href="/qualification">Stage 3 qualification</Link> · <Link href="/community-gallery">Existing community video archive</Link> · <Link href="/showdown">Legacy video exhibition (review only)</Link></>}
   </section>;
 }
 export function IndividualStillCard({id}:{id:string}){
@@ -124,7 +124,7 @@ export function IndividualStillCard({id}:{id:string}){
   useEffect(()=>{let live=true;const controller=new AbortController();setCard(null);setError("");
     request<Card>("/still-cards/"+encodeURIComponent(id),{signal:controller.signal}).then(v=>{if(live)setCard(v);}).catch(e=>{if(live)setError(errorText(e));});
     return()=>{live=false;controller.abort();};},[id]);
-  return <section className="archive"><Link href="/gallery">Back to gallery</Link>{error?<p role="alert">{error}</p>:card?<StillCardTile key={card.id} card={card}/>:<p>Loading…</p>}</section>;
+  return <section className="archive"><h1>Still card</h1><Link href="/gallery">Back to gallery</Link>{error?<p role="alert">{error}</p>:card?<StillCardTile key={card.id} card={card}/>:<p role="status">Loading…</p>}</section>;
 }
 
 export function StillCardOwnerReview(){

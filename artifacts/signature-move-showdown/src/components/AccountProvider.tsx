@@ -2,13 +2,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ClerkProvider, useClerk } from "@clerk/react";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { dark } from "@clerk/themes";
-import { useLocation } from "wouter";
+import { Link,useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 
-const clerkPubKey = publishableKeyFromHost(
-  window.location.hostname,
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY,
-);
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 function stripBase(path: string): string {
@@ -19,16 +15,22 @@ function ClearAccountCache() {
   const { addListener } = useClerk();
   const queryClient = useQueryClient();
   const previous = useRef<string | null | undefined>(undefined);
-  useEffect(() => addListener(({ user }) => {
-    const id = user?.id ?? null;
-    if (previous.current !== undefined && previous.current !== id) queryClient.clear();
-    previous.current = id;
-  }), [addListener, queryClient]);
+  useEffect(() => {
+    const unsubscribe=addListener(({ user }) => {
+      const id = user?.id ?? null;
+      if (previous.current !== undefined && previous.current !== id) queryClient.clear();
+      previous.current = id;
+    });
+    return ()=>{unsubscribe();queryClient.clear();};
+  }, [addListener, queryClient]);
   return null;
 }
 
 export default function AccountProvider({ children }: { children: ReactNode }) {
   const [, setLocation] = useLocation();
+  let clerkPubKey:string|undefined;
+  try{clerkPubKey=publishableKeyFromHost(window.location.hostname,import.meta.env.VITE_CLERK_PUBLISHABLE_KEY)??undefined;}catch{/* provider is optional for public browsing */}
+  if(!clerkPubKey)return <section className="state-panel"><h1>Promoter account unavailable</h1><p>Promoter access is not configured for this preview. Ordinary contest browsing does not require an account.</p><Link href="/promoter">Return to Promotional Opportunities</Link></section>;
   return <ClerkProvider
     publishableKey={clerkPubKey}
     proxyUrl={clerkProxyUrl}

@@ -4,10 +4,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Router } from "wouter";
-import AccountProvider from "./components/AccountProvider";
 import { capturePromoterReferral } from "./lib/promoter-referral";
 
 import './index.css';
+import './contest-navigation.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +25,7 @@ createRoot(document.getElementById('root')!, {
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <Router base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-        <AccountProvider><App /></AccountProvider>
+        <App />
       </Router>
     </QueryClientProvider>
   </ErrorBoundary>,

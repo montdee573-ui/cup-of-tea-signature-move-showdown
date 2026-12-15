@@ -45,3 +45,5 @@ Owner clarification: 6 AM–6 PM Central is the general competition promotional 
 [Critical voting and legacy-route correction batch](CRITICAL-VOTING-AND-ROUTE-CORRECTIONS-2026-12-15.md) — accountless session initialization, voidable likes and matchup ballots, closed ledger score source, and default-off legacy routes. Review only; report outstanding implementation and legal acceptance separately.
 
 Motion-card new order guard: exactly $2 and a separate default-off live-payments gate; no checkout activation, historical payment edits, or provider verification asserted. See the review tests. Merchandise pricing and referral/commission reconciliation remain open.
+
+[Six-reviewer build acceptance register](REVIEW-TEAM-AND-ACCEPTANCE.md) — standing reviewer assignments and findings, owner-requested December 15. [Public navigation review](PUBLIC-NAVIGATION-REVIEW-2026-12-15.md) — twelve destinations and review-only user journeys, not final release.

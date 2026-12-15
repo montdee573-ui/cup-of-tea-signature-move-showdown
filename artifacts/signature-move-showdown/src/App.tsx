@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent, ReactNode } from 'react';
 import { Link, Route, Switch, useParams } from 'wouter';
 import {
@@ -43,6 +43,7 @@ import ShowAnnouncement from './components/ShowAnnouncement';
 import { PromoterApplication, PersonalPromoterDashboard, PromoterSignIn, PromoterSignUp } from './pages/PromoterAccount';
 import MerchMockupStudio from './pages/MerchMockupStudio';
 import PromoterApprovalActions from './components/PromoterApprovalActions';
+import AccountProvider from './components/AccountProvider';
 
 const kobeImage = '/images/kobe-drive-frame.jpg';
 
@@ -53,30 +54,52 @@ function Brand() {
   </Link>;
 }
 
+const contestNavigation = [
+  ['/', 'Home'], ['/how-to-play', 'How to Play'], ['/create', 'Create a Card'],
+  ['/archive', 'Viral Reel Archive'], ['/pro-athlete-cards', 'Pro Athlete Cards'], ['/gallery', 'Vote'],
+  ['/championship', 'Championship Brackets'], ['/final-showdown', 'Final Showdown'],
+  ['/merch', 'Merchandise'], ['/promoter', 'Promotional Opportunities'], ['/my-account', 'My Account'], ['/rules', 'Help & Rules'],
+] as const;
+
+let lastPublicLocation:string|null=null;
 function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const [menuOpen,setMenuOpen]=useState(false);
+  const mainRef=useRef<HTMLDivElement>(null);
+  const menuRef=useRef<HTMLButtonElement>(null);
+  const active=contestNavigation.find(([path])=>path===location)?.[0] ??
+    (location.startsWith('/still-cards/') || ['/leaderboard','/showdown'].includes(location) ? '/gallery'
+    : location.startsWith('/cards/') ? '/pro-athlete-cards'
+    : location.startsWith('/creator-cards/') ? '/my-account'
+    : ['/submit','/create-still'].includes(location) ? '/create'
+    : ['/qualification','/qualified-cards','/bracket'].includes(location) || location.startsWith('/matchup/') || location.startsWith('/championship-vote-review/') ? '/championship'
+    : location.startsWith('/promoter/') ? '/promoter' : null);
+  useEffect(()=>{
+    const title=contestNavigation.find(([path])=>path===active)?.[1]??'Cup of Tea';
+    document.title=title+' | SigDuel — Cup of Tea';
+    setMenuOpen(false);
+    const navigated=lastPublicLocation!==null&&lastPublicLocation!==location;
+    lastPublicLocation=location;
+    if(navigated&&(!window.location.hash || window.location.hash.startsWith('#token='))){
+      mainRef.current?.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  },[location,active]);
   return <>
-    <header className="topbar">
+    <a className="contest-skip-link" href="#contest-main" onClick={e=>{e.preventDefault();mainRef.current?.focus();mainRef.current?.scrollIntoView({block:'start'});}}>Skip to main content</a>
+    <header className="topbar contest-topbar">
       <Brand />
-      <nav className="topnav" aria-label="Main navigation">
-        <Link href="/" className={location === '/' ? 'nav-active' : ''} data-testid="link-discover"><Sparkles size={14} /> Discover</Link>
-        {location === '/' ? <a href="#collection" data-testid="link-collection"><CircleDot size={14} /> The archive</a> : <Link href="/" data-testid="link-collection"><CircleDot size={14} /> The archive</Link>}
-        <Link href="/launch" className={location === '/launch' ? 'nav-active' : ''} data-testid="link-launch"><Megaphone size={14} /> Launch</Link>
-        <Link href="/submit" className={location === '/submit' ? 'nav-active' : ''} data-testid="link-submit-move"><Zap size={14} /> Submit a move</Link>
-        <Link href="/showdown" className={location === '/showdown' ? 'nav-active' : ''} data-testid="link-showdown"><CircleDot size={14} /> Free showdown</Link>
-        <Link href="/gallery">Stage 2 — Vote</Link>
-        <Link href="/create-still">Free still upload</Link>
-        <Link href="/championship">Stage 3</Link>
-        <Link href="/promoter">Promoter program</Link>
-        <Link href="/merch">Merchandise</Link>
+      <button ref={menuRef} type="button" className="contest-menu-button" aria-expanded={menuOpen} aria-controls="contest-navigation" onClick={()=>setMenuOpen(o=>!o)} onKeyDown={e=>{if(e.key==="Escape"&&menuOpen)setMenuOpen(false);}}>{menuOpen?'Close menu':'Open menu'}</button>
+      <nav id="contest-navigation" className={'topnav contest-nav '+(menuOpen?'contest-nav-open':'')} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'&&menuOpen){setMenuOpen(false);menuRef.current?.focus();}}}>
+        {contestNavigation.map(([path,label])=><Link key={path} href={path} className={active===path?'nav-active':''} aria-current={active===path?(location===path?'page':'location'):undefined} onClick={()=>setMenuOpen(false)}>{label}</Link>)}
       </nav>
-      <span className="public-label"><span /> OPEN ARCHIVE · NO LOGIN</span>
     </header>
-    {children}
-    <footer className="footer">
+    <div className="contest-preview-notice"><strong>Development preview.</strong> Browse the guide and available examples. Official public entries, voting, championship operation and purchases are not launched.</div>
+    <div id="contest-main" ref={mainRef} tabIndex={-1}>{children}</div>
+    <footer className="footer contest-footer">
       <Brand />
-      <span>Study the detail. Feel the game.</span>
-      <span className="footer-note">A public archive for sports people.</span>
+      <Link href="/how-to-play">How to Play</Link><Link href="/rules">Help &amp; Rules</Link>
+      <span className="footer-note">Public browsing does not require an account.</span>
     </footer>
   </>;
 }
@@ -141,12 +164,12 @@ function MoveTile({ card, index }: { card: ArchiveTile; index: number }) {
   </article>;
 }
 
-function Collection() {
+function Collection({mode='home'}:{mode?:'home'|'archive'|'pro'} = {}) {
   const { data: cards, isLoading, isError, refetch } = useListMoveCards({
     query: { queryKey: getListMoveCardsQueryKey() },
   });
   const community = useListCommunityCards({
-    query: { queryKey: getListCommunityCardsQueryKey(), refetchOnMount: 'always' },
+    query: { queryKey: getListCommunityCardsQueryKey(), refetchOnMount: 'always', enabled:mode!=='pro' },
   });
   const [search, setSearch] = useState('');
   const [era, setEra] = useState('All eras');
@@ -161,7 +184,7 @@ function Collection() {
       href: `/cards/${card.slug}`,
       isCommunity: false,
     })),
-    ...(community.data ?? []).map((card: CommunityCard) => ({
+    ...(mode==='pro'?[]:community.data ?? []).map((card: CommunityCard) => ({
       id: card.id,
       slug: `community-${card.id}`,
       href: `/community-cards/${card.id}`,
@@ -175,7 +198,7 @@ function Collection() {
       sourceType: 'user_clip' as const,
       isCommunity: true,
     })),
-  ], [cards, community.data]);
+  ], [cards, community.data,mode]);
   const sports = useMemo(() => [...new Set(archiveCards.map((card) => card.sport))].sort(), [archiveCards]);
   const moves = useMemo(() => [...new Set(archiveCards
     .filter((card) => sport === 'All sports' || card.sport === sport)
@@ -189,13 +212,13 @@ function Collection() {
       && (source === 'All clips' || card.sourceType === (source === 'Official sources' ? 'official' : 'user_clip'));
   }), [archiveCards, era, move, search, source, sport]);
   const featured = archiveCards.find((card) => card.athleteName.toLowerCase().includes('kobe')) ?? archiveCards[0];
-  const loading = isLoading || community.isLoading;
-  const archiveError = isError || community.isError;
-  const retryArchive = () => { void refetch(); void community.refetch(); };
+  const loading = isLoading;
+  const archiveError = isError;
+  const retryArchive = () => { void refetch(); if(mode!=='pro')void community.refetch(); };
 
   return <Shell>
     <main className="page">
-      <section className="hero">
+      {mode==='home'?<section className="hero">
         <div className="hero-orb" />
         <div className="hero-copy">
       <div className="eyebrow"><Sparkles size={12} /> THE OPEN PRO SPORTS ARCHIVE</div>
@@ -203,9 +226,9 @@ function Collection() {
           <p>One play at a time. Explore the footwork, timing, and little decisions behind classic and current players’ most memorable moves.</p>
           <div className="hero-actions">
             <a href="#collection" className="button-primary" data-testid="button-browse">Browse the archive <ChevronRight size={16} /></a>
-            <Link href="/submit" className="button-submit" data-testid="button-submit-digital-card">Submit your move <Zap size={15} /></Link>
+            <Link href="/create" className="button-submit" data-testid="button-submit-digital-card">Create a card <Zap size={15} /></Link>
           </div>
-          <div className="hero-footnote"><span className="pulse-dot" /> FREE ENTRY <b>·</b> NO LOGIN OR OWNER CODE</div>
+          <div className="hero-footnote"><span className="pulse-dot" /> FREE ENTRY WHEN RELEASED <b>·</b> NO ACCOUNT REQUIRED</div>
         </div>
         {featured ? <Link href={`/cards/${featured.slug}`} className="feature-card" data-testid={`featured-card-${featured.slug}`}>
           <CardArt card={featured} large />
@@ -216,13 +239,13 @@ function Collection() {
           </div>
         </Link> : <div className="feature-placeholder"><CircleDot size={52} /><span>THE ARCHIVE IS WARMING UP</span></div>}
         <div className="hero-stamp"><span>STUDY</span><i>THE</i><b>GAME</b></div>
-      </section>
+      </section>:<section className="archive contest-info"><h1>{mode==='pro'?'Pro Athlete Cards':'Viral Reel Archive'}</h1><p>{mode==='pro'?'Browse existing professional-move reference cards. Reference availability is not an endorsement, license or championship qualification.':'Explore available reference cards and approved community archive entries. Free still-card voting is available in the Vote section when released.'}</p></section>}
 
-      <StageDirectory />
+      {mode==='home'&&<StageDirectory />}
       <section className="archive" id="collection">
         <div className="archive-head">
           <div><div className="eyebrow"><Film size={12} /> THE COLLECTION</div><h2>Moves worth rewinding.</h2></div>
-          <span className="archive-count" data-testid="text-card-count">{cards === undefined ? "…" : (cards.length)}<small> / 500 CARDS</small><span className="archive-target-note">PROFESSIONAL CARD TARGET</span></span>
+          <span className="archive-count" data-testid="text-card-count">{cards === undefined ? "…" : (cards.length)}<small> / 500 CARDS</small><span className="archive-target-note">INITIAL PROFESSIONAL CARD TARGET</span></span>
         </div>
         <div className="filters">
           <label className="search-field"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a player or move..." aria-label="Search players and moves" data-testid="input-search" /></label>
@@ -237,13 +260,14 @@ function Collection() {
             <option>All moves</option>{moves.map((item) => <option key={item}>{item}</option>)}
           </select></label>
         </div>
+        {mode!=='pro'&&community.isError&&<p role="status">Community video archive is not available in this preview. Professional references are listed independently.</p>}
         {loading ? <LoadingState /> : archiveError ? <ErrorState onRetry={retryArchive} /> :
           !archiveCards.length ? <div className="state-panel empty-panel" data-testid="status-empty"><CircleDot size={27} /><h2>The archive is taking shape.</h2><p>Approved participant cards will join the collection here.</p></div> :
           filtered.length ? <div className="card-grid">{filtered.map((card, index) => <MoveTile key={card.id} card={card} index={index} />)}</div> :
           <div className="state-panel empty-panel" data-testid="status-no-results"><Search size={25} /><h2>No plays found.</h2><p>Try a different player, sport, move, era, or source.</p><button className="text-button" onClick={() => { setSearch(''); setEra('All eras'); setSource('All clips'); setSport('All sports'); setMove('All moves'); }} data-testid="button-clear-filters">Clear filters</button></div>}
         <div className="collection-note"><span>01 — {String(archiveCards.length).padStart(2, '0')}</span><p>Not every clip tells the whole story. Follow the source, then watch the feet.</p><span className="note-line" /></div>
       </section>
-      <MoveMerchCollection />
+      {mode==='home'&&<MoveMerchCollection />}
     </main>
   </Shell>;
 }
@@ -540,9 +564,9 @@ function Launch() {
 
 
 const stagePages = [
-  { stage: 1, title: 'Create & Submit', pages: [['/', 'Main website and card gallery'], ['/submit', 'Signature move submission'], ['/creator-cards/:id', 'Creator card and motion-card access'], ['/community-cards/:id', 'Community trading cards'], ['/showdown', 'Free contest and voting'], ['/launch', 'Official show announcement'], ['/studio/results', 'Contest results']] },
-  { stage: 2, title: 'Signature Move Showdown', pages: [['/gallery', 'Public still trading-card collection'], ['/create-still', 'Upload a free still card'], ['/community-cards/:id', 'Individual trading card'], ['/leaderboard', 'Card standings'], ['/my-cards', 'Participant-owned cards'], ['/rules', 'Pre-bracket voting and qualification rules']] },
-  { stage: 3, title: 'Championship Brackets', pages: [['/championship', 'Championship entrance'], ['/qualification', 'Stage 3 qualification information'], ['/qualified-cards', 'Qualified cards'], ['/bracket', 'Card-versus-card competition'], ['/matchup/:id', 'Individual championship matchup']] },
+  { stage:1,title:'Motion Cards — optional',summary:'Optional $2 motion card when released; no purchase is required for the contest. Original footage rendering is still in development.',pages:[['/create','Choose a card type'],['/submit','Motion-card submission preview'],['/my-account','Open a private creator receipt']]},
+  { stage:2,title:'Still Cards & Free Voting',summary:'Free direct still upload or select a frame from original footage. Independent card likes and matchup votes are separate.',pages:[['/create-still','Create a free still card'],['/gallery','Vote and browse still cards'],['/leaderboard','Still-card standings'],['/rules','Voting rules']]},
+  { stage:3,title:'Championship Brackets',summary:'1,000 accepted likes on a single eligible still card. A full category has 64 contestants, 63 matches, and a Final Showdown.',pages:[['/championship','Championship entrance'],['/qualification','Stage 3 qualification'],['/bracket','Championship bracket information'],['/final-showdown','Final Showdown']]},
 ] as const;
 
 function TradingGallery() {
@@ -580,10 +604,10 @@ function PromoterProgram() {
   </section></main></Shell>;
 }
 function PromoterApply() {
-  return <Shell><main className="page"><PromoterApplication /></main></Shell>;
+  return <Shell><main className="page"><AccountProvider><PromoterApplication /></AccountProvider></main></Shell>;
 }
 function PromoterDashboard() {
-  return <Shell><main className="page"><PersonalPromoterDashboard /></main></Shell>;
+  return <Shell><main className="page"><AccountProvider><PersonalPromoterDashboard /></AccountProvider></main></Shell>;
 }
 type PromoterQueueItem = { id: number; status: string; referralCode: string | null; eligibilityVerified: boolean; guardianConsentVerified: boolean };
 type RecruitmentOrganization = {id: number; name: string; recruitmentCode: string; active: boolean};
@@ -681,35 +705,63 @@ function PrivateMerchStudio() {
 }
 
 function StageDirectory() {
-  return <section className="archive" aria-label="Three contest stages">
+  return <section className="archive contest-info" aria-label="Three contest stages">
     <h2>Cup of Tea — Signature Move Showdown</h2>
-    {stagePages.map(stage => <section key={stage.stage}>
-      <h3>Stage {stage.stage} — {stage.title}</h3>
-      <ul>{stage.pages.map(([path, label]) => <li key={path}>{path.includes(':id') ? <span>{label} — open an individual card or matchup when available</span> : <Link href={path}>{label}</Link>}</li>)}</ul>
-    </section>)}
+    <div className="contest-stage-grid">{stagePages.map(stage => <article className="state-panel contest-stage" key={stage.stage}>
+      <h3>Stage {stage.stage} — {stage.title}</h3><p>{stage.summary}</p>
+      <ul>{stage.pages.map(([path,label])=><li key={path}><Link href={path}>{label}</Link></li>)}</ul>
+    </article>)}</div>
   </section>;
 }
-
-function StagePage({ heading, description }: { heading: string; description: string }) {
-  return <Shell><main className="page"><section className="state-panel">
-    <h1>{heading}</h1><p>{description}</p>
-    <p role="status">Integration pending. No live standings, ownership, qualification or championship results are asserted on this page.</p>
-    <Link href="/submit" className="button-primary">Submit a move</Link>
-    <Link href="/showdown">Existing free showdown</Link>
-  </section><StageDirectory /></main></Shell>;
+function InfoPage({heading,children}:{heading:string;children:ReactNode}){
+  return <Shell><main className="page"><section className="state-panel contest-info"><h1>{heading}</h1>{children}</section></main></Shell>;
 }
-
+function HowToPlay(){
+  return <InfoPage heading="How to Play"><p>Anyone can learn about the contest without registration. Real participation and official voting are not launched yet.</p>
+    <ol className="contest-steps"><li>Choose an original move, a professional recreation or an approved design pathway.</li><li>Choose <Link href="/create-still">free still-card entry</Link>; optionally choose a motion card when available for $2.</li><li>Use original, rights-cleared footage or a still image; check permission before submission.</li><li>Submit the card for moderation. Keep your submission receipt if provided.</li><li>Share an approved still card and browse <Link href="/gallery">free voting</Link>.</li><li>Like a card independently of matchup voting. No purchase, login or email is required for voters.</li><li>At Stage 3, check <Link href="/qualification">qualification</Link> when one still card reaches 1,000 accepted likes.</li><li>Follow <Link href="/championship">championship brackets</Link> and the <Link href="/final-showdown">Final Showdown</Link> when official results are published.</li></ol>
+    <p><Link className="button-primary" href="/create">Choose a card type</Link> <Link href="/rules">Read contest rules</Link></p>
+  </InfoPage>;
+}
+function CreateCard(){
+  return <InfoPage heading="Create a Card"><p>No purchase or promoter registration is required for still-card entry. Submission previews remain gated until release.</p>
+    <div className="contest-stage-grid"><article className="state-panel"><h2>Free still card</h2><p>Upload an original image or select a frame locally from your original footage. Qualified still cards do not need a paid motion card.</p><Link className="button-primary" href="/create-still">Open still-card generator preview</Link></article>
+    <article className="state-panel"><h2>Optional $2 motion card</h2><p>Stage 1 submission preview. Approved source footage: 4–90 seconds, output four seconds, vertical 9:16. Original-footage motion rendering and purchases are not released.</p><Link className="button-primary" href="/submit">Open motion submission preview</Link></article>
+    <article className="state-panel"><h2>Professional recreation</h2><p>Study an available reference, then choose an original performance to recreate. Reference rights and competition eligibility require review.</p><Link href="/pro-athlete-cards">Browse reference cards</Link></article></div>
+  </InfoPage>;
+}
+function ChampionshipEntrance(){return <InfoPage heading="Championship Brackets"><p>Stage 3 only. One eligible still card must reach 1,000 accepted independent likes. This threshold is not itself a championship score or guaranteed placement.</p><p>Each full eligible category has 64 contestants in six single-elimination rounds (63 matchups). Smaller brackets may be used. Entry is free.</p><p role="status">Review-only bracket and judging functionality exists; official public fixtures and standings have not been released.</p><ul><li><Link href="/qualification">Check qualification in review</Link></li><li><Link href="/bracket">Understand the bracket</Link></li><li><Link href="/final-showdown">Final Showdown</Link></li><li><Link href="/gallery">Return to still-card voting</Link></li></ul></InfoPage>;}
+function BracketInfo(){return <InfoPage heading="Championship bracket"><p>64 → 32 → 16 → 8 → 4 → 2 → 1. Same-category competition; smaller fields may be used if needed.</p><p role="status">Official seed assignments, matchups and winners are not published. The private review bracket must not be treated as official standings.</p><Link href="/qualification">Qualification</Link> · <Link href="/final-showdown">Final Showdown</Link></InfoPage>;}
+function FinalShowdown(){return <InfoPage heading="Final Showdown"><p>Stage 3 concludes with finalists, the championship result and champion cards. No official finalist, champion, prize or result is published yet.</p><p>Judging is out of 100 points: execution 20, originality 15, difficulty 10, precision/control 10, style 10, challenge or declared move 15, and proportional public matchup votes 20. Qualification likes are not judging points.</p><Link href="/championship">Championship Brackets</Link> · <Link href="/rules">Help &amp; Rules</Link></InfoPage>;}
+function HelpRules(){return <InfoPage heading="Help & Rules"><h2>Entry and voting</h2><p>Free approved still cards can qualify at 1,000 accepted independent likes without any purchase. One matchup vote per voter, plus one independent like per still card. Browser-based integrity controls do not prove unique humans; acceptance requires review. No mandatory voter account or email.</p><h2>Championship and promotion</h2><p>Stage 3 handles qualification only. Official results and competition dates remain pending. The 6 AM–6 PM Central promotional operating window is a general campaign rule, not a voting cutoff or required individual shift.</p><h2>Privacy, permission and legal status</h2><p>Use only media you have permission to share. Competition rules, privacy, consent, copyright and applicable safeguards are in pre-release review; the development preview is not an invitation to upload real participant information or pay. Effective notice and support/contact details must be completed before public launch.</p><h2>Finding your way</h2><p>Use the menu, keyboard Tab, or Skip to main content. <Link href="/how-to-play">How to Play</Link> explains each stage. <Link href="/my-account">My Account</Link> explains private receipts and promoter access.</p></InfoPage>;}
+function MyAccount(){
+ const [receipt,setReceipt]=useState(''),[error,setError]=useState('');
+ function openReceipt(e:FormEvent){e.preventDefault();setError('');
+  try{const url=new URL(receipt.trim(),window.location.origin);const token=new URLSearchParams(url.hash.slice(1)).get('token');
+   if(url.origin!==window.location.origin||!/^\/creator-cards\/[A-Za-z0-9-]+$/.test(url.pathname)||!token||!/^[A-Za-z0-9_-]{43}$/.test(token)||url.search)throw new Error();
+   window.location.assign(url.pathname+'#token='+encodeURIComponent(token));
+  }catch{setError('Paste the complete private creator link from your receipt on this same site.');}}
+ return <InfoPage heading="My Account"><p>Contestants, voters, fans and spectators do not need an account. A motion submission provides a private creator link; keep it confidential. There is not yet a private still-card ownership dashboard.</p>
+ <form autoComplete="off" onSubmit={openReceipt} className="contest-receipt-form"><label htmlFor="creator-receipt">Private creator receipt link</label><input id="creator-receipt" type="password" autoComplete="off" value={receipt} onChange={e=>setReceipt(e.target.value)} required aria-describedby="receipt-help"/><p id="receipt-help">Open a link from your submission receipt. This page does not store or transmit your pasted link.</p><button className="button-primary" type="submit">Open private creator card</button>{error&&<p role="alert">{error}</p>}</form>
+ <h2>Registered promoters</h2><p>Promotional registration is separate from ordinary participation. Recruitment is not open yet.</p><Link href="/promoter">Promotional opportunities</Link> · <Link href="/promoter/dashboard">Existing promoter dashboard</Link>
+ </InfoPage>;
+}
 export default function App() {
   return <Switch>
-    <Route path="/sign-in/*?" component={PromoterSignIn} />
-    <Route path="/sign-up/*?" component={PromoterSignUp} />
-    <Route path="/" component={Collection} />
+    <Route path="/sign-in/*?">{()=><Shell><AccountProvider><PromoterSignIn/></AccountProvider></Shell>}</Route>
+    <Route path="/sign-up/*?">{()=><Shell><AccountProvider><PromoterSignUp/></AccountProvider></Shell>}</Route>
+    <Route path="/">{()=><Collection/>}</Route>
+    <Route path="/how-to-play" component={HowToPlay}/>
+    <Route path="/create" component={CreateCard}/>
+    <Route path="/archive">{()=><Collection mode="archive"/>}</Route>
+    <Route path="/pro-athlete-cards">{()=><Collection mode="pro"/>}</Route>
+    <Route path="/final-showdown" component={FinalShowdown}/>
+    <Route path="/my-account" component={MyAccount}/>
     <Route path="/cards/:slug" component={Detail} />
-    <Route path="/community-cards/:id" component={CommunityCardPage} />
-    <Route path="/showdown" component={Showdown} />
+    <Route path="/community-cards/:id">{()=><Shell><CommunityCardPage/></Shell>}</Route>
+    <Route path="/showdown">{()=><Shell><Showdown/></Shell>}</Route>
     <Route path="/launch" component={Launch} />
-    <Route path="/submit" component={SubmissionBuilder} />
-    <Route path="/creator-cards/:id" component={CreatorCardPage} />
+    <Route path="/submit">{()=><Shell><SubmissionBuilder/></Shell>}</Route>
+    <Route path="/creator-cards/:id">{()=><Shell><CreatorCardPage/></Shell>}</Route>
     <Route path="/review" component={SubmissionReview} />
     <Route path="/studio/results" component={ContestResults} />
     <Route path="/owner" component={OwnerStudio} />
@@ -723,13 +775,13 @@ export default function App() {
     <Route path="/owner/championship-review">{() => <main className="page"><ChampionshipReview/></main>}</Route>
     <Route path="/owner/still-cards">{() => <main className="page"><StillCardOwnerReview/></main>}</Route>
     <Route path="/leaderboard">{() => <Shell><main className="page"><StillCardGallery leaderboard/></main></Shell>}</Route>
-    <Route path="/my-cards">{() => <StagePage heading="My cards" description="Private ownership access requires secure authentication." />}</Route>
+    <Route path="/my-cards" component={MyAccount}/>
     <Route path="/qualification">{() => <Shell><main className="page"><StillCardGallery qualified/></main></Shell>}</Route>
-    <Route path="/rules">{() => <StagePage heading="Pre-bracket rules" description="Stage 2 entry and voting are free: one vote per matchup, plus one independent verified like per voter per still card. Only independent verified likes count toward 1,000. Qualification occurs only in Stage 3. Public free voting uses anonymous browser identifiers and server-side duplicate controls; eligibility is subject to integrity review." />}</Route>
-    <Route path="/championship">{() => <StagePage heading="Championship" description="Stage 3 handles qualification at 1,000 verified likes, sorting and championship brackets. The standard is 64 contestants per eligible category; smaller brackets may be used. Official bracket processing is not connected yet." />}</Route>
+    <Route path="/rules" component={HelpRules}/>
+    <Route path="/championship" component={ChampionshipEntrance}/>
     <Route path="/qualified-cards">{() => <Shell><main className="page"><StillCardGallery qualified/></main></Shell>}</Route>
-    <Route path="/bracket">{() => <StagePage heading="Championship bracket" description="The approved standard is a 64-contestant single-elimination bracket (63 matchups), with smaller brackets as needed. Official matchups will appear after verified qualification and bracket setup." />}</Route>
-    <Route path="/matchup/:id">{() => <StagePage heading="Championship matchup" description="Matchup data and voting are not yet connected." />}</Route>
+    <Route path="/bracket" component={BracketInfo}/>
+    <Route path="/matchup/:id">{()=><InfoPage heading="Championship matchup"><p role="status">This official matchup is not available. Review ballots are not official public fixtures.</p><Link href="/bracket">Back to bracket information</Link></InfoPage>}</Route>
     <Route path="/promoter" component={PromoterProgram} />
     <Route path="/promoter/apply" component={PromoterApply} />
     <Route path="/promoter/dashboard" component={PromoterDashboard} />
