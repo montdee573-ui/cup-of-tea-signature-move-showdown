@@ -136,3 +136,12 @@ export async function deleteStudioReferenceClip(objectPath: string): Promise<voi
 export async function deleteMoveSubmissionVideo(id: string): Promise<void> {
   await moveSubmissionVideoFile(id).delete({ ignoreNotFound: true });
 }
+
+export function stillCardImageFile(id: string): File {
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw new Error("Invalid still card ID");
+  const { bucketName, objectName } = parsePrivatePath(`still-cards/${id}.jpg`);
+  return storage.bucket(bucketName).file(objectName);
+}
+export async function saveStillCardImage(id:string,bytes:Buffer):Promise<void> {
+  await stillCardImageFile(id).save(bytes,{resumable:false,metadata:{contentType:"image/jpeg",cacheControl:"private, no-store, max-age=0"}});
+}

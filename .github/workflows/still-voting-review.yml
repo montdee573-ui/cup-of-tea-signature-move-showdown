@@ -1,0 +1,50 @@
+name: SigDuel still voting review
+on:
+  push:
+    branches: ["review/sigduel-finalizations-001-008-2026-12-15"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: review
+          POSTGRES_PASSWORD: disposable-review-password
+          POSTGRES_DB: sigduel_review
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U review -d sigduel_review"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg postgresql-client
+      - run: node --experimental-strip-types --test artifacts/api-server/src/lib/still-voting.review.test.mjs artifacts/api-server/src/lib/three-stage-eligibility.review.test.mjs
+      - name: Disposable PostgreSQL qualification checks
+        env:
+          PGPASSWORD: disposable-review-password
+        run: |
+          psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.sql
+          psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.review-test.sql
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck:libs
+      - run: pnpm --filter @workspace/api-server typecheck
+      - run: pnpm --filter @workspace/signature-move-showdown typecheck
+      - run: pnpm --filter @workspace/signature-move-showdown build
+        env:
+          PORT: "5173"
+          BASE_PATH: /
+      - run: pnpm --filter @workspace/api-server build

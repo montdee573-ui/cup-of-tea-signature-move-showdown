@@ -13,6 +13,7 @@ import contestResultsRouter from "./contest-results";
 import resendWebhookRouter from "./resend-webhook";
 import creatorCardsRouter from "./creator-cards";
 import campaignMediaRouter from "./campaign-media";
+import stillCardVotingRouter from "./still-card-voting";
 
 import promotersRouter from "./promoters";
 
@@ -28,6 +29,7 @@ router.use(studioRouter);
 router.use(merchRouter);
 router.use(moveSubmissionsRouter);
 router.use(communityCardsRouter);
+router.use(stillCardVotingRouter);
 router.use(showdownsRouter);
 router.use(contestResultsRouter);
 router.use(resendWebhookRouter);

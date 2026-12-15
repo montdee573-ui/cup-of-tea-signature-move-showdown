@@ -32,3 +32,5 @@ export * from "./studio-reference-clips";
 export { promotersTable, promoterCommissionsTable, recruitmentOrganizationsTable, recruitmentStaffTable } from "./promoters";
 
 export * from "./organization-cash";
+
+export * from "./still-card-voting";

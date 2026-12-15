@@ -29,6 +29,7 @@ import {
 import type { CommunityCard, MoveCard, StudioReel } from '@workspace/api-client-react';
 import SubmissionBuilder from './pages/SubmissionBuilder';
 import SubmissionReview from './pages/SubmissionReview';
+import { FreeStillUpload, StillCardGallery, IndividualStillCard, StillCardOwnerReview } from './pages/StillCardVoting';
 import CommunityCardPage from './pages/CommunityCard';
 import Showdown from './pages/Showdown';
 import ContestResults from './pages/ContestResults';
@@ -60,7 +61,8 @@ function Shell({ children }: { children: ReactNode }) {
         <Link href="/launch" className={location === '/launch' ? 'nav-active' : ''} data-testid="link-launch"><Megaphone size={14} /> Launch</Link>
         <Link href="/submit" className={location === '/submit' ? 'nav-active' : ''} data-testid="link-submit-move"><Zap size={14} /> Submit a move</Link>
         <Link href="/showdown" className={location === '/showdown' ? 'nav-active' : ''} data-testid="link-showdown"><CircleDot size={14} /> Free showdown</Link>
-        <Link href="/gallery">Stage 2</Link>
+        <Link href="/gallery">Stage 2 — Vote</Link>
+        <Link href="/create-still">Free still upload</Link>
         <Link href="/championship">Stage 3</Link>
         <Link href="/promoter">Promoter program</Link>
         <Link href="/merch">Merchandise</Link>
@@ -536,7 +538,7 @@ function Launch() {
 
 const stagePages = [
   { stage: 1, title: 'Create & Submit', pages: [['/', 'Main website and card gallery'], ['/submit', 'Signature move submission'], ['/creator-cards/:id', 'Creator card and motion-card access'], ['/community-cards/:id', 'Community trading cards'], ['/showdown', 'Free contest and voting'], ['/launch', 'Official show announcement'], ['/studio/results', 'Contest results']] },
-  { stage: 2, title: 'Signature Move Showdown', pages: [['/gallery', 'Public still trading-card collection'], ['/community-cards/:id', 'Individual trading card'], ['/leaderboard', 'Card standings'], ['/my-cards', 'Participant-owned cards'], ['/rules', 'Pre-bracket voting and qualification rules']] },
+  { stage: 2, title: 'Signature Move Showdown', pages: [['/gallery', 'Public still trading-card collection'], ['/create-still', 'Upload a free still card'], ['/community-cards/:id', 'Individual trading card'], ['/leaderboard', 'Card standings'], ['/my-cards', 'Participant-owned cards'], ['/rules', 'Pre-bracket voting and qualification rules']] },
   { stage: 3, title: 'Championship Brackets', pages: [['/championship', 'Championship entrance'], ['/qualification', 'Stage 3 qualification information'], ['/qualified-cards', 'Qualified cards'], ['/bracket', 'Card-versus-card competition'], ['/matchup/:id', 'Individual championship matchup']] },
 ] as const;
 
@@ -546,10 +548,10 @@ function TradingGallery() {
   const cards = (community.data ?? []).filter(card => [card.displayName, card.handle, card.moveName, card.sport].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
   return <Shell><main className="page"><section className="archive">
     <div className="eyebrow">STAGE 2</div><h1>Community trading-card gallery</h1>
-    <p>Browse approved community entries. Still-card conversion and verified likes are not yet connected.</p>
+    <p>Browse the existing community video archive; independent still-card likes are recorded in the free still-card gallery.</p>
     <label className="search-field"><Search size={16}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search community cards" aria-label="Search community cards"/></label>
     {community.isLoading ? <LoadingState /> : community.isError ? <ErrorState onRetry={() => void community.refetch()} /> : cards.length === 0 ? <p role="status">No matching community cards.</p> : <div className="card-grid">{cards.map((card, index) => <MoveTile key={card.id} index={index} card={{ id: card.id, slug: 'community-' + card.id, href: '/community-cards/' + card.id, athleteName: card.displayName, sport: card.sport, era: 'Community', team: card.team ?? '', moveName: card.moveName, tagline: card.handle + ' · ' + card.category, coverImageUrl: null, sourceType: 'user_clip', isCommunity: true }} />)}</div>}
-    <Link href="/qualification">Stage 3 qualification information</Link>
+    <Link href="/gallery">Free uploaded still-card voting</Link> · <Link href="/qualification">Stage 3 qualification information</Link>
   </section></main></Shell>;
 }
 
@@ -657,7 +659,12 @@ function OwnerPromoters() {
 }
 
 function OwnerStudio() {
-  return <main className="page"><Studio /></main>;
+  const session = useGetStudioSession({ query: { queryKey: getGetStudioSessionQueryKey(), retry: false, refetchOnWindowFocus: true } });
+  return <main className="page"><Studio />{session.data?.authenticated && <Link href="/owner/still-cards">Review uploaded still cards</Link>}</main>;
+}
+function StillCardDetailRoute() {
+  const { id = "" } = useParams<{id:string}>();
+  return <Shell><main className="page"><IndividualStillCard id={id}/></main></Shell>;
 }
 
 function PrivateMerchStudio() {
@@ -704,13 +711,17 @@ export default function App() {
     <Route path="/studio/results" component={ContestResults} />
     <Route path="/owner" component={OwnerStudio} />
     <Route path="/owner/merch" component={PrivateMerchStudio} />
-    <Route path="/gallery" component={TradingGallery} />
-    <Route path="/leaderboard">{() => <StagePage heading="Leaderboard" description="Verified unique likes per still card." />}</Route>
+    <Route path="/gallery">{() => <Shell><main className="page"><StillCardGallery/></main></Shell>}</Route>
+    <Route path="/community-gallery" component={TradingGallery} />
+    <Route path="/create-still">{() => <Shell><main className="page"><FreeStillUpload/></main></Shell>}</Route>
+    <Route path="/still-cards/:id" component={StillCardDetailRoute} />
+    <Route path="/owner/still-cards">{() => <main className="page"><StillCardOwnerReview/></main>}</Route>
+    <Route path="/leaderboard">{() => <Shell><main className="page"><StillCardGallery leaderboard/></main></Shell>}</Route>
     <Route path="/my-cards">{() => <StagePage heading="My cards" description="Private ownership access requires secure authentication." />}</Route>
-    <Route path="/qualification">{() => <StagePage heading="Qualification" description="Upload a card through Create a Card. Stage 3 qualification requires 1,000 verified independent likes on that approved still card. Matchup votes are separate. Verification, eligibility processing and dates are not connected yet." />}</Route>
-    <Route path="/rules">{() => <StagePage heading="Pre-bracket rules" description="Stage 2 entry and voting are free: one vote per matchup, plus one independent verified like per voter per still card. Only independent verified likes count toward 1,000. Qualification occurs only in Stage 3. Verified still-card voting is not connected yet." />}</Route>
+    <Route path="/qualification">{() => <Shell><main className="page"><StillCardGallery qualified/></main></Shell>}</Route>
+    <Route path="/rules">{() => <StagePage heading="Pre-bracket rules" description="Stage 2 entry and voting are free: one vote per matchup, plus one independent verified like per voter per still card. Only independent verified likes count toward 1,000. Qualification occurs only in Stage 3. Public free voting uses anonymous browser identifiers and server-side duplicate controls; eligibility is subject to integrity review." />}</Route>
     <Route path="/championship">{() => <StagePage heading="Championship" description="Stage 3 handles qualification at 1,000 verified likes, sorting and championship brackets. The standard is 64 contestants per eligible category; smaller brackets may be used. Official bracket processing is not connected yet." />}</Route>
-    <Route path="/qualified-cards">{() => <StagePage heading="Qualified cards" description="Only server-verified eligible cards will appear here." />}</Route>
+    <Route path="/qualified-cards">{() => <Shell><main className="page"><StillCardGallery qualified/></main></Shell>}</Route>
     <Route path="/bracket">{() => <StagePage heading="Championship bracket" description="The approved standard is a 64-contestant single-elimination bracket (63 matchups), with smaller brackets as needed. Official matchups will appear after verified qualification and bracket setup." />}</Route>
     <Route path="/matchup/:id">{() => <StagePage heading="Championship matchup" description="Matchup data and voting are not yet connected." />}</Route>
     <Route path="/promoter" component={PromoterProgram} />
