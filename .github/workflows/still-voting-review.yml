@@ -40,6 +40,13 @@ jobs:
           psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.sql
           psql -h localhost -U review -d sigduel_review -v ON_ERROR_STOP=1 -f lib/db/migrations/20261215_still_card_voting.review-test.sql
       - run: pnpm install --frozen-lockfile
+      - name: Express route integration with disposable PostgreSQL
+        working-directory: artifacts/api-server
+        env:
+          DATABASE_URL: postgresql://review:disposable-review-password@127.0.0.1:5432/sigduel_review
+        run: |
+          node src/routes/still-voting-test-build.mjs
+          node --test dist/still-voting-api.review.test.cjs
       - run: pnpm run typecheck:libs
       - run: pnpm --filter @workspace/api-server typecheck
       - run: pnpm --filter @workspace/signature-move-showdown typecheck
