@@ -26,3 +26,6 @@ Owner approved direct free uploaded still cards, no required player or voter log
 5. [Legal review pack and release gates](legal-review/README.md)
 
 No approvals invented, #009 remains excluded, no release to main or production. Do not treat documentation completion as functionality, legal clearance, or payment activation.
+
+## Additional December 15 still-card approval
+[Original still views and motion-to-still addendum](STILL-CARD-VIEWS-AND-MOTION-TO-STILL-2026-12-15.md) — all 12 archived camera operations preserved, direct free still upload retained, local original-footage frame capture and private generated-reel still export added for review. Automated generation and real public entry remain pending.

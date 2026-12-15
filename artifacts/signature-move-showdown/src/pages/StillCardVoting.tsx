@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { captureStillFrame } from "../lib/capture-still-frame";
 import { Link } from "wouter";
 
 type Card = { id:string; displayName:string; moveName:string; sport:string; division:string; likes:number };
@@ -19,12 +20,22 @@ function encodeMetadata(data:unknown){const bytes=new TextEncoder().encode(JSON.
 
 export function FreeStillUpload(){
   const [file,setFile]=useState<File|null>(null);
+  const [videoUrl,setVideoUrl]=useState<string|null>(null);
+  const [capturing,setCapturing]=useState(false);
+  const videoRef=useRef<HTMLVideoElement>(null);
+  useEffect(()=>()=>{if(videoUrl) URL.revokeObjectURL(videoUrl);},[videoUrl]);
+  async function capture() {
+    if(!videoRef.current||capturing||busy)return;
+    setCapturing(true);setMessage("");
+    try{setFile(await captureStillFrame(videoRef.current));setMessage("Still frame selected. Review your rights consent before submitting.");}
+    catch(e){setMessage(errorText(e));}finally{setCapturing(false);}
+  }
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const [draft,setDraft]=useState({displayName:"",moveName:"",sport:"",division:"Open",consent:false});
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    if(!file||!draft.consent||busy)return;
+    if(!file||!draft.consent||busy||capturing)return;
     if(!["image/jpeg","image/png"].includes(file.type)||file.size>5*1024*1024){setMessage("Choose a JPEG or PNG up to 5 MB.");return;}
     setBusy(true);setMessage("");
     try{
@@ -41,9 +52,16 @@ export function FreeStillUpload(){
       <label>Signature move <input required maxLength={60} value={draft.moveName} onChange={e=>setDraft({...draft,moveName:e.target.value})}/></label>
       <label>Sport or category <input required maxLength={50} value={draft.sport} onChange={e=>setDraft({...draft,sport:e.target.value})}/></label>
       <label>Division <select value={draft.division} onChange={e=>setDraft({...draft,division:e.target.value})}>{["Open","Men's","Women's","Mixed"].map(d=><option key={d}>{d}</option>)}</select></label>
-      <label>Still image (JPEG or PNG, max 5 MB) <input required type="file" accept="image/jpeg,image/png" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
+      <label>Still image (JPEG or PNG, max 5 MB) <input type="file" accept="image/jpeg,image/png" disabled={busy||capturing} onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
+      <details>
+        <summary>Or make a free still from your own video</summary>
+        <p>Choose and pause a frame from available original footage. The video stays on your device; only the selected still is submitted if you choose to enter. This is a preview frame tool, not the automatic still-card generator.</p>
+        <label>Local video <input type="file" accept="video/mp4,video/webm,video/quicktime" disabled={busy||capturing} onChange={e=>{const selected=e.target.files?.[0];setVideoUrl(selected?URL.createObjectURL(selected):null);setMessage("");}}/></label>
+        {videoUrl&&<><video key={videoUrl} ref={videoRef} src={videoUrl} controls playsInline preload="metadata" style={{width:"100%",maxHeight:"360px"}} aria-label="Local video frame preview"/><button className="button-primary" type="button" disabled={capturing||busy} onClick={()=>void capture()}>{capturing?"Capturing…":"Select current frame"}</button></>}
+      </details>
+      {file&&<p role="status">Selected still: {file.name}</p>}
       <label><input type="checkbox" required checked={draft.consent} onChange={e=>setDraft({...draft,consent:e.target.checked})}/> I own or have permission to submit and publicly display this image, including permission from any depicted person or guardian where required.</label>
-      <button className="button-primary" disabled={!file||!draft.consent||busy} type="submit">{busy?"Uploading…":"Submit free card"}</button>
+      <button className="button-primary" disabled={!file||!draft.consent||busy||capturing} type="submit">{busy?"Uploading…":"Submit free card"}</button>
     </form>
     <p role="status" aria-live="polite">{message}</p>
     <Link href="/gallery">View voting gallery</Link>

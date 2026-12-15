@@ -9,6 +9,7 @@ import {
 } from "@workspace/api-client-react";
 import type { CreatorCardAccessResponse } from "@workspace/api-client-react";
 import { promoterReferralHeaders } from "../lib/promoter-referral";
+import { captureStillFrame } from "../lib/capture-still-frame";
 
 function readToken() {
   if (typeof window === "undefined") return "";
@@ -20,6 +21,24 @@ export default function CreatorCardPage() {
   const [token, setToken] = useState(readToken);
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const [priceApproved, setPriceApproved] = useState(false);
+  const motionRef = useRef<HTMLVideoElement>(null);
+  const [frameMessage, setFrameMessage] = useState("");
+  const [savingFrame, setSavingFrame] = useState(false);
+  async function savePrivateFrame() {
+    if (!motionRef.current || savingFrame) return;
+    setSavingFrame(true); setFrameMessage("");
+    try {
+      const file = await captureStillFrame(motionRef.current);
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url; link.download = file.name; document.body.appendChild(link);
+      link.click(); link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setFrameMessage("Private still prepared for download. It has not been entered in the contest.");
+    } catch (error) {
+      setFrameMessage(error instanceof Error ? error.message : "Could not capture the still frame.");
+    } finally { setSavingFrame(false); }
+  }
   const access = useGetCreatorCardAccess();
   const checkout = useCreateCreatorMotionCardCheckout({ request: { headers: promoterReferralHeaders() } });
   const retryGeneration = useRetryCreatorMotionGeneration();
@@ -149,8 +168,11 @@ export default function CreatorCardPage() {
                 {refundRequest.isError && <p role="alert">{refundRequest.error instanceof Error ? refundRequest.error.message : "The refund request could not be saved. Please try again."}</p>}
               </div>}
               {data.generationStatus === "succeeded" && data.motionVideoUrl && <>
-                <video className="creator-motion-video" controls playsInline preload="metadata" src={data.motionVideoUrl} aria-label={`Generated four-second reel inspired by ${card?.moveName ?? "your submitted move"}`} data-testid="video-creator-motion" />
+                <video ref={motionRef} className="creator-motion-video" controls playsInline preload="metadata" src={data.motionVideoUrl} aria-label={`Generated four-second reel inspired by ${card?.moveName ?? "your submitted move"}`} data-testid="video-creator-motion" />
                 <a className="creator-download-link" href={data.motionVideoUrl} download="creator-move-reel.mp4">Download your private reel</a>
+                <button type="button" className="creator-secondary-button" disabled={savingFrame} onClick={()=>void savePrivateFrame()}>{savingFrame?"Preparing still…":"Save current frame as a private still"}</button>
+                <p role="status">{frameMessage}</p>
+                <p>This generated image is a private creative output, not verified evidence of athletic execution. For free contest entry, use an eligible rights-cleared still or original footage through the <Link href="/create-still">free still-card workflow</Link>.</p>
               </>}
               <p className="creator-generated-note"><ShieldCheck size={15} /> The reel is private creator content, generated from your submitted sport and move name. It never affects eligibility, votes, rankings, or official results.</p>
             </section>}
