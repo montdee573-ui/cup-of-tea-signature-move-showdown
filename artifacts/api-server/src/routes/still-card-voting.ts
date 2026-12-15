@@ -291,7 +291,7 @@ router.get("/studio/championship-results-review/:id/ledger",gate,owner,ledgerGat
 });
 router.post("/studio/championship-results-review/:id/ledger/:matchId",gate,owner,ledgerGate,jsonOnly,async(req,res)=>{
  const id=req.params.id,matchId=req.params.matchId,action=req.body?.action;
- if(!safeId(id)||!matchPattern.test(matchId)||!["open","close"].includes(action)){jsonError(res,400,"Invalid ledger action.");return;}
+ if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))||!["open","close"].includes(action)){jsonError(res,400,"Invalid ledger action.");return;}
  const client=await pool.connect();
  try{
   await client.query("BEGIN");
@@ -312,7 +312,7 @@ router.post("/studio/championship-results-review/:id/ledger/:matchId",gate,owner
  }catch(e){await client.query("ROLLBACK");if(e instanceof JudgingError||e instanceof ChampionshipPreviewError){jsonError(res,409,e.message);return;}failed(res);}finally{client.release();}
 });
 router.get("/stage3/matchup-review/:id/:matchId",ledgerGate,async(req,res)=>{
- const id=req.params.id,matchId=req.params.matchId;if(!safeId(id)||!matchPattern.test(matchId)){jsonError(res,404,"Matchup not found.");return;}
+ const id=req.params.id,matchId=req.params.matchId;if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))){jsonError(res,404,"Matchup not found.");return;}
  try{
   const row=(await pool.query("SELECT m.* FROM sigduel_championship_match_review m JOIN sigduel_championship_review_records b ON b.id=m.bracket_id AND b.vote_source='ledger' WHERE m.bracket_id=$1 AND m.match_id=$2",[id,matchId])).rows[0];
   if(!row){jsonError(res,404,"Matchup not found.");return;}
@@ -322,7 +322,7 @@ router.get("/stage3/matchup-review/:id/:matchId",ledgerGate,async(req,res)=>{
 });
 router.post("/stage3/matchup-review/:id/:matchId/votes",ledgerGate,jsonOnly,async(req,res)=>{
  const id=req.params.id,matchId=req.params.matchId,choice=req.body?.choiceId,voterId=voter(req);
- if(!safeId(id)||!matchPattern.test(matchId)||!safeId(choice)){jsonError(res,400,"Invalid matchup or choice.");return;}
+ if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))||!safeId(choice)){jsonError(res,400,"Invalid matchup or choice.");return;}
  if(!voterId){jsonError(res,409,"Establish your anonymous voting session first.");return;}
  try{
   if(!await reserveRate([["match-voter:"+voterId,120],[bucket(req,"match-ip"),500]])){jsonError(res,429,"Voting limit reached.");return;}
@@ -343,12 +343,12 @@ router.post("/stage3/matchup-review/:id/:matchId/votes",ledgerGate,jsonOnly,asyn
  }catch{failed(res);}
 });
 router.get("/studio/championship-results-review/:id/ledger/:matchId/ballots",gate,owner,ledgerGate,async(req,res)=>{
- const id=req.params.id,matchId=req.params.matchId;if(!safeId(id)||!matchPattern.test(matchId)){jsonError(res,400,"Invalid match.");return;}
+ const id=req.params.id,matchId=req.params.matchId;if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))){jsonError(res,400,"Invalid match.");return;}
  try{const offset=pageOffset(req.query.offset);const rows=(await pool.query("SELECT id,choice_id,created_at,voided_at,void_reason FROM sigduel_championship_match_votes_review WHERE bracket_id=$1 AND match_id=$2 ORDER BY created_at,id LIMIT 51 OFFSET $3",[id,matchId,offset])).rows;res.json({reviewOnly:true,ballots:rows.slice(0,50),hasMore:rows.length>50});}catch{failed(res);}
 });
 router.post("/studio/championship-results-review/:id/ledger/:matchId/void",gate,owner,ledgerGate,jsonOnly,async(req,res)=>{
  const id=req.params.id,matchId=req.params.matchId,ballotId=req.body?.ballotId,reason=cleanText(req.body?.reason,500);
- if(!safeId(id)||!matchPattern.test(matchId)||!safeId(ballotId)||!reason){jsonError(res,400,"Ballot and documented reason required.");return;}
+ if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))||!safeId(ballotId)||!reason){jsonError(res,400,"Ballot and documented reason required.");return;}
  const client=await pool.connect();
  try{
   await client.query("BEGIN");

@@ -5,7 +5,7 @@ Updated December 15, 2026. This index records specification approvals and curren
 |---|---:|---|---|
 | #001 | 1 | Contest expansion, characters, Pro Athlete references, progression | Partial; promotion wording superseded by #004 |
 | #002 | 1 | 64 per category, free championship, 63 matches in a full bracket | Threshold integration in review; official bracket operations unverified |
-| #003 | 1 | 100-point judging and classifications | Formula/integration review open |
+| #003 | 1 | 100-point judging and classifications | 20 proportional public vote points and 35-point technical tie-break approved; ledger review pending independent acceptance |
 | #004 | 1 | Temporary youth/adult promotion and commissions | Registration/payout authorization disabled pending review |
 | #005 | 87 original + 12 updated | Navigation, environments, three stages and generators, cameras, recognition, characters/music, legal and seasonal framework | Partial; actual media, consent, and camera acceptance open |
 | #006 | 4 | Approved merchandise collection/pricing | Supplier, original art, variants and checkout unverified |
@@ -32,7 +32,7 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 
 [Three-card-generator review increment](CARD-GENERATORS-REVIEW-2026-12-15.md) — exact motion output validation, local still suggestion and preview, synthetic/browser testing and open championship generator work.
 
-[Championship generator review](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md) — owner-only revalidation of threshold candidates, six-round 64-card simulation, event cards and explicit limits. Official results still unconnected.
+[Championship generator review](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md) — owner-only revalidation of threshold candidates, six-round 64-card simulation, event cards and explicit limits. Official publication remains disabled.
 
 [Judging and saved result clearance](CHAMPIONSHIP-JUDGING-RESULTS-REVIEW-2026-12-15.md) — owner approved the two open formulas (20 proportional public vote points and 35-point technical tie-break); implemented private persistent score review and cleared-review card generation. No official publication.
 
@@ -41,3 +41,7 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 Owner clarification December 15: [general contestant participation rule](competition-legal-notices/05-GENERAL-CONTESTANT-PARTICIPATION-RULE.md) is audience-neutral; [conditional youth safeguards](competition-legal-notices/11-INTERNAL-YOUTH-AND-GUARDIAN-SAFEGUARDS.md) are separate compliance material, not universal entry/voting prerequisites. Applicable law remains a release gate.
 
 Owner clarification: 6 AM–6 PM Central is the general competition promotional operating window, not a required minor shift. Recorded in contest rules and promoter terms; individual lawful work schedules remain separate.
+
+[Critical voting and legacy-route correction batch](CRITICAL-VOTING-AND-ROUTE-CORRECTIONS-2026-12-15.md) — accountless session initialization, voidable likes and matchup ballots, closed ledger score source, and default-off legacy routes. Review only; report outstanding implementation and legal acceptance separately.
+
+Motion-card new order guard: exactly $2 and a separate default-off live-payments gate; no checkout activation, historical payment edits, or provider verification asserted. See the review tests. Merchandise pricing and referral/commission reconciliation remain open.

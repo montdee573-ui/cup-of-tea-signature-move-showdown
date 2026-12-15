@@ -5,6 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { creatorMotionOrdersTable, db } from "@workspace/db";
 import { creatorMotionVideoFile, saveCreatorMotionVideo } from "./studio-object-storage";
 import { isApprovedMotionOutput, type MotionProbe } from "./motion-output-contract";
+import { approvedMotionSalePrice } from "./motion-sales-policy";
 
 const execFileAsync = promisify(execFile);
 const MODEL = "google/veo-3.1-fast";
@@ -20,13 +21,9 @@ type Submission = {
 export type GenerationStatus = "not_started" | "starting" | "processing" | "succeeded" | "failed";
 
 export function creatorMotionOffer() {
-  const priceUsd = Number(process.env.CREATOR_MOTION_PRICE_USD);
-  const approved = process.env.CREATOR_MOTION_SALES_APPROVED === "true"
+  const priceUsd = approvedMotionSalePrice(process.env);
+  const approved = priceUsd !== null
     && process.env.CREATOR_MOTION_PAYMENT_PROVIDER === "whop"
-    && Number.isFinite(priceUsd)
-    && priceUsd >= 0.01
-    && priceUsd <= 500
-    && Math.round(priceUsd * 100) === priceUsd * 100
     && /^biz_[A-Za-z0-9]+$/.test(process.env.WHOP_COMPANY_ID ?? "")
     && /^plan_[A-Za-z0-9]+$/.test(process.env.WHOP_PLAN_ID ?? "")
     && Boolean(process.env.REPLICATE_API_TOKEN?.trim())
