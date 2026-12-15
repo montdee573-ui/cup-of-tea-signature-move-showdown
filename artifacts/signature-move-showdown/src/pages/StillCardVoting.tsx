@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { captureStillFrame } from "../lib/capture-still-frame";
+import { captureStillFrame, suggestStillFrame } from "../lib/capture-still-frame";
 import { Link } from "wouter";
 
 type Card = { id:string; displayName:string; moveName:string; sport:string; division:string; likes:number };
@@ -21,13 +21,18 @@ function encodeMetadata(data:unknown){const bytes=new TextEncoder().encode(JSON.
 export function FreeStillUpload(){
   const [file,setFile]=useState<File|null>(null);
   const [videoUrl,setVideoUrl]=useState<string|null>(null);
+  const [previewUrl,setPreviewUrl]=useState<string|null>(null);
+  useEffect(()=>{if(!file){setPreviewUrl(null);return;}const url=URL.createObjectURL(file);setPreviewUrl(url);return()=>URL.revokeObjectURL(url);},[file]);
   const [capturing,setCapturing]=useState(false);
   const videoRef=useRef<HTMLVideoElement>(null);
   useEffect(()=>()=>{if(videoUrl) URL.revokeObjectURL(videoUrl);},[videoUrl]);
-  async function capture() {
+  async function capture(automatic=false) {
     if(!videoRef.current||capturing||busy)return;
     setCapturing(true);setMessage("");
-    try{setFile(await captureStillFrame(videoRef.current));setMessage("Still frame selected. Review your rights consent before submitting.");}
+    try{
+      if(automatic){const result=await suggestStillFrame(videoRef.current);setFile(result.file);setMessage("Suggested frame at "+result.seconds.toFixed(2)+" seconds. Review it and your rights consent before submitting.");}
+      else{setFile(await captureStillFrame(videoRef.current));setMessage("Still frame selected. Review your rights consent before submitting.");}
+    }
     catch(e){setMessage(errorText(e));}finally{setCapturing(false);}
   }
   const [busy,setBusy]=useState(false);
@@ -55,11 +60,11 @@ export function FreeStillUpload(){
       <label>Still image (JPEG or PNG, max 5 MB) <input type="file" accept="image/jpeg,image/png" disabled={busy||capturing} onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
       <details>
         <summary>Or make a free still from your own video</summary>
-        <p>Choose and pause a frame from available original footage. The video stays on your device; only the selected still is submitted if you choose to enter. This is a preview frame tool, not the automatic still-card generator.</p>
+        <p>Choose a frame or accept a local sharpness and contrast suggestion from your original footage. The video stays on your device; only the selected still is submitted if you choose to enter. This preview does not recognize athletes, judge moves, or invent camera angles.</p>
         <label>Local video <input type="file" accept="video/mp4,video/webm,video/quicktime" disabled={busy||capturing} onChange={e=>{const selected=e.target.files?.[0];setVideoUrl(selected?URL.createObjectURL(selected):null);setMessage("");}}/></label>
-        {videoUrl&&<><video key={videoUrl} ref={videoRef} src={videoUrl} controls playsInline preload="metadata" style={{width:"100%",maxHeight:"360px"}} aria-label="Local video frame preview"/><button className="button-primary" type="button" disabled={capturing||busy} onClick={()=>void capture()}>{capturing?"Capturing…":"Select current frame"}</button></>}
+        {videoUrl&&<><video key={videoUrl} ref={videoRef} src={videoUrl} controls={!capturing} playsInline preload="metadata" style={{width:"100%",maxHeight:"360px"}} aria-label="Local video frame preview"/><button className="button-primary" type="button" disabled={capturing||busy} onClick={()=>void capture()}>{capturing?"Capturing…":"Select current frame"}</button> <button className="button-primary" type="button" disabled={capturing||busy} onClick={()=>void capture(true)}>{capturing?"Analyzing…":"Suggest a clear frame"}</button></>}
       </details>
-      {file&&<p role="status">Selected still: {file.name}</p>}
+      {file&&<div><p role="status">Selected still: {file.name}</p>{previewUrl&&<img src={previewUrl} alt="Selected still-card preview" style={{width:"100%",maxHeight:"360px",objectFit:"contain"}}/>}</div>}
       <label><input type="checkbox" required checked={draft.consent} onChange={e=>setDraft({...draft,consent:e.target.checked})}/> I own or have permission to submit and publicly display this image, including permission from any depicted person or guardian where required.</label>
       <button className="button-primary" disabled={!file||!draft.consent||busy||capturing} type="submit">{busy?"Uploading…":"Submit free card"}</button>
     </form>

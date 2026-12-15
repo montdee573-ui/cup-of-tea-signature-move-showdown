@@ -29,3 +29,5 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 
 ## Additional December 15 still-card approval
 [Original still views and motion-to-still addendum](STILL-CARD-VIEWS-AND-MOTION-TO-STILL-2026-12-15.md) — all 12 archived camera operations preserved, direct free still upload retained, local original-footage frame capture and private generated-reel still export added for review. Automated generation and real public entry remain pending.
+
+[Three-card-generator review increment](CARD-GENERATORS-REVIEW-2026-12-15.md) — exact motion output validation, local still suggestion and preview, synthetic/browser testing and open championship generator work.

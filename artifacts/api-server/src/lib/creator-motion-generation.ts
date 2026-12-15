@@ -4,6 +4,7 @@ import { promisify } from "node:util";
 import { and, eq } from "drizzle-orm";
 import { creatorMotionOrdersTable, db } from "@workspace/db";
 import { creatorMotionVideoFile, saveCreatorMotionVideo } from "./studio-object-storage";
+import { isApprovedMotionOutput, type MotionProbe } from "./motion-output-contract";
 
 const execFileAsync = promisify(execFile);
 const MODEL = "google/veo-3.1-fast";
@@ -186,17 +187,11 @@ export async function refreshCreatorMotionGeneration(order: MotionOrder): Promis
       await writeFile(tempName, bytes);
       const { stdout } = await execFileAsync("ffprobe", [
         "-v", "error", "-show_entries", "format=duration", "-select_streams", "v:0",
-        "-show_entries", "stream=width,height", "-of", "json", tempName,
+        "-show_entries", "stream=width,height,duration,codec_name", "-of", "json", tempName,
       ], { timeout: 20_000, maxBuffer: 1024 * 1024 });
-      const metadata = JSON.parse(stdout) as {
-        streams?: Array<{ width?: number; height?: number }>;
-        format?: { duration?: string };
-      };
-      const stream = metadata.streams?.[0];
-      const duration = Number(metadata.format?.duration ?? 0);
-      if (!stream?.width || !stream.height || stream.width >= stream.height ||
-          Math.abs(stream.width / stream.height - 9 / 16) > 0.01 || duration < 2 || duration > 6) {
-        throw new Error("The result was not a playable four-second vertical reel.");
+      const metadata = JSON.parse(stdout) as MotionProbe;
+      if (!isApprovedMotionOutput(metadata)) {
+        throw new Error("The result did not meet the exact four-second 9:16 reel specification. Retry without paying again.");
       }
       const objectPath = await saveCreatorMotionVideo(order.submissionId, bytes);
       return (await updateGeneration(order.submissionId, {

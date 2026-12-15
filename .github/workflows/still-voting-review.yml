@@ -32,7 +32,7 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg postgresql-client
-      - run: node --experimental-strip-types --test artifacts/api-server/src/lib/still-voting.review.test.mjs artifacts/api-server/src/lib/three-stage-eligibility.review.test.mjs
+      - run: node --experimental-strip-types --test artifacts/api-server/src/lib/still-voting.review.test.mjs artifacts/api-server/src/lib/three-stage-eligibility.review.test.mjs artifacts/api-server/src/lib/motion-output-contract.review.test.mjs
       - name: Disposable PostgreSQL qualification checks
         env:
           PGPASSWORD: disposable-review-password
@@ -47,6 +47,15 @@ jobs:
         run: |
           node src/routes/still-voting-test-build.mjs
           node --test dist/still-voting-api.review.test.cjs
+      - name: Browser frame capture and local suggestion (synthetic media)
+        working-directory: artifacts/signature-move-showdown
+        run: |
+          if command -v google-chrome >/dev/null; then
+            export SIGDUEL_CHROMIUM_PATH="$(command -v google-chrome)"
+          else
+            pnpm exec playwright-core install --with-deps chromium
+          fi
+          node --test tests/still-frame.browser.review.test.mjs
       - run: pnpm run typecheck:libs
       - run: pnpm --filter @workspace/api-server typecheck
       - run: pnpm --filter @workspace/signature-move-showdown typecheck
