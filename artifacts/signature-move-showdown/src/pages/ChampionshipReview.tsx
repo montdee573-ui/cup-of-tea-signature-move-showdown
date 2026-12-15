@@ -12,11 +12,12 @@ export default function ChampionshipReview(){
  const [authorized,setAuthorized]=useState(false),[checking,setChecking]=useState(true);
  const [offset,setOffset]=useState(0),[listing,setListing]=useState<{cards:Card[];hasMore:boolean}|null>(null);
  const [selected,setSelected]=useState<Card[]>([]),[preview,setPreview]=useState<Preview|null>(null),[outcomes,setOutcomes]=useState<Record<string,string>>({});
+ const [savedReview,setSavedReview]=useState<string|null>(null);
  const [error,setError]=useState(""),[busy,setBusy]=useState(false),[eventFilter,setEventFilter]=useState<EventCard["kind"]>("introduction");
  useEffect(()=>{const controller=new AbortController();request<{reviewOnly:true}>("/studio/championship-preview",{signal:controller.signal}).then(()=>setAuthorized(true)).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setChecking(false);});return()=>controller.abort();},[]);
  useEffect(()=>{if(!authorized)return;const controller=new AbortController();setListing(null);request<{cards:Card[];hasMore:boolean}>("/stage3/qualification?offset="+offset,{signal:controller.signal}).then(setListing).catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();},[offset,authorized]);
  const category=selected[0];
- function change(next:Card[]){setSelected(next);setPreview(null);setOutcomes({});setError("");}
+ function change(next:Card[]){setSavedReview(null);setSelected(next);setPreview(null);setOutcomes({});setError("");}
  async function generate(next:Record<string,string>){
   if(busy)return;setBusy(true);setError("");
   try{const result=await request<Preview>("/studio/championship-preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderedCardIds:selected.map(c=>c.id),simulatedOutcomes:next})});setPreview(result);setOutcomes(next);}
@@ -40,7 +41,8 @@ export default function ChampionshipReview(){
   <button className="button-primary" disabled={busy||![2,4,8,16,32,64].includes(selected.length)} onClick={()=>void generate({})}>{busy?"Checking…":"Generate review bracket"}</button>
   {error&&<p role="alert">{error}</p>}
   {preview&&<><h2>{preview.size} cards · {preview.roundCount} rounds · {preview.matchCount} matches</h2>
-  <p>All results below are simulated. Reopen the generator to start a fresh review; this preview is not stored as official results.</p>
+  <p>All results below are simulated. Start a separate saved judging review from the selected card order; simulated winners will not be imported.</p>
+  <button disabled={busy||Boolean(savedReview)} onClick={()=>{setBusy(true);setError("");void request<{id:string}>("/studio/championship-results-review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderedCardIds:selected.map(c=>c.id)})}).then(r=>setSavedReview(r.id)).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Save field for judging review</button> {savedReview&&<span>Saved review {savedReview.slice(0,8)}. </span>} <Link href="/owner/championship-results-review">Open judging and result records</Link>
   {Array.from({length:preview.roundCount},(_,i)=><section key={i} className="state-panel"><h3>{i===preview.roundCount-1?"Final Showdown":"Round "+(i+1)}</h3><ul>{preview.matches.filter(m=>m.round===i+1).map(m=><li key={m.id}><strong>Match {m.position}</strong> — {name(m.leftId)} vs {name(m.rightId)} {m.winnerId?<span> · Simulated winner: {name(m.winnerId)}</span>:m.leftId&&m.rightId?<><button disabled={busy} onClick={()=>void generate({...outcomes,[m.id]:m.leftId!})}>Simulate {name(m.leftId)} win</button> <button disabled={busy} onClick={()=>void generate({...outcomes,[m.id]:m.rightId!})}>Simulate {name(m.rightId)} win</button></>:null}</li>)}</ul></section>)}
   {preview.championId&&<p role="status"><strong>Simulated champion: {name(preview.championId)}</strong> — Not an official result.</p>}
   <h2>Championship card previews</h2><label>Card event <select value={eventFilter} onChange={e=>setEventFilter(e.target.value as EventCard["kind"])}>{Object.entries(label).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>

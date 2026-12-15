@@ -6,6 +6,7 @@ import { stillCardImageFile, saveStillCardImage } from "../lib/studio-object-sto
 import { sanitizeStillImage, MAX_STILL_BYTES } from "../lib/still-image";
 import { REQUIRED_UNIQUE_LIKES } from "../lib/three-stage-eligibility";
 import { buildChampionshipPreview, ChampionshipPreviewError, type QualifiedStill } from "../lib/championship-preview";
+import { judgeMatch, JudgingError, publicPoints, type ScoringRules } from "../lib/championship-judging";
 import { voterDigest, issueVoterToken, verifiedVoterId, SESSION_TTL_MS } from "../lib/still-voter-token";
 
 const router=Router();
@@ -165,5 +166,80 @@ router.post("/studio/championship-preview",gate,owner,jsonOnly,async(req,res)=>{
     const ordered=ids.map(id=>byId.get(id)!);
     res.json(buildChampionshipPreview(ordered,raw as Record<string,string>));
   }catch(e){if(e instanceof ChampionshipPreviewError){jsonError(res,400,e.message);return;}failed(res);}
+});
+// Persistent private score/result review. Never shares or imports trial scores as official competition results.
+const resultReviewGate=(_req:Request,res:Response,next:NextFunction)=>{
+  if(process.env.SIGDUEL_CHAMPIONSHIP_RESULTS_REVIEW_ENABLED!=="true"||process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED!=="true"){jsonError(res,503,"Championship result review is not activated.");return;}next();
+};
+type Evaluation=ReturnType<typeof judgeMatch>;
+type ReviewScore={status:"draft"|"cleared";leftId:string;rightId:string;leftVotes:number;rightVotes:number;evaluation:Evaluation;winnerId:string|null;reason:string;recordedAt:string};
+type ReviewRecord={id:string;ordered_card_ids:string[];score_records:Record<string,ReviewScore>;scoring_rules:ScoringRules;revision:number;created_at:Date;updated_at:Date};
+const APPROVED_RULES:ScoringRules={technical:"difficulty-precision-challenge",publicVoting:"proportional"};
+async function reviewEntries(client:Pick<typeof pool,"query">,ids:string[]){
+ const r=await client.query<QualifiedStill>(`SELECT ${columns},count(l.voter_id)::int AS likes FROM sigduel_still_cards c JOIN sigduel_verified_card_likes l ON l.card_id=c.id WHERE c.status='approved' AND c.id=ANY($1::text[]) GROUP BY c.id HAVING count(l.voter_id)>=$2`,[ids,REQUIRED_UNIQUE_LIKES]);
+ const map=new Map(r.rows.map(x=>[x.id,x]));
+ if(map.size!==ids.length)throw new ChampionshipPreviewError("A card is no longer threshold-qualified or approved; hold this bracket for review.");
+ return ids.map(id=>map.get(id)!);
+}
+function renderReview(record:ReviewRecord,entrants:QualifiedStill[]){
+ const outcomes:Record<string,string>={};
+ for(const [id,result] of Object.entries(record.score_records))if(result.status==="cleared"&&result.winnerId)outcomes[id]=result.winnerId;
+ const bracket=buildChampionshipPreview(entrants,outcomes);
+ return {id:record.id,revision:record.revision,reviewOnly:true,scoringRules:record.scoring_rules,scoreRecords:record.score_records,bracket,cards:bracket.cards.map(c=>({...c,score:c.matchId?record.score_records[c.matchId]??null:null})),createdAt:record.created_at,updatedAt:record.updated_at};
+}
+router.get("/studio/championship-results-review",gate,owner,resultReviewGate,async(_req,res)=>{
+ try{const r=await pool.query("SELECT id,revision,created_at,updated_at,jsonb_array_length(ordered_card_ids) AS size FROM sigduel_championship_review_records ORDER BY updated_at DESC LIMIT 50");res.json({reviewOnly:true,records:r.rows});}catch{failed(res);}
+});
+router.post("/studio/championship-results-review",gate,owner,resultReviewGate,jsonOnly,async(req,res)=>{
+ const ids:unknown=req.body?.orderedCardIds;
+ if(!Array.isArray(ids)||![2,4,8,16,32,64].includes(ids.length)||!ids.every(safeId)||new Set(ids).size!==ids.length){jsonError(res,400,"Invalid ordered championship field.");return;}
+ const client=await pool.connect();
+ try{
+  await client.query("BEGIN");
+  const entrants=await reviewEntries(client,ids);
+  buildChampionshipPreview(entrants);
+  const id=randomUUID();
+  const record=(await client.query<ReviewRecord>("INSERT INTO sigduel_championship_review_records(id,ordered_card_ids,scoring_rules) VALUES($1,$2::jsonb,$3::jsonb) RETURNING *",[id,JSON.stringify(ids),JSON.stringify(APPROVED_RULES)])).rows[0];
+  await client.query("INSERT INTO sigduel_championship_review_history(id,bracket_id,revision,action,evidence) VALUES($1,$2,0,'create',$3::jsonb)",[randomUUID(),id,JSON.stringify({orderedCardIds:ids,rules:APPROVED_RULES,reviewOnly:true})]);
+  await client.query("COMMIT");res.status(201).json(renderReview(record,entrants));
+ }catch(e){await client.query("ROLLBACK");if(e instanceof ChampionshipPreviewError){jsonError(res,409,e.message);return;}failed(res);}finally{client.release();}
+});
+router.get("/studio/championship-results-review/:id",gate,owner,resultReviewGate,async(req,res)=>{
+ if(!safeId(req.params.id)){jsonError(res,404,"Review record not found.");return;}
+ try{const row=(await pool.query<ReviewRecord>("SELECT * FROM sigduel_championship_review_records WHERE id=$1",[req.params.id])).rows[0];if(!row){jsonError(res,404,"Review record not found.");return;}
+  res.json(renderReview(row,await reviewEntries(pool,row.ordered_card_ids)));
+ }catch(e){if(e instanceof ChampionshipPreviewError){jsonError(res,409,e.message);return;}failed(res);}
+});
+router.post("/studio/championship-results-review/:id/score",gate,owner,resultReviewGate,jsonOnly,async(req,res)=>{
+ if(!safeId(req.params.id)){jsonError(res,404,"Review record not found.");return;}
+ const {revision,matchId,left,right,action,reason,leftVotes=0,rightVotes=0}=req.body??{};
+ if(!Number.isSafeInteger(revision)||revision<0||typeof matchId!=="string"||!/^r[1-6]-m[1-9][0-9]?$/.test(matchId)||!["draft","clear"].includes(action)||typeof reason!=="string"||!reason.trim()||reason.length>500){
+  jsonError(res,400,"Current revision, matchup, score action and review reason required.");return;
+ }
+ const client=await pool.connect();
+ try{
+  await client.query("BEGIN");
+  const record=(await client.query<ReviewRecord>("SELECT * FROM sigduel_championship_review_records WHERE id=$1 FOR UPDATE",[req.params.id])).rows[0];
+  if(!record){await client.query("ROLLBACK");jsonError(res,404,"Review record not found.");return;}
+  if(record.revision!==revision){await client.query("ROLLBACK");jsonError(res,409,"Review changed; reload the latest revision.");return;}
+  const entrants=await reviewEntries(client,record.ordered_card_ids);
+  const state=renderReview(record,entrants);
+  const match=state.bracket.matches.find(m=>m.id===matchId);
+  if(!match?.leftId||!match.rightId||record.score_records[matchId]?.status==="cleared")throw new JudgingError("Match is unresolved or already cleared; cleared review records cannot be overwritten.");
+  if(!left||typeof left!=="object"||Array.isArray(left)||!right||typeof right!=="object"||Array.isArray(right))throw new JudgingError("Both score sheets required.");
+  let leftScore:unknown=left,rightScore:unknown=right;
+  if(record.scoring_rules.publicVoting==="proportional"){
+    const [l,r]=publicPoints(leftVotes,rightVotes);
+    leftScore={...left,publicVoting:l};rightScore={...right,publicVoting:r};
+  }else if(leftVotes!==0||rightVotes!==0){throw new JudgingError("Vote normalization is not approved for this review record; enter trial public voting points instead.");}
+  const evaluation=judgeMatch(leftScore,rightScore,record.scoring_rules);
+  const winnerId=evaluation.winner==="left"?match.leftId:evaluation.winner==="right"?match.rightId:null;
+  if(action==="clear"&&!winnerId)throw new JudgingError("Tie or unapproved technical rule blocks clearance; additional showdown or owner rule required.");
+  const score:ReviewScore={status:action==="clear"?"cleared":"draft",leftId:match.leftId,rightId:match.rightId,leftVotes,rightVotes,evaluation,winnerId:action==="clear"?winnerId:null,reason:reason.trim(),recordedAt:new Date().toISOString()};
+  const scores={...record.score_records,[matchId]:score};
+  const next=(await client.query<ReviewRecord>("UPDATE sigduel_championship_review_records SET score_records=$2::jsonb,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *",[record.id,JSON.stringify(scores)])).rows[0];
+  await client.query("INSERT INTO sigduel_championship_review_history(id,bracket_id,revision,action,match_id,evidence) VALUES($1,$2,$3,$4,$5,$6::jsonb)",[randomUUID(),record.id,next.revision,action,matchId,JSON.stringify(score)]);
+  const result=renderReview(next,entrants);await client.query("COMMIT");res.json(result);
+ }catch(e){await client.query("ROLLBACK");if(e instanceof JudgingError||e instanceof ChampionshipPreviewError){jsonError(res,400,e.message);return;}failed(res);}finally{client.release();}
 });
 export default router;

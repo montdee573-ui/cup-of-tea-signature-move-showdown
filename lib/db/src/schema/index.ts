@@ -34,3 +34,5 @@ export { promotersTable, promoterCommissionsTable, recruitmentOrganizationsTable
 export * from "./organization-cash";
 
 export * from "./still-card-voting";
+
+export * from "./championship-results-review";

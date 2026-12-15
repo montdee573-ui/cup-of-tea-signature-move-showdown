@@ -22,6 +22,7 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
   process.env.NODE_ENV="test";
   delete process.env.SIGDUEL_STILL_VOTING_ENABLED;
   delete process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED;
+  delete process.env.SIGDUEL_CHAMPIONSHIP_RESULTS_REVIEW_ENABLED;
   const app=express();app.use(express.json());app.use(cookieParser());app.use("/api",router);
   const server=app.listen(0,"127.0.0.1");
   await new Promise<void>(resolve=>{server.once("listening",resolve);});
@@ -100,13 +101,42 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
       review=await reviewResponse.json() as ReturnType<typeof buildChampionshipPreview>;
     }
     assert.equal(review.championId,bracketIds[0]);assert.equal(review.cards.filter(c=>c.kind==="permanent-champion").length,1);
+    // Saved judging review is separately guarded, versioned and cannot import simulated bracket winners.
+    const resultsPath="/studio/championship-results-review";
+    assert.equal((await post(resultsPath,{orderedCardIds:bracketIds.slice(0,4)},ownerCookie)).status,503);
+    process.env.SIGDUEL_CHAMPIONSHIP_RESULTS_REVIEW_ENABLED="true";
+    assert.equal((await post(resultsPath,{orderedCardIds:bracketIds.slice(0,4)})).status,401);
+    const created=await post(resultsPath,{orderedCardIds:bracketIds.slice(0,4)},ownerCookie);
+    assert.equal(created.status,201,await created.clone().text());
+    const record=await created.json() as {id:string;revision:number};
+    const path=resultsPath+"/"+record.id+"/score";
+    const rubric={execution:20,originality:15,difficulty:10,precision:10,style:10,challenge:15,publicVoting:999};
+    const score=(revision:number,matchId:string,action:string,leftVotes:number,rightVotes:number)=>post(path,{revision,matchId,action,left:rubric,right:rubric,leftVotes,rightVotes,reason:"Synthetic review"},ownerCookie);
+    assert.equal((await score(0,"r2-m1","clear",60,40)).status,400);
+    assert.equal((await score(0,"r1-m1","clear",0,0)).status,400);
+    assert.equal((await score(0,"r1-m1","clear",50,50)).status,400);
+    const draft=await score(0,"r1-m1","draft",60,40);assert.equal(draft.status,200,await draft.clone().text());
+    let result=await draft.json() as {revision:number;scoreRecords:Record<string,{status:string;evaluation:{leftTotal:number;rightTotal:number}}>};
+    assert.equal(result.revision,1);assert.equal(result.scoreRecords["r1-m1"].status,"draft");assert.equal(result.scoreRecords["r1-m1"].evaluation.leftTotal,92);assert.equal(result.scoreRecords["r1-m1"].evaluation.rightTotal,88);
+    assert.equal((await score(0,"r1-m1","clear",60,40)).status,409);
+    assert.equal((await score(1,"r1-m1","clear",60,40)).status,200);
+    assert.equal((await score(2,"r1-m1","clear",40,60)).status,400);
+    assert.equal((await score(2,"r1-m2","clear",60,40)).status,200);
+    const final=await score(3,"r2-m1","clear",60,40);assert.equal(final.status,200,await final.clone().text());
+    const finalData=await final.json() as {revision:number;bracket:{championId:string};cards:{kind:string;score:unknown}[]};
+    assert.equal(finalData.revision,4);assert.equal(finalData.bracket.championId,bracketIds[0]);assert.ok(finalData.cards.some(c=>c.kind==="permanent-champion"&&c.score));
+    const reload=await fetch(base+resultsPath+"/"+record.id,{headers:{Cookie:ownerCookie}});assert.equal(reload.status,200);
+    assert.equal((await reload.json() as {revision:number}).revision,4);
+    assert.equal((await pool.query("SELECT count(*)::int AS n FROM sigduel_championship_review_history WHERE bracket_id=$1",[record.id])).rows[0].n,5);
     await pool.query("DELETE FROM sigduel_verified_card_likes WHERE card_id=$1 AND voter_id='synthetic-bracket-1000'",[bracketIds[0]]);
     assert.equal((await makePreview(bracketIds,results)).status,409);
+    assert.equal((await fetch(base+resultsPath+"/"+record.id,{headers:{Cookie:ownerCookie}})).status,409);
     assert.equal((await post("/studio/still-cards/"+first+"/review",{status:"rejected"},ownerCookie)).status,200);
     assert.equal((await approvedCards()).some(c=>c.id===first),false);
     assert.equal((await fetch(base+"/still-cards/"+first+"/image")).status,404);
     assert.equal((await post("/still-cards/"+first+"/likes",{},cookie)).status,404);
   }finally{
+    await pool.query("DELETE FROM sigduel_championship_review_records");
     await pool.query("DELETE FROM sigduel_still_cards WHERE id=ANY($1::text[])",[cardIds]);
     await pool.query("DELETE FROM sigduel_voting_rate_events");
     await pool.end();await rm(folder,{recursive:true,force:true});

@@ -33,3 +33,5 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 [Three-card-generator review increment](CARD-GENERATORS-REVIEW-2026-12-15.md) — exact motion output validation, local still suggestion and preview, synthetic/browser testing and open championship generator work.
 
 [Championship generator review](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md) — owner-only revalidation of threshold candidates, six-round 64-card simulation, event cards and explicit limits. Official results still unconnected.
+
+[Judging and saved result clearance](CHAMPIONSHIP-JUDGING-RESULTS-REVIEW-2026-12-15.md) — owner approved the two open formulas (20 proportional public vote points and 35-point technical tie-break); implemented private persistent score review and cleared-review card generation. No official publication.

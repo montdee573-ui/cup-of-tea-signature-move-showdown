@@ -18,3 +18,6 @@ See [legal-review/07-RELEASE-GATES.md](legal-review/07-RELEASE-GATES.md). The ne
 
 ## Championship generator review increment
 See [CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md). Owner-only preview connects live database threshold candidates to simulated brackets and event-card previews, no official persistence/placement or real judging. Successful preview tests do not close official bracket and legal release gates. Verify candidate identity and integrity before final bracket acceptance.
+
+## Judging rules approved December 15
+Public vote points split proportionally to valid votes in the championship matchup; technical tie-break difficulty + precision + challenge (35). [Saved judging review](CHAMPIONSHIP-JUDGING-RESULTS-REVIEW-2026-12-15.md) uses trial totals only; test official closed-match vote ledger and judge/clearance/correction before publication. No official result or real payout authorized.
