@@ -1,0 +1,5 @@
+# Preview notice — proposed copy
+**Development preview.** SigDuel / Cup of Tea — Signature Move Showdown is being tested. In this preview, sample cards and votes are for testing only and do not establish an official contest standing, award or eligibility. Do not upload real personal or sensitive information, images of children, or media you do not have permission to use. No real purchases, payment requests or paid promoter registrations are authorized in the preview.
+
+## Placement and implementation
+Display before any preview card upload, voting, motion generator, registration, merchandise checkout or account data entry. Provide a link to the applicable notice. A banner alone does not prevent collection: server controls and deployment configuration must block unapproved live activity. Test only in a private environment with isolated data; do not collect a new user's email or payment details simply to access voting. A public landing page without interactive collection is a separate release decision. Wording may be published only after actual preview behavior is verified.

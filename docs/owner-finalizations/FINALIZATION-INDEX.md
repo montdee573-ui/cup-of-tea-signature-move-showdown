@@ -1,0 +1,28 @@
+# SigDuel owner finalizations — master review index
+Updated December 15, 2026. This index records specification approvals and current evidence; it is not a launch certificate.
+
+| Finalization | Archived source files | Approved subject | Implementation status |
+|---|---:|---|---|
+| #001 | 1 | Contest expansion, characters, Pro Athlete references, progression | Partial; promotion wording superseded by #004 |
+| #002 | 1 | 64 per category, free championship, 63 matches in a full bracket | Threshold integration in review; official bracket operations unverified |
+| #003 | 1 | 100-point judging and classifications | Formula/integration review open |
+| #004 | 1 | Temporary youth/adult promotion and commissions | Registration/payout authorization disabled pending review |
+| #005 | 87 original + 12 updated | Navigation, environments, three stages and generators, cameras, recognition, characters/music, legal and seasonal framework | Partial; actual media, consent, and camera acceptance open |
+| #006 | 4 | Approved merchandise collection/pricing | Supplier, original art, variants and checkout unverified |
+| #007 | 6 | Gold merchandise design pathway/pricing | Free competition and supplier operations unverified |
+| #008 | 4 | Approved reference library, 335 candidate entries | Rights, media generation and search/import review open |
+| #009 | 0 | On-demand discovery | **Not approved; outside scope** |
+
+117 source files are present in the review branch's source-material tree as observed December 15. The archived text and manifest stay unchanged; original nontext media are retained in their original archives, not claimed present in GitHub. See [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) for exact archive filenames and hashes.
+
+## December 15 approvals
+Owner approved direct free uploaded still cards, no required player or voter login, one vote per matchup plus independent per-card likes, 1,000 accepted likes on an individual still card for Stage 3 qualification. Anonymous-browser identifiers are not proof of unique people. See [CURRENT-SPECIFICATION.md](CURRENT-SPECIFICATION.md) and [STILL-VOTING-INTEGRATION-2026-12-15.md](STILL-VOTING-INTEGRATION-2026-12-15.md). CI run 49640806301 succeeded on 750b562; this is not a production test or approval for official placement.
+
+## Review order
+1. [Current approved specification](CURRENT-SPECIFICATION.md)
+2. [Historical reconciliation](RECONCILIATION-REPORT.md)
+3. [Implementation acceptance](IMPLEMENTATION-ACCEPTANCE.md)
+4. [Legal readiness summary](LEGAL-NOTICES-DRAFT-2026-12-15.md)
+5. [Legal review pack and release gates](legal-review/README.md)
+
+No approvals invented, #009 remains excluded, no release to main or production. Do not treat documentation completion as functionality, legal clearance, or payment activation.

@@ -12,3 +12,6 @@
 | Merch | Dual editions, all category links, free Gold design submission, server price/bundle validation; block unverified suppliers/checkout; refund/commission checks. |
 | #008 | Import 335 unique candidate IDs with no auto-publication, rights and media status; paginate without hard limit; duplicate detection, subject/sport/move lookup; no animal recreation competition. |
 | Deployment | Rebuild and regenerate API clients after schema changes, migrations/rollback, API/browser integration tests and provider sandbox verification; no real payments or activation. |
+
+## Added legal release gates — December 15
+See [legal-review/07-RELEASE-GATES.md](legal-review/07-RELEASE-GATES.md). The new still-card feature gate does not gate every existing route. Verify actual hosting settings and independent legacy upload, registration, checkout and voting paths. Legal notices and age/consent, data retention and rights safeguards must be reviewed and tested before real participation. Successful CI is not production certification. No public launch or live payment authorized.
