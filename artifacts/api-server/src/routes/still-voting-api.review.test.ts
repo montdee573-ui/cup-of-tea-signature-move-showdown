@@ -1,7 +1,7 @@
 // Actual Express routes + disposable PostgreSQL, private object storage substituted in the test bundle.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createHmac } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -10,6 +10,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { pool } from "@workspace/db";
 import router from "./still-card-voting";
+import {buildChampionshipPreview} from "../lib/championship-preview";
 
 test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on actual API and PostgreSQL",async()=>{
   const database=new URL(process.env.DATABASE_URL??"");
@@ -20,6 +21,7 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
   process.env.REEL_STUDIO_ADMIN_PASSWORD="disposable-studio-test-password";
   process.env.NODE_ENV="test";
   delete process.env.SIGDUEL_STILL_VOTING_ENABLED;
+  delete process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED;
   const app=express();app.use(express.json());app.use(cookieParser());app.use("/api",router);
   const server=app.listen(0,"127.0.0.1");
   await new Promise<void>(resolve=>{server.once("listening",resolve);});
@@ -73,12 +75,39 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
     await pool.query("INSERT INTO sigduel_verified_card_likes(card_id,voter_id) VALUES($1,'api-review-999')",[first]);
     assert.equal((await approvedCards()).find(c=>c.id===first)?.likes,1000);
     assert.equal((await approvedCards()).some(c=>c.id===second),false);
+    // Stage 3 championship review uses real SQL thresholds, no official result write.
+    assert.equal((await fetch(base+"/studio/championship-preview")).status,401);
+    assert.equal((await fetch(base+"/studio/championship-preview",{headers:{Cookie:ownerCookie}})).status,503);
+    process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED="true";
+    assert.equal((await fetch(base+"/studio/championship-preview",{headers:{Cookie:ownerCookie}})).status,200);
+    const bracketIds=Array.from({length:64},()=>randomUUID());cardIds.push(...bracketIds);
+    await pool.query("INSERT INTO sigduel_still_cards(id,display_name,move_name,sport,division,status) SELECT id,'Synthetic championship '||ordinality,'Synthetic move','Review sport','Open','approved' FROM unnest($1::text[]) WITH ORDINALITY AS t(id,ordinality)",[bracketIds]);
+    await pool.query("INSERT INTO sigduel_verified_card_likes(card_id,voter_id) SELECT id,'synthetic-bracket-'||n FROM unnest($1::text[]) AS t(id) CROSS JOIN generate_series(1,1000) AS n",[bracketIds]);
+    const makePreview=(ids:string[],simulatedOutcomes:Record<string,string>={},auth=true)=>post("/studio/championship-preview",{orderedCardIds:ids,simulatedOutcomes},auth?ownerCookie:undefined);
+    assert.equal((await makePreview(bracketIds,{},false)).status,401);
+    assert.equal((await makePreview([bracketIds[0],bracketIds[0]])).status,400);
+    assert.equal((await makePreview([first,second])).status,409);
+    assert.equal((await makePreview([first,bracketIds[0]])).status,400);
+    assert.equal((await makePreview(bracketIds,{"r2-m1":bracketIds[0]})).status,400);
+    let results:Record<string,string>={};
+    let reviewResponse=await makePreview(bracketIds);assert.equal(reviewResponse.status,200,await reviewResponse.clone().text());
+    let review=await reviewResponse.json() as ReturnType<typeof buildChampionshipPreview>;
+    assert.equal(review.size,64);assert.equal(review.roundCount,6);assert.equal(review.matchCount,63);assert.equal(review.reviewOnly,true);
+    assert.equal(review.cards.filter(c=>c.kind==="introduction").length,64);
+    for(let round=1;round<=6;round++){
+      for(const match of review.matches.filter(m=>m.round===round)){assert(match.leftId&&match.rightId);results[match.id]=match.leftId;}
+      reviewResponse=await makePreview(bracketIds,results);assert.equal(reviewResponse.status,200,await reviewResponse.clone().text());
+      review=await reviewResponse.json() as ReturnType<typeof buildChampionshipPreview>;
+    }
+    assert.equal(review.championId,bracketIds[0]);assert.equal(review.cards.filter(c=>c.kind==="permanent-champion").length,1);
+    await pool.query("DELETE FROM sigduel_verified_card_likes WHERE card_id=$1 AND voter_id='synthetic-bracket-1000'",[bracketIds[0]]);
+    assert.equal((await makePreview(bracketIds,results)).status,409);
     assert.equal((await post("/studio/still-cards/"+first+"/review",{status:"rejected"},ownerCookie)).status,200);
     assert.equal((await approvedCards()).some(c=>c.id===first),false);
     assert.equal((await fetch(base+"/still-cards/"+first+"/image")).status,404);
     assert.equal((await post("/still-cards/"+first+"/likes",{},cookie)).status,404);
   }finally{
-    for(const id of cardIds)await pool.query("DELETE FROM sigduel_still_cards WHERE id=$1",[id]);
+    await pool.query("DELETE FROM sigduel_still_cards WHERE id=ANY($1::text[])",[cardIds]);
     await pool.query("DELETE FROM sigduel_voting_rate_events");
     await pool.end();await rm(folder,{recursive:true,force:true});
     await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));

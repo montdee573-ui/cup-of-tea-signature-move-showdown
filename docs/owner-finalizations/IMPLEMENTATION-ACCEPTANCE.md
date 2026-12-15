@@ -15,3 +15,6 @@
 
 ## Added legal release gates — December 15
 See [legal-review/07-RELEASE-GATES.md](legal-review/07-RELEASE-GATES.md). The new still-card feature gate does not gate every existing route. Verify actual hosting settings and independent legacy upload, registration, checkout and voting paths. Legal notices and age/consent, data retention and rights safeguards must be reviewed and tested before real participation. Successful CI is not production certification. No public launch or live payment authorized.
+
+## Championship generator review increment
+See [CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md). Owner-only preview connects live database threshold candidates to simulated brackets and event-card previews, no official persistence/placement or real judging. Successful preview tests do not close official bracket and legal release gates. Verify candidate identity and integrity before final bracket acceptance.

@@ -5,6 +5,7 @@ import { isStudioOwner } from "./studio";
 import { stillCardImageFile, saveStillCardImage } from "../lib/studio-object-storage";
 import { sanitizeStillImage, MAX_STILL_BYTES } from "../lib/still-image";
 import { REQUIRED_UNIQUE_LIKES } from "../lib/three-stage-eligibility";
+import { buildChampionshipPreview, ChampionshipPreviewError, type QualifiedStill } from "../lib/championship-preview";
 import { voterDigest, issueVoterToken, verifiedVoterId, SESSION_TTL_MS } from "../lib/still-voter-token";
 
 const router=Router();
@@ -141,5 +142,28 @@ router.get("/stage3/qualification",async(req,res)=>{
     const r=await pool.query(`SELECT ${columns},count(l.voter_id)::int AS likes FROM sigduel_still_cards c JOIN sigduel_verified_card_likes l ON l.card_id=c.id WHERE c.status='approved' GROUP BY c.id HAVING count(l.voter_id)>=$1 ORDER BY c.sport,c.division,likes DESC,c.id LIMIT 51 OFFSET $2`,[REQUIRED_UNIQUE_LIKES,offset]);
     res.json({threshold:REQUIRED_UNIQUE_LIKES,cards:r.rows.slice(0,50),hasMore:r.rows.length>50});
   }catch{failed(res);}
+});
+// Separate owner-only, stateless review endpoint. Never records official placement or results.
+router.get("/studio/championship-preview",gate,owner,(_req,res)=>{
+  if(process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED!=="true"){jsonError(res,503,"Championship review is not activated.");return;}
+  res.json({reviewOnly:true});
+});
+router.post("/studio/championship-preview",gate,owner,jsonOnly,async(req,res)=>{
+  if(process.env.SIGDUEL_CHAMPIONSHIP_REVIEW_ENABLED!=="true"){jsonError(res,503,"Championship review is not activated.");return;}
+  const ids:unknown=req.body?.orderedCardIds;
+  const raw:unknown=req.body?.simulatedOutcomes;
+  if(!Array.isArray(ids)||![2,4,8,16,32,64].includes(ids.length)||!ids.every(safeId)||new Set(ids).size!==ids.length||
+     !raw||typeof raw!=="object"||Array.isArray(raw)||Object.keys(raw).length>63||
+     !Object.entries(raw).every(([key,val])=>/^r[1-6]-m[1-9][0-9]?$/.test(key)&&safeId(val))){
+    jsonError(res,400,"Invalid review field or simulated outcomes.");return;
+  }
+  try{
+    // Re-read counts and approval status on every request; submitted counts are never trusted.
+    const result=await pool.query<QualifiedStill>(`SELECT ${columns},count(l.voter_id)::int AS likes FROM sigduel_still_cards c JOIN sigduel_verified_card_likes l ON l.card_id=c.id WHERE c.status='approved' AND c.id=ANY($1::text[]) GROUP BY c.id HAVING count(l.voter_id)>=$2`,[ids,REQUIRED_UNIQUE_LIKES]);
+    const byId=new Map(result.rows.map(row=>[row.id,row]));
+    if(byId.size!==ids.length){jsonError(res,409,"A selected card is no longer approved and threshold-qualified.");return;}
+    const ordered=ids.map(id=>byId.get(id)!);
+    res.json(buildChampionshipPreview(ordered,raw as Record<string,string>));
+  }catch(e){if(e instanceof ChampionshipPreviewError){jsonError(res,400,e.message);return;}failed(res);}
 });
 export default router;

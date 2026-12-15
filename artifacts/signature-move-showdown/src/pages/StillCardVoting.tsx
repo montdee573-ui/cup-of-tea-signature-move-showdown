@@ -135,7 +135,7 @@ export function StillCardOwnerReview(){
     try{await request("/studio/still-cards/"+encodeURIComponent(id)+"/review",json({status}));setVersion(v=>v+1);}
     catch(e){setError(errorText(e));}finally{setPending("");}
   }
-  return <section className="archive"><Link href="/owner">Back to owner studio</Link><h1>Still-card moderation</h1>
+  return <section className="archive"><Link href="/owner">Back to owner studio</Link><h1>Still-card moderation</h1><Link href="/owner/championship-review">Championship bracket and card generator review</Link>
     <p>Confirm ownership, consent and submission suitability before public display. Rejection removes the card from public likes and qualification.</p>
     {error&&<p role="alert">{error}</p>}
     {listing?<div className="card-grid">{listing.cards.map(c=><article key={c.id} className="state-panel"><img loading="lazy" src={imagePath(c.id,true)} alt={c.moveName} style={{maxWidth:"100%",maxHeight:"240px"}}/><h2>{c.moveName}</h2><p>{c.displayName} · {c.sport} · {c.division} · {c.status}</p><button disabled={!!pending||c.status==="approved"} onClick={()=>void review(c.id,"approved")}>Approve</button><button disabled={!!pending||c.status==="rejected"} onClick={()=>void review(c.id,"rejected")}>Reject</button></article>)}</div>:!error&&<p>Loading…</p>}
