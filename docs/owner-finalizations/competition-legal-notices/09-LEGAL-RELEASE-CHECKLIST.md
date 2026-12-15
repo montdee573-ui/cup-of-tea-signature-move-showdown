@@ -24,3 +24,5 @@ December 15, 2026. Review documents are not effective terms, legal certification
  
 ## Reference authorities (review applicability)
 FTC COPPA FAQ: https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions ; Illinois BIPA §15: https://www.ilga.gov/documents/legislation/ilcs/documents/074000140K15.htm ; Illinois Right of Publicity: https://www.ilga.gov/documents/legislation/ilcs/documents/076510750K30.htm ; Illinois prize promotion disclosures: https://ilga.gov/documents/legislation/ilcs/documents/081505250K25.htm ; Copyright Office DMCA agent FAQ: https://www.copyright.gov/dmca-directory/faq.html ; FTC shipment rule: https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule ; Illinois Child Labor FAQ: https://labor.illinois.gov/faqs/child-labor-faq.html .
+
+Owner direction: public contest rules must be general and not framed as a child/minor program. Conditional youth/guardian duties remain internal and apply only as required by actual law and approved eligibility; do not require every entrant or public voter to obtain guardian approval or create an account.
