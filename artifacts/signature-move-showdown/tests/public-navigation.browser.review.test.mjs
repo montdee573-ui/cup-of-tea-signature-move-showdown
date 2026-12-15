@@ -31,13 +31,14 @@ test("built public app: 12 destinations, accountless navigation, mobile menu and
   const external=[];
   await page.route("**/*",r=>{const url=r.request().url();if(!url.startsWith(base+"/")){external.push(url);return r.abort();}return r.continue();});
   await page.goto(base+"/");
-  const nav=page.getByRole("navigation",{name:"Main navigation",exact:true});
+  const nav=page.locator("#contest-navigation");
+  assert.equal(await nav.getAttribute("aria-label"),"Main navigation");
   const menu=page.locator(".contest-menu-button");
   await page.locator("#contest-main main h1").waitFor();
   const skip=page.getByRole("link",{name:"Skip to main content"});
   await page.keyboard.press("Tab");assert.equal(await skip.evaluate(el=>el===document.activeElement),true);
   await page.keyboard.press("Enter");assert.equal(await page.locator("#contest-main").evaluate(el=>el===document.activeElement),true);
-  if(width===390){await menu.click();assert.equal(await menu.getAttribute("aria-expanded"),"true");await nav.getByRole("link",{name:"Home",exact:true}).focus();await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);await menu.click();}
+  if(width===390){await menu.click();assert.equal(await menu.getAttribute("aria-expanded"),"true");await nav.getByRole("link",{name:"Home",exact:true}).focus();await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);await menu.click();await nav.getByRole("link",{name:"Home",exact:true}).click();assert.equal(await menu.getAttribute("aria-expanded"),"false");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);await menu.click();}
   assert.deepEqual(await nav.locator("a").allTextContents(),routes.map(r=>r[1]));
   assert.equal(await nav.locator('a[href^="/owner"],a[href^="/studio"],a[href="/review"]').count(),0);
   for(const [path,label] of routes){

@@ -27,10 +27,10 @@ function ClearAccountCache() {
 }
 
 export default function AccountProvider({ children }: { children: ReactNode }) {
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   let clerkPubKey:string|undefined;
   try{clerkPubKey=publishableKeyFromHost(window.location.hostname,import.meta.env.VITE_CLERK_PUBLISHABLE_KEY)??undefined;}catch{/* provider is optional for public browsing */}
-  if(!clerkPubKey)return <section className="state-panel"><h1>Promoter account unavailable</h1><p>Promoter access is not configured for this preview. Ordinary contest browsing does not require an account.</p><Link href="/promoter">Return to Promotional Opportunities</Link></section>;
+  if(!clerkPubKey){const unavailable=<section className="state-panel"><h1>Promoter account unavailable</h1><p>Promoter access is not configured for this preview. Ordinary contest browsing does not require an account.</p><Link href="/promoter">Return to Promotional Opportunities</Link></section>;return /^\/sign-(in|up)(?:\/|$)/.test(location)?<main className="page">{unavailable}</main>:unavailable;}
   return <ClerkProvider
     publishableKey={clerkPubKey}
     proxyUrl={clerkProxyUrl}
