@@ -39,3 +39,5 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 [Competition legal notices packet](competition-legal-notices/README.md) — eight separate public-facing notice drafts and internal release checklist; written for final owner/legal review, not effective or published. No activation authorized.
 
 Owner clarification December 15: [general contestant participation rule](competition-legal-notices/05-GENERAL-CONTESTANT-PARTICIPATION-RULE.md) is audience-neutral; [conditional youth safeguards](competition-legal-notices/11-INTERNAL-YOUTH-AND-GUARDIAN-SAFEGUARDS.md) are separate compliance material, not universal entry/voting prerequisites. Applicable law remains a release gate.
+
+Owner clarification: 6 AM–6 PM Central is the general competition promotional operating window, not a required minor shift. Recorded in contest rules and promoter terms; individual lawful work schedules remain separate.

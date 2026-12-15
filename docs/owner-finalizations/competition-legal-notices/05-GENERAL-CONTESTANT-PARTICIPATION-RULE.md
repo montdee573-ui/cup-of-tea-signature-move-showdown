@@ -12,6 +12,8 @@ SigDuel / Cup of Tea — Signature Move Showdown is a competition for eligible c
 - Stage 2 still-card entry and voting remain free; 1,000 accepted likes on one eligible card establish Stage 3 threshold eligibility, subject to contest review. The same approved bracket and judging rules apply within the applicable sport/category/division.
 - Promotional work is a separate program, not a condition of contest entry. If a person separately chooses to apply for an authorized promotional position, the applicable hiring terms, lawful eligibility and compensation rules apply.
 
+The competition promotional operating window is 6 AM–6 PM Central on approved campaign operating days. That is a contest operating rule, not a requirement that any participant or promoter work for twelve hours, and not a public voting cutoff.
+
 The sponsor will provide published eligibility, media/privacy notices and an accessible reporting channel [CONTACT] before real entries open. No new age cutoff or mandatory participant registration is approved by this draft.
 
 ## Internal note (not contestant-facing text)

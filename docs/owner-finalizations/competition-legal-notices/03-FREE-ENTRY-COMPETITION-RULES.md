@@ -27,6 +27,10 @@ Public voting points = 20 × a contestant's share of valid votes in that specifi
 ## 4. Eligibility and conduct
 Submit authentic eligible content, obtain required permissions, follow the safety rules and avoid unsafe recreation. No impersonation, harassment, threats, exploitation, unauthorized recordings, cheating, bots, manipulation, purchased votes or interference. Reference material does not imply athlete endorsement. The general participant rules apply to all eligible entrants; any individually applicable legal consent or privacy safeguards are handled separately, not as a universal guardian requirement. Ads/products and promoter referrals do not grant extra votes.
 
+
+## Contest promotional operating window — owner clarification December 15
+The contest's designated promotional operating window is 6:00 AM–6:00 PM Central Time on approved campaign operating days. This defines when contest promotional operations may be conducted; it is not a required individual work shift, twelve-hour assignment, a youth-specific eligibility condition, or authorization to work otherwise restricted hours. Actual promoter assignments occur within the window only when separately scheduled and lawful for the person and location. The dates of a future campaign require approval; December 7–18, 2026 is the historical Christmas record. Free entry and online public voting are not restricted to that window unless separately approved and published. No individual promoter is expected to work the whole window.
+
 ## 5. Administration and dispute handling
 Before opening, publish [SEEDING AND CUT-OFF], [BYE RULE], [DUPLICATE CONTESTANT RULE], [COUNT CORRECTION AND WITHDRAWAL], [JUDGE CLEARANCE AND APPEAL DEADLINE], [DISPUTE/CONTACT PROCESS], [CANCELLATION/CHANGES], [AWARD DETAILS AND TAXES]. Review relevant contest, prize and jurisdictional requirements; do not retroactively change results unfairly. Document reasons for rejected entries and invalid votes; allow appropriate review before final placement. No official results from synthetic tests or uncleared scoring records. Winning cards may be archived only under applicable media permission and privacy notices.
 

@@ -19,3 +19,6 @@ Do not collect excessive identification or store child records in GitHub. Keep c
 
 ## Internal requirements
 Determine audience/actual knowledge, applicable ages, direct notice, verifiable parental method, the specific disclosure consent and actual age-gating/retention and reporting process. Separate no-account public voting from age/child-data safeguards without automatically introducing voter registration. FTC: https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions . Illinois youth work: https://labor.illinois.gov/faqs/child-labor-faq.html . Workers also require separate legal classification, wage/hour and safety checks.
+
+## Internal scheduling distinction
+The 6 AM–6 PM Central contest promotional operations window is not an employee schedule. Determine individual lawful work hours, applicable age-based requirements, school hours, permits and maximum hours through actual employment review. Do not authorize a covered minor to work before applicable lawful times or require attendance for the full operations window. The public contest rule is the same campaign window for everyone, not a child-specific restriction.
