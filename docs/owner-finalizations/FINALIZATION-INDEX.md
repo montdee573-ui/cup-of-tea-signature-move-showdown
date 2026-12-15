@@ -35,3 +35,5 @@ No approvals invented, #009 remains excluded, no release to main or production. 
 [Championship generator review](CHAMPIONSHIP-GENERATOR-REVIEW-2026-12-15.md) — owner-only revalidation of threshold candidates, six-round 64-card simulation, event cards and explicit limits. Official results still unconnected.
 
 [Judging and saved result clearance](CHAMPIONSHIP-JUDGING-RESULTS-REVIEW-2026-12-15.md) — owner approved the two open formulas (20 proportional public vote points and 35-point technical tie-break); implemented private persistent score review and cleared-review card generation. No official publication.
+
+[Competition legal notices packet](competition-legal-notices/README.md) — eight separate public-facing notice drafts and internal release checklist; written for final owner/legal review, not effective or published. No activation authorized.
