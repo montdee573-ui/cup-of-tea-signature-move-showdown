@@ -44,6 +44,7 @@ import { PromoterApplication, PersonalPromoterDashboard, PromoterSignIn, Promote
 import MerchMockupStudio from './pages/MerchMockupStudio';
 import PromoterApprovalActions from './components/PromoterApprovalActions';
 import AccountProvider from './components/AccountProvider';
+import RhythmReview from './components/RhythmReview';
 
 const kobeImage = '/images/kobe-drive-frame.jpg';
 
@@ -95,7 +96,7 @@ function Shell({ children }: { children: ReactNode }) {
       </nav>
     </header>
     <div className="contest-preview-notice"><strong>Development preview.</strong> Browse the guide and available examples. Official public entries, voting, championship operation and purchases are not launched.</div>
-    <div id="contest-main" ref={mainRef} tabIndex={-1}>{children}</div>
+    <div id="contest-main" ref={mainRef} tabIndex={-1}><RhythmReview location={location}/>{children}</div>
     <footer className="footer contest-footer">
       <Brand />
       <Link href="/how-to-play">How to Play</Link><Link href="/rules">Help &amp; Rules</Link>
@@ -790,3 +791,4 @@ export default function App() {
     <Route component={NotFound} />
   </Switch>;
 }
+

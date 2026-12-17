@@ -58,6 +58,8 @@ jobs:
             pnpm exec playwright-core install --with-deps chromium
           fi
           node --test tests/still-frame.browser.review.test.mjs
+      - name: Rhythm review cue contract
+        run: node --experimental-strip-types --test artifacts/signature-move-showdown/src/lib/rhythm-review.test.mjs
       - run: pnpm run typecheck:libs
       - run: pnpm --filter @workspace/api-server typecheck
       - run: pnpm --filter @workspace/signature-move-showdown typecheck
@@ -73,3 +75,4 @@ jobs:
           fi
           node --test tests/public-navigation.browser.review.test.mjs
       - run: pnpm --filter @workspace/api-server build
+

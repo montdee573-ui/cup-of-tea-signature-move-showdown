@@ -6,7 +6,7 @@ import {resolve,extname,sep} from "node:path";
 const {chromium}=await import(process.env.SIGDUEL_PLAYWRIGHT_MODULE??"playwright-core");
 const routes=[["/","Home"],["/how-to-play","How to Play"],["/create","Create a Card"],["/archive","Viral Reel Archive"],["/pro-athlete-cards","Pro Athlete Cards"],["/gallery","Vote"],["/championship","Championship Brackets"],["/final-showdown","Final Showdown"],["/merch","Merchandise"],["/promoter","Promotional Opportunities"],["/my-account","My Account"],["/rules","Help & Rules"]];
 const root=resolve("dist/public");
-const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2",".json":"application/json"};
+const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2",".json":"application/json",".mp3":"audio/mpeg"};
 test("built public app: 12 destinations, accountless navigation, mobile menu and keyboard review", {timeout:90000},async()=>{
  let browser,server;
  try{
@@ -38,6 +38,19 @@ test("built public app: 12 destinations, accountless navigation, mobile menu and
   const skip=page.getByRole("link",{name:"Skip to main content"});
   await page.keyboard.press("Tab");assert.equal(await skip.evaluate(el=>el===document.activeElement),true);
   await page.keyboard.press("Enter");assert.equal(await page.locator("#contest-main").evaluate(el=>el===document.activeElement),true);
+  const rhythm=page.getByTestId("rhythm-review");
+  await rhythm.waitFor();
+  assert.equal(await rhythm.locator("audio").evaluate(a=>a.paused),true);
+  assert.equal(await rhythm.locator("audio").evaluate(a=>a.autoplay),false);
+  await rhythm.locator("summary").click();
+  assert.equal(await rhythm.getByLabel("Reduce rhythm visuals").isChecked(),true);
+  await rhythm.getByRole("button",{name:"Play rhythm"}).click();
+  await page.waitForFunction(()=>{const a=document.querySelector('[data-testid="rhythm-review"] audio');return a && !a.paused && a.currentTime>0;},{},{timeout:10000});
+  await rhythm.getByLabel("Mute rhythm").check();
+  assert.equal(await rhythm.locator("audio").evaluate(a=>a.muted),true);
+  await rhythm.getByRole("button",{name:"Pause rhythm"}).click();
+  assert.equal(await rhythm.locator("audio").evaluate(a=>a.paused),true);
+  await rhythm.locator("summary").click();
   if(width===390){await menu.click();assert.equal(await menu.getAttribute("aria-expanded"),"true");await nav.getByRole("link",{name:"Home",exact:true}).focus();await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);await menu.click();await nav.getByRole("link",{name:"Home",exact:true}).click();assert.equal(await menu.getAttribute("aria-expanded"),"false");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);await menu.click();}
   assert.deepEqual(await nav.locator("a").allTextContents(),routes.map(r=>r[1]));
   assert.equal(await nav.locator('a[href^="/owner"],a[href^="/studio"],a[href="/review"]').count(),0);
@@ -57,3 +70,4 @@ test("built public app: 12 destinations, accountless navigation, mobile menu and
  }
  }finally{await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));}
 });
+
