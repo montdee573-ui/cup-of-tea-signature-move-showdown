@@ -50,3 +50,6 @@ Motion-card new order guard: exactly $2 and a separate default-off live-payments
 
 ## December 17 read-only checkpoint
 Pinned main 49c83d03716107334b22066614c9edaa8fcc954e; review 6339496eee9148c2dd6cb212ebd008d71b30e384 (17 ahead, 0 behind). All 117 archived text/catalog members byte-matched via Git blob SHA against downloaded #001–008. Nine #006 nontext assets stay in original archive. [CI run 49651083143](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/49651083143) passed on that review head, not this proposed patch or production. [Reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md) supersede older readiness reports where they conflict; #009 not approved.
+
+## Latest December 17 checkpoint — proposed
+Review head 37cddfb9436c2f8d22aa796f5a2205ae5a88b929 is 19 ahead / 0 behind main. The previous count-only moderation correction is already implemented, and the separate optional rhythm trial is recorded in RHYTHM-REVIEW-2026-12-17.md. CI run 50131257527 succeeded on this base only. See [current delta](RECONCILIATION-LATEST-2026-12-17.md) and [implementation backlog](PATH-SPECIFIC-BACKLOG.md); #009 remains unapproved.
