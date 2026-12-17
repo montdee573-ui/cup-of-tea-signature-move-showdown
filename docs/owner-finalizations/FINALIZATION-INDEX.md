@@ -1,5 +1,5 @@
 # SigDuel owner finalizations — master review index
-Updated December 15, 2026. This index records specification approvals and current evidence; it is not a launch certificate.
+Updated December 17, 2026. This index records specification approvals and current evidence; it is not a launch certificate.
 
 | Finalization | Archived source files | Approved subject | Implementation status |
 |---|---:|---|---|
@@ -11,7 +11,8 @@ Updated December 15, 2026. This index records specification approvals and curren
 | #006 | 4 | Approved merchandise collection/pricing | Supplier, original art, variants and checkout unverified |
 | #007 | 6 | Gold merchandise design pathway/pricing | Free competition and supplier operations unverified |
 | #008 | 4 | Approved reference library, 335 candidate entries | Rights, media generation and search/import review open |
-| #009 | 0 | On-demand discovery | **Not approved; outside scope** |
+| #009 | 0 | S.M.I.E. signature-move discovery, reference research, catalog and retrieval — owner-approved for development December 17 | Source archive exists separately; integration, rights-cleared retrieval, accuracy and production release unverified |
+| #009A | 0 | C.O.R.E. twelve-function assistive show trial, S.M.I.E. reference connection and two-contestant synthetic demo — owner-approved for development December 17 | Separate trial/specification exists; no official judging automation, integrated live analysis or production release approved |
 
 117 source files are present in the review branch's source-material tree as observed December 15. The archived text and manifest stay unchanged; original nontext media are retained in their original archives, not claimed present in GitHub. See [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) for exact archive filenames and hashes.
 
@@ -25,7 +26,7 @@ Owner approved direct free uploaded still cards, no required player or voter log
 4. [Legal readiness summary](LEGAL-NOTICES-DRAFT-2026-12-15.md)
 5. [Legal review pack and release gates](legal-review/README.md)
 
-No approvals invented, #009 remains excluded, no release to main or production. Do not treat documentation completion as functionality, legal clearance, or payment activation.
+No approvals invented; the December 17 development approvals for #009 and #009A are recorded below. No release to main or production. Do not treat documentation completion as functionality, legal clearance, or payment activation.
 
 ## Additional December 15 still-card approval
 [Original still views and motion-to-still addendum](STILL-CARD-VIEWS-AND-MOTION-TO-STILL-2026-12-15.md) — all 12 archived camera operations preserved, direct free still upload retained, local original-footage frame capture and private generated-reel still export added for review. Automated generation and real public entry remain pending.
@@ -49,7 +50,15 @@ Motion-card new order guard: exactly $2 and a separate default-off live-payments
 [Six-reviewer build acceptance register](REVIEW-TEAM-AND-ACCEPTANCE.md) — standing reviewer assignments and findings, owner-requested December 15. [Public navigation review](PUBLIC-NAVIGATION-REVIEW-2026-12-15.md) — twelve destinations and review-only user journeys, not final release.
 
 ## December 17 read-only checkpoint
-Pinned main 49c83d03716107334b22066614c9edaa8fcc954e; review 6339496eee9148c2dd6cb212ebd008d71b30e384 (17 ahead, 0 behind). All 117 archived text/catalog members byte-matched via Git blob SHA against downloaded #001–008. Nine #006 nontext assets stay in original archive. [CI run 49651083143](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/49651083143) passed on that review head, not this proposed patch or production. [Reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md) supersede older readiness reports where they conflict; #009 not approved.
+Pinned main 49c83d03716107334b22066614c9edaa8fcc954e; review 6339496eee9148c2dd6cb212ebd008d71b30e384 (17 ahead, 0 behind). All 117 archived text/catalog members byte-matched via Git blob SHA against downloaded #001–008. Nine #006 nontext assets stay in original archive. [CI run 49651083143](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/49651083143) passed on that review head, not this proposed patch or production. [Reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md) supersede older readiness reports where they conflict; #009 was not approved at that checkpoint (superseded by the owner decision below).
 
 ## Latest December 17 checkpoint — proposed
-Review head 37cddfb9436c2f8d22aa796f5a2205ae5a88b929 is 19 ahead / 0 behind main. The previous count-only moderation correction is already implemented, and the separate optional rhythm trial is recorded in RHYTHM-REVIEW-2026-12-17.md. CI run 50131257527 succeeded on this base only. See [current delta](RECONCILIATION-LATEST-2026-12-17.md) and [implementation backlog](PATH-SPECIFIC-BACKLOG.md); #009 remains unapproved.
+Review head 37cddfb9436c2f8d22aa796f5a2205ae5a88b929 is 19 ahead / 0 behind main. The previous count-only moderation correction is already implemented, and the separate optional rhythm trial is recorded in RHYTHM-REVIEW-2026-12-17.md. CI run 50131257527 succeeded on this base only. See [current delta](RECONCILIATION-LATEST-2026-12-17.md) and [implementation backlog](PATH-SPECIFIC-BACKLOG.md); #009 was excluded at that checkpoint (superseded by the owner decision below).
+
+## December 17 owner approval — #009 and #009A (development only)
+Dee Mont, project owner, explicitly approved both #009 and #009A for development on December 17, 2026 and directed that production remain untouched. This supersedes the earlier #009 exclusion in historical checkpoints and reconciliation reports as an approval-status decision, not as implementation evidence. #009A's earlier same-day trial approval is retained.
+
+- **#009 (S.M.I.E.):** original signature-move discovery, reference research, catalog/explanation and retrieval specification. Original source archive `SIGDUEL-FINALIZATION-009.zip` exists separately; not imported into the repository or added to the archived source manifest by this index-only update. Development must verify rights, provenance, retrieval quality and approved reference status before use; no unrestricted or live discovery enabled by this decision.
+- **#009A (C.O.R.E.):** twelve-function championship analysis and presentation development trial, two-contestant synthetic demonstration, and read-only S.M.I.E. reference connection. Source `SIGDUEL-009A-Specification.md` and trial package exist separately; not imported by this index-only update. Human judges retain sole official scoring and winner authority; synthetic/statistical trial outputs are not actual athlete analysis, verified public votes, or official outcomes.
+- Preserve #001–008, existing artwork, protected media, independent vote ledgers, and separate stage/card generators. Later QM and legal release decisions are not changed by this approval.
+- Approval is for development only. No merge to main, deployment, official score automation, real contestant data collection, payment activation, funding or public publication authorized. Integrated development and acceptance tests, rights/privacy and legal review, and separate owner release authorization remain required.
