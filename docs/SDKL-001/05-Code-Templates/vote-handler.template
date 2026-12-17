@@ -1,0 +1,55 @@
+# Idempotent still likes and separate matchup ballots
+Source snapshot: 2eb21f004d2cb0357be45434cfae09be797b1cc8 (review branch), 2026-12-17.
+Reference only: use the current canonical modules; do not paste duplicate implementations into production. Re-fetch source and tests before changes.
+
+Verification: source route, API test, three SQL migrations and test build/storage files have identical blob SHAs to successful CI 50131257527 at 37cddfb9436c2f8d22aa796f5a2205ae5a88b929; DB integration was not rerun locally. Source excerpts depend on original router gates, signed voter cookie, rate limits, transaction helpers, database constraints and review-only policy; not standalone endpoints. Browser IDs are not verified unique humans. Never bypass gates or use this as proof of production fraud resistance.
+
+## artifacts/api-server/src/routes/still-card-voting.ts — still like
+```ts
+router.post("/still-cards/:id/likes",jsonOnly,async(req,res)=>{
+  if(!safeId(req.params.id)){jsonError(res,404,"Card not found.");return;}
+  const voterId=voter(req);
+  if(!voterId){jsonError(res,409,"Establish your anonymous voting session before liking.");return;}
+  try {
+    const limits:[string,number][]=[["like-voter:"+voterId,200],[bucket(req,"like-ip"),500]];
+    if(!await reserveRate(limits)){jsonError(res,429,"Voting limit reached.");return;}
+    const client=await pool.connect();
+    try{
+      await client.query("BEGIN");
+      const row=(await client.query("SELECT status FROM sigduel_still_cards WHERE id=$1 FOR UPDATE",[req.params.id])).rows[0];
+      if(row?.status!=="approved"){await client.query("ROLLBACK");jsonError(res,404,"Card not found.");return;}
+      const result=await client.query("INSERT INTO sigduel_verified_card_likes(card_id,voter_id) VALUES($1,$2) ON CONFLICT(card_id,voter_id) DO NOTHING RETURNING card_id",[req.params.id,voterId]);
+      const total=(await client.query("SELECT count(*)::int AS n FROM sigduel_verified_card_likes WHERE card_id=$1 AND voided_at IS NULL",[req.params.id])).rows[0].n;
+      await client.query("COMMIT");
+      res.json({likes:total,alreadyLiked:!result.rowCount});
+    }catch(e){await client.query("ROLLBACK");throw e;}finally{client.release();}
+  }catch{failed(res);}
+});
+// Owner-only abuse review: retain the uniqueness tombstone and reason; never re-add a voided like.
+```
+
+## artifacts/api-server/src/routes/still-card-voting.ts — matchup vote
+```ts
+router.post("/stage3/matchup-review/:id/:matchId/votes",ledgerGate,jsonOnly,async(req,res)=>{
+ const id=req.params.id,matchId=req.params.matchId,choice=req.body?.choiceId,voterId=voter(req);
+ if(!safeId(id)||(typeof matchId!=="string"||!matchPattern.test(matchId))||!safeId(choice)){jsonError(res,400,"Invalid matchup or choice.");return;}
+ if(!voterId){jsonError(res,409,"Establish your anonymous voting session first.");return;}
+ try{
+  if(!await reserveRate([["match-voter:"+voterId,120],[bucket(req,"match-ip"),500]])){jsonError(res,429,"Voting limit reached.");return;}
+  const client=await pool.connect();
+  try{
+   await client.query("BEGIN");
+   // Lock bracket first, then match, same ordering as opening/closing/scoring.
+   const bracket=(await client.query<ReviewRecord>("SELECT * FROM sigduel_championship_review_records WHERE id=$1 AND vote_source='ledger' FOR UPDATE",[id])).rows[0];
+   if(!bracket)throw new JudgingError("Matchup not found.");
+   const row=(await client.query("SELECT * FROM sigduel_championship_match_review WHERE bracket_id=$1 AND match_id=$2 FOR UPDATE",[id,matchId])).rows[0];
+   if(!row||row.status!=="open"||![row.left_id,row.right_id].includes(choice))throw new JudgingError("Matchup is not open or choice is not a participant.");
+   await reviewEntries(client,[row.left_id,row.right_id]);
+   // Unique (bracket, match, browser ID), not a human identity. Opposite-card repeats do not change a ballot.
+   const insert=await client.query("INSERT INTO sigduel_championship_match_votes_review(id,bracket_id,match_id,voter_id,choice_id) VALUES($1,$2,$3,$4,$5) ON CONFLICT(bracket_id,match_id,voter_id) DO NOTHING RETURNING choice_id",[randomUUID(),id,matchId,voterId,choice]);
+   const ballot=insert.rowCount?insert.rows[0]:(await client.query("SELECT choice_id,voided_at FROM sigduel_championship_match_votes_review WHERE bracket_id=$1 AND match_id=$2 AND voter_id=$3",[id,matchId,voterId])).rows[0];
+   await client.query("COMMIT");res.json({reviewOnly:true,alreadyVoted:!insert.rowCount,choiceId:ballot.choice_id,voided:Boolean(ballot.voided_at)});
+  }catch(e){await client.query("ROLLBACK");if(e instanceof JudgingError||e instanceof ChampionshipPreviewError){jsonError(res,409,e.message);return;}failed(res);}finally{client.release();}
+ }catch{failed(res);}
+});
+```

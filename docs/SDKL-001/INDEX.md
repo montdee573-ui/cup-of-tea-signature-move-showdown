@@ -18,5 +18,7 @@ Scope: review development, QA, content; not effective Official Rules or producti
 - [03-Logs/postmortems.md](03-Logs/postmortems.md) — Verified historical checkpoints and append-only lesson format. **All loops**
 - [04-Playbook/game-and-content.md](04-Playbook/game-and-content.md) — Show pacing, content hooks, rights, duplicate prevention and engagement review. **Content, QA**
 
+- [05-Code-Templates/README.md](05-Code-Templates/README.md) — Source-pinned templates for bracket math, idempotent votes and free still eligibility, with test evidence and free official references. **Build, QA**
+
 ## Loop mapping
 LOOP-001 continuity is incorporated into LOOP-002; LOOP-002 uses Build and QA tags; LOOP-003 uses Content/Growth tags. Read all-loop references plus only task-specific tags. The library is a retrieval reference, not a model-training mechanism. Engineering guidance is original practical checklists, not book excerpts.

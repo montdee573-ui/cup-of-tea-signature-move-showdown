@@ -1,0 +1,50 @@
+# Free still-card 1,000-like threshold
+Source snapshot: 2eb21f004d2cb0357be45434cfae09be797b1cc8 (review branch), 2026-12-17.
+Reference only: use the current canonical modules; do not paste duplicate implementations into production. Re-fetch source and tests before changes.
+
+Verification: 4/4 eligibility tests passed locally; API qualification route matched earlier successful CI. AMOE filename requested by owner; this code verifies free Stage 3 eligibility, NOT an approved alternative into the proposed paid Final Showdown. Legacy bracketEligible name represents free qualifying review; do not use it alone for paid eligibility or automatic placement. Input IDs must originate from authoritative non-voided accepted per-card likes. Counsel must determine any legally sufficient AMOE.
+
+## artifacts/api-server/src/lib/three-stage-eligibility.ts
+```ts
+// Shared server-side eligibility policy. Inputs must come from trusted database/payment records.
+export const REQUIRED_UNIQUE_LIKES = 1000;
+export const MOTION_DURATION_SECONDS = 4;
+export const MOTION_PRICE_CENTS = 200;
+export const STILL_TARGET_HOURS = 72;
+export type StageEvidence = {
+  paymentVerified: boolean;
+  paymentRefunded: boolean;
+  motionCardId: string | null;
+  motionDurationSeconds: number | null;
+  stillCardId: string | null;
+  stillSourceMotionCardId: string | null;
+  approvedForPublicDisplay: boolean;
+  verifiedVoterIds: readonly string[];
+};
+export function evaluateStage(e: StageEvidence) {
+  const uniqueLikes = new Set(e.verifiedVoterIds.filter(id => id.trim().length > 0)).size;
+  const motionReady = Boolean(e.motionCardId && e.motionDurationSeconds === MOTION_DURATION_SECONDS);
+  const stillReady = Boolean(e.stillCardId && e.approvedForPublicDisplay);
+  // Dec 15 owner-approved: a directly uploaded, approved free still card may qualify.
+  // Payment and optional motion provenance must not gate independent still-card likes.
+  // Call only from Stage 3 using authoritative verified per-card like records,
+  // never exhibition/matchup votes or client-supplied totals. The Stage 3 SQL endpoint uses the same threshold constant.
+  const bracketEligible = stillReady && uniqueLikes >= REQUIRED_UNIQUE_LIKES;
+  return { uniqueLikes, motionReady, stillReady, bracketEligible,
+    stage: bracketEligible ? 3 : stillReady ? 2 : 1,
+    publicMotionVisible: motionReady && e.approvedForPublicDisplay && !stillReady,
+    likesRemaining: Math.max(0, REQUIRED_UNIQUE_LIKES - uniqueLikes) };
+}
+```
+
+## artifacts/api-server/src/routes/still-card-voting.ts — qualification
+```ts
+router.get("/stage3/qualification",async(req,res)=>{
+  try{
+    const offset=pageOffset(req.query.offset);
+    const r=await pool.query(`SELECT ${columns},count(l.voter_id)::int AS likes FROM sigduel_still_cards c JOIN sigduel_verified_card_likes l ON l.card_id=c.id AND l.voided_at IS NULL WHERE c.status='approved' GROUP BY c.id HAVING count(l.voter_id)>=$1 ORDER BY c.sport,c.division,likes DESC,c.id LIMIT 51 OFFSET $2`,[REQUIRED_UNIQUE_LIKES,offset]);
+    res.json({threshold:REQUIRED_UNIQUE_LIKES,cards:r.rows.slice(0,50),hasMore:r.rows.length>50});
+  }catch{failed(res);}
+});
+// Separate owner-only, stateless review endpoint. Never records official placement or results.
+```
