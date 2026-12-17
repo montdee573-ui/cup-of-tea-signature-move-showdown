@@ -68,3 +68,6 @@ Dee Mont, project owner, explicitly approved both #009 and #009A for development
 
 ## LOOP-002 second review increment — December 17, 2026
 [009/009A review integration](009-009A-INTEGRATION-REVIEW-2026-12-17.md) imports 12 original members under separate archived source directories, with [archive manifest](SOURCE-MANIFEST-009-009A.json). The 117-file #001–008 historical manifest remains unchanged. A disabled-by-default synthetic S.M.I.E. reference adapter and C.O.R.E. evidence helper are implemented in isolated source, with 4 new tests and 12 recovered trial tests passing locally. No live connector, API route, official scoring, payment or placement. Full typecheck/build, browser and integration gates pending; no PR opened. Historical preapproval statements inside original archives retained verbatim and superseded by December 17 approval.
+
+## Valentine's transition — December 17
+[Valentine's promotion preparation](VALENTINES-PROMOTION-2027-PLANNING.md) records December 18 Christmas close and February 14 target. No promotional activity, payment, prize, rule change or launch authorized. Scoped 009/009A tests are included in review CI; full result for this revision must be checked separately.

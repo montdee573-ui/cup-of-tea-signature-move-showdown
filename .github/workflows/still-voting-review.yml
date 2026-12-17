@@ -58,6 +58,11 @@ jobs:
             pnpm exec playwright-core install --with-deps chromium
           fi
           node --test tests/still-frame.browser.review.test.mjs
+      - name: Isolated S.M.I.E. and C.O.R.E. synthetic contract (review only)
+        run: node --experimental-strip-types --test artifacts/api-server/src/lib/smie-core-review.test.mjs
+      - name: Archived 009A engine and simulated DOM review
+        working-directory: docs/owner-finalizations/source-material/SIGDUEL-009A-CORE-Show-Trial
+        run: node --test core-engine.test.cjs dom-harness.test.cjs
       - name: Rhythm review cue contract
         run: node --experimental-strip-types --test artifacts/signature-move-showdown/src/lib/rhythm-review.test.mjs
       - run: pnpm run typecheck:libs
