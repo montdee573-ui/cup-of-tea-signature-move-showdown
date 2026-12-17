@@ -1,0 +1,14 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+(async()=>{let b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});try{
+let page=await b.newPage({viewport:{width:1100,height:900}}),errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});await page.goto('file://'+path.join(__dirname,'SIGDUEL-009A-Show-Trial.html'));
+await page.locator('#forward').click();assert.match(await page.locator('#time').innerText(),/0.50/);await page.locator('#play').click();await page.waitForTimeout(170);await page.locator('#play').click();assert.match(await page.locator('#play').innerText(),/Play/);
+await page.locator('#low').check();assert.match(await page.locator('#metrics').innerText(),/Unavailable/);await page.locator('#low').uncheck();
+await page.locator('#original').check();assert.equal(await page.locator('#declaration').isVisible(),true);assert.match(await page.locator('#metrics').innerText(),/Unavailable/);await page.locator('#original').uncheck();
+await page.locator('#sample').click();await page.locator('#show').click();assert.match(await page.locator('#result').innerText(),/HOLD/);
+await page.locator('#confirm').check();await page.locator('#show').click();assert.match(await page.locator('#result').innerText(),/DEMO WINNER: Contestant A/);assert.match(await page.locator('#result').innerText(),/79.00\/100/);
+await page.locator('#hold').click();await page.locator('#confirm').check();await page.locator('#show').click();assert.match(await page.locator('#result').innerText(),/Dispute hold active/);await page.locator('#clear').click();assert.match(await page.locator('#holdStatus').innerText(),/resolution reason/);await page.locator('#reason').fill('Human replay reviewed');await page.locator('#clear').click();await page.locator('#confirm').check();await page.locator('#show').click();
+let dl=page.waitForEvent('download');await page.locator('#export').click();let file=await dl;let record=JSON.parse(fs.readFileSync(await file.path(),'utf8'));assert.equal(record.trialOnly,true);assert.equal(record.officialResultId,null);assert.equal(record.disputes.length,2);assert.equal(record.result.winner,'A');
+await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+await page.locator('#reset').click();assert.equal(await page.locator('#A0').inputValue(),'');assert.equal(await page.locator('#export').isDisabled(),true);
+console.log('PASS: offline Chromium replay, occlusion, original path, human confirmation, dispute, export, mobile overflow, reset, no page errors, no HTTP requests');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

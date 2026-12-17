@@ -11,8 +11,8 @@ Updated December 17, 2026. This index records specification approvals and curren
 | #006 | 4 | Approved merchandise collection/pricing | Supplier, original art, variants and checkout unverified |
 | #007 | 6 | Gold merchandise design pathway/pricing | Free competition and supplier operations unverified |
 | #008 | 4 | Approved reference library, 335 candidate entries | Rights, media generation and search/import review open |
-| #009 | 0 | S.M.I.E. signature-move discovery, reference research, catalog and retrieval — owner-approved for development December 17 | Source archive exists separately; integration, rights-cleared retrieval, accuracy and production release unverified |
-| #009A | 0 | C.O.R.E. twelve-function assistive show trial, S.M.I.E. reference connection and two-contestant synthetic demo — owner-approved for development December 17 | Separate trial/specification exists; no official judging automation, integrated live analysis or production release approved |
+| #009 | 2 | S.M.I.E. signature-move discovery, reference research, catalog and retrieval — owner-approved for development December 17 | Original archive imported; synthetic reference adapter implemented for isolated review; live discovery, rights-cleared retrieval and production unverified |
+| #009A | 10 | C.O.R.E. twelve-function assistive show trial, S.M.I.E. reference connection and two-contestant synthetic demo — owner-approved for development December 17 | Original trial imported; isolated synthetic read-only analysis adapter tested; no live analysis or official judging automation approved |
 
 117 source files are present in the review branch's source-material tree as observed December 15. The archived text and manifest stay unchanged; original nontext media are retained in their original archives, not claimed present in GitHub. See [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) for exact archive filenames and hashes.
 
@@ -65,3 +65,6 @@ Dee Mont, project owner, explicitly approved both #009 and #009A for development
 
 ## LOOP-002 first review increment — December 17, 2026
 [QM-001 qualification path classification](QM-001-PATH-CLASSIFICATION-REVIEW-2026-12-17.md): added a pure review-only helper for separately identifying a free showcase candidate and the proposed paid Showdown candidate, preserving the existing free eligibility calculation. Twelve local source tests passed; no route, payment, official placement, production or legal clearance changed.
+
+## LOOP-002 second review increment — December 17, 2026
+[009/009A review integration](009-009A-INTEGRATION-REVIEW-2026-12-17.md) imports 12 original members under separate archived source directories, with [archive manifest](SOURCE-MANIFEST-009-009A.json). The 117-file #001–008 historical manifest remains unchanged. A disabled-by-default synthetic S.M.I.E. reference adapter and C.O.R.E. evidence helper are implemented in isolated source, with 4 new tests and 12 recovered trial tests passing locally. No live connector, API route, official scoring, payment or placement. Full typecheck/build, browser and integration gates pending; no PR opened. Historical preapproval statements inside original archives retained verbatim and superseded by December 17 approval.

@@ -1,0 +1,6 @@
+# Start here — SIGDUEL-009A
+Open SIGDUEL-009A-Show-Trial.html in a modern browser (no install and no network). Use Play, pause, timeline, and 0.5x; toggle low confidence and original move; enter six scores for each contestant or load labeled sample HUMAN scores, review evidence, resolve any hold, confirm, show trial result and export JSON. Fixtures are synthetic skeletons, no original artist/athlete assets; no real pose model, official judging or live S.M.I.E. connection. All data stays in the current page unless you explicitly export. Use reset/reload to clear it.
+Read SIGDUEL-009A-Specification.md for the 12 functions, integration contract and acceptance gates. Run node --test core-engine.test.cjs for scoring and analysis unit checks. Browser test uses locally installed Playwright and Chromium (optional; no runtime dependence for user demo).
+No repository, production, checkout or payment changes. Original #009 is still pending, only 009A development/trial approved.
+
+Validation result: 11 engine tests and 1 simulated-DOM interaction test passed. Full Chromium browser test blocked by unavailable browser binary; included for subsequent execution. Run node --test core-engine.test.cjs dom-harness.test.cjs. With Playwright and a functional Chromium installed, set CHROMIUM_PATH and run node browser-test.cjs. No real footage/model validation has been performed.

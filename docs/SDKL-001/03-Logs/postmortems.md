@@ -12,3 +12,6 @@ Date/time + exact SHA; symptoms; reproduction and expected vs actual; root cause
 
 ### 2026-12-17 — First LOOP-002 review increment
 Legacy free threshold output is not a paid Showdown authorization. Added separate pure candidate classifier preserving existing free calculation, requiring proposed exact price, verified nonrefunded purchase and same-motion lineage. 12/12 local tests on Node 24.24.0, including 3 new test cases, based on e25bbd8. Review-only; no database/API or production test. See [review evidence](../../owner-finalizations/QM-001-PATH-CLASSIFICATION-REVIEW-2026-12-17.md).
+
+### 2026-12-17 — #009/#009A integration and template reconciliation
+Recovered original archives with SHA256 manifest. Added disabled synthetic reference/evidence adapter. 4/4 new tests, 12/12 recovered tests passed; no full PR gates. Rejected timestamp tie-break/automatic AMOE interpretation because they conflict with current approved rules. See [integration review](../../owner-finalizations/009-009A-INTEGRATION-REVIEW-2026-12-17.md).

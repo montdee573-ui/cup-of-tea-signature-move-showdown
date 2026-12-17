@@ -1,0 +1,22 @@
+✔ trial-only reference refuses unknown/mismatched sport (1.052805ms)
+✔ fixture peak and timing computed (0.335087ms)
+✔ occlusion and invalid keyframes abstain (0.203123ms)
+✔ original pathway omits reference metrics (0.171246ms)
+✔ scores enforce each bound and no artificial vote (0.310468ms)
+✔ human confirmation and dispute hold are mandatory (0.141699ms)
+✔ approved proportional vote and 80-point judge score (0.873497ms)
+✔ execution tie break (0.153749ms)
+✔ 35-point technical tie break (0.198649ms)
+✔ public vote tie-break and complete draw (0.293483ms)
+✔ export explicitly nonofficial (0.241426ms)
+✔ HTML interaction smoke in a simulated DOM (10.958231ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.664843
+
+Browser acceptance: attempted Playwright Chromium test. Chromium launcher exists but actual executable /usr/lib/chromium/chromium is missing; bundled Playwright browser also unavailable. Browser test did not run. Simulated DOM smoke above executed the actual inline scripts with stub drawing and checked control logic/JSON export; this is not visual/browser, device, accessibility, or production validation.

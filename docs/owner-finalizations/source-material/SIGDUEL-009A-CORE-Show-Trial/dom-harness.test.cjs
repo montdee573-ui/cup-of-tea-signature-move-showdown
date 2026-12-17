@@ -1,0 +1,15 @@
+// Minimal DOM simulation for UI event/state logic, not a rendering/accessibility test.
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('HTML interaction smoke in a simulated DOM', async()=>{
+ let html=fs.readFileSync(__dirname+'/SIGDUEL-009A-Show-Trial.html','utf8'),nodes=new Map(),blob=null,download=null,frames=new Map(),seq=0;
+ class El{constructor(tag,id){this.tagName=tag;this.id=id;this.children=[];this.value='';this.checked=false;this.disabled=false;this.hidden=false;this.textContent='';this.handlers={};if(id)nodes.set(id,this)}append(...a){for(let e of a){this.children.push(e);if(e.id)nodes.set(e.id,e)}}replaceChildren(...a){this.children=[];this.append(...a)}setAttribute(){}addEventListener(k,fn){this.handlers[k]=fn}getContext(){return new Proxy({},{get:(o,k)=>o[k]||(()=>{}),set:(o,k,v)=>(o[k]=v,true)})}click(){if(!this.disabled){if(this.tagName==='a')download=this.download;else this.onclick?.()}}}
+ for(let m of html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)){let e=new El(m[1],m[2]);let v=m[0].match(/\bvalue="([^"]*)"/);if(v)e.value=v[1];e.disabled=/\bdisabled\b/.test(m[0]);e.hidden=/\bhidden\b/.test(m[0]);}
+ nodes.get('speed').value='1';let ctx=vm.createContext({document:{getElementById:id=>nodes.get(id),createElement:t=>new El(t)},requestAnimationFrame:fn=>(frames.set(++seq,fn),seq),cancelAnimationFrame:id=>frames.delete(id),location:{reload:()=>{}},Blob,URL:{createObjectURL:b=>(blob=b,'blob:local'),revokeObjectURL:()=>{}},setTimeout:()=>{},console});
+ for(let m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(m[1],ctx);
+ const e=id=>nodes.get(id);e('forward').click();assert.match(e('time').textContent,/0.50/);e('back').click();assert.match(e('time').textContent,/0.00/);
+ e('play').click();assert.match(e('play').textContent,/Pause/);e('play').click();assert.match(e('play').textContent,/Play/);
+ e('low').checked=true;e('low').onchange();assert.match(e('evidenceNote').textContent,/Insufficient/);e('low').checked=false;e('low').onchange();
+ e('original').checked=true;e('original').onchange();assert.equal(e('declaration').hidden,false);assert.match(e('evidenceNote').textContent,/No reference comparison/);e('original').checked=false;e('original').onchange();
+ e('sample').click();assert.equal(e('humanA').textContent,67);e('show').click();assert.match(e('result').textContent,/HOLD/);e('confirm').checked=true;e('confirm').onchange();e('show').click();assert.match(e('result').textContent,/79.00\/100/);
+ e('hold').click();e('confirm').checked=true;e('show').click();assert.match(e('result').textContent,/Dispute hold active/);e('clear').click();assert.match(e('holdStatus').textContent,/resolution reason/);e('reason').value='Replayed evidence';e('clear').click();assert.equal(e('confirm').checked,false);e('confirm').checked=true;e('show').click();e('export').click();assert.equal(download,'SIGDUEL-009A-trial-record.json');let r=JSON.parse(await blob.text());assert.equal(r.trialOnly,true);assert.equal(r.officialResultId,null);assert.equal(r.disputes.length,2);assert.equal(r.result.winner,'A');
+});
