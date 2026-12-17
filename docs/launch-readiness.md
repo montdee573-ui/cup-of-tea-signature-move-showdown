@@ -1,5 +1,7 @@
 # Viral Reel / Cup of Tea — launch readiness
 
+> **Historical development evidence only.** The November 28 production response, promoter dates and tests below are not December 17 verification. Current default and review branch evidence differs; see [December 17 reconciliation](owner-finalizations/RECONCILIATION-2026-12-17.md). Review CI succeeded, but the site was reported unreachable by the owner on December 17; current live status is unverified.
+
 Review date: November 28, 2026. **Not yet approved for full commercial launch.**
 The current workspace revision has not been republished.
 

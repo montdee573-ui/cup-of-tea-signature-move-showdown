@@ -158,7 +158,8 @@ router.post("/studio/still-cards/:id/likes/void",owner,jsonOnly,async(req,res)=>
  const r=await client.query("UPDATE sigduel_verified_card_likes SET voided_at=now(),void_reason=$3 WHERE card_id=$1 AND review_id=$2 AND voided_at IS NULL RETURNING review_id",[req.params.id,likeId,reason.trim()]);
  if(!r.rowCount){await client.query("ROLLBACK");jsonError(res,404,"Active like not found.");return;}
  const n=(await client.query("SELECT count(*)::int AS n FROM sigduel_verified_card_likes WHERE card_id=$1 AND voided_at IS NULL",[req.params.id])).rows[0].n;
- await client.query("COMMIT");res.json({likes:n,qualified:n>=REQUIRED_UNIQUE_LIKES});
+ // Moderation updates the Stage 2 count only; Stage 3 independently evaluates eligibility.
+ await client.query("COMMIT");res.json({likes:n});
  }catch(e){await client.query("ROLLBACK");throw e;}finally{client.release();}}catch{failed(res);}
 });
 // Stage 3 exclusively evaluates qualification. No paid order or matchup table participates.

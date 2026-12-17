@@ -47,3 +47,6 @@ Owner clarification: 6 AM–6 PM Central is the general competition promotional 
 Motion-card new order guard: exactly $2 and a separate default-off live-payments gate; no checkout activation, historical payment edits, or provider verification asserted. See the review tests. Merchandise pricing and referral/commission reconciliation remain open.
 
 [Six-reviewer build acceptance register](REVIEW-TEAM-AND-ACCEPTANCE.md) — standing reviewer assignments and findings, owner-requested December 15. [Public navigation review](PUBLIC-NAVIGATION-REVIEW-2026-12-15.md) — twelve destinations and review-only user journeys, not final release.
+
+## December 17 read-only checkpoint
+Pinned main 49c83d03716107334b22066614c9edaa8fcc954e; review 6339496eee9148c2dd6cb212ebd008d71b30e384 (17 ahead, 0 behind). All 117 archived text/catalog members byte-matched via Git blob SHA against downloaded #001–008. Nine #006 nontext assets stay in original archive. [CI run 49651083143](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/49651083143) passed on that review head, not this proposed patch or production. [Reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md) supersede older readiness reports where they conflict; #009 not approved.

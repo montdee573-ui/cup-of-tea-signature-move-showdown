@@ -24,3 +24,6 @@ Owner-approved Dec 14, source includes 335 candidate rows (247 animals, 88 pro a
 
 ## #009
 Not approved. On-demand discovery remains outside this update. No new implementation scope authorized.
+
+## December 17 evidence boundary (proposed review addendum)
+All archived #001–008 text/catalog members match original archive Git blob hashes; #006 nontext references remain in Library. Open approval does not imply legal or production clearance. The review branch has 12 destinations, accountless browser-ID still voting, separate review matchup ballots, Stage 3 threshold query, private bracket simulation/saved judgment and output validation. These are review implementations, not official human-verified votes or 64 unique contestants, final character assets or fully implemented generators. Do not count Stage 2 moderation as qualification. The 12-day Christmas window is historical, not a new launch authorization. #009 remains outside scope. Later #010/QM records are not incorporated here. See [reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md).

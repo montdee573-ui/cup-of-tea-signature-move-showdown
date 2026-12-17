@@ -1,5 +1,7 @@
 # Viral Reel Launch Plan
 
+> **Historical plan — superseded for current rules.** December 17 reconciliation: December 7–18 (12 days) is the recorded Christmas 2026 window; the older dates below are archival only. The 48% eligible merchandise-profit formula is approved in #004, not unconfirmed; checkout/commission activation remains unverified. See [current specification](docs/owner-finalizations/CURRENT-SPECIFICATION.md) and [reconciliation](docs/owner-finalizations/RECONCILIATION-2026-12-17.md). No outreach or deployment authorized.
+
 **Status:** Working plan; final launch approval is pending  
 **Proposed campaign:** December 7–16, 2026 (10 days)  
 **Campaign tracking cutoff:** December 16, 2026 at 6:00 PM Chicago time  

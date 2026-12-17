@@ -171,6 +171,7 @@ test("anonymous upload, owner moderation, unique likes and Stage 3 threshold on 
     const originalLike=(await pool.query("SELECT review_id FROM sigduel_verified_card_likes WHERE card_id=$1 AND voter_id NOT LIKE 'api-review-%' ORDER BY created_at LIMIT 1",[first])).rows[0];assert(originalLike);
     assert.equal((await post("/studio/still-cards/"+first+"/likes/void",{likeId:originalLike.review_id,reason:"Synthetic abuse"})).status,401);
     const voided=await post("/studio/still-cards/"+first+"/likes/void",{likeId:originalLike.review_id,reason:"Synthetic abuse"},ownerCookie);assert.equal(voided.status,200,await voided.clone().text());
+    assert.deepEqual(await voided.json(),{likes:999}); // Stage 3 qualification is checked separately below.
     assert.equal((await approvedCards()).some(c=>c.id===first),false);
     const repeat=await post("/still-cards/"+first+"/likes",{},cookie);assert.equal(repeat.status,200);assert.deepEqual(await repeat.json(),{likes:999,alreadyLiked:true});
     assert.equal((await post("/studio/still-cards/"+first+"/review",{status:"rejected"},ownerCookie)).status,200);
