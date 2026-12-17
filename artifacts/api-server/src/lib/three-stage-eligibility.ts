@@ -27,3 +27,25 @@ export function evaluateStage(e: StageEvidence) {
     publicMotionVisible: motionReady && e.approvedForPublicDisplay && !stillReady,
     likesRemaining: Math.max(0, REQUIRED_UNIQUE_LIKES - uniqueLikes) };
 }
+
+// Dec 17 QM-001: review-only classification for the proposed paid Final Showdown path.
+// Do not use it to change evaluateStage, free participation, live placement, or payment gates.
+// paymentPriceCents and payment linkage must come from trusted sandbox/verified records.
+export type ProposedShowdownEvidence = StageEvidence & {
+  paymentPriceCents: number | null;
+  paymentMotionCardId: string | null;
+};
+export function evaluateProposedShowdownQualification(e: ProposedShowdownEvidence) {
+  const free = evaluateStage(e);
+  const linkedMotion = free.motionReady && Boolean(e.motionCardId && e.stillSourceMotionCardId === e.motionCardId);
+  const verifiedPurchase = linkedMotion && e.paymentVerified && !e.paymentRefunded &&
+    e.paymentPriceCents === MOTION_PRICE_CENTS && e.paymentMotionCardId === e.motionCardId;
+  return {
+    reviewOnly: true as const,
+    freeShowcaseCandidate: free.bracketEligible,
+    proposedShowdownCandidate: free.bracketEligible && verifiedPurchase,
+    uniqueLikes: free.uniqueLikes,
+    // Full QM eligibility, fraud review, division, placement and legal gates are separate.
+    officialPlacementAuthorized: false as const,
+  };
+}

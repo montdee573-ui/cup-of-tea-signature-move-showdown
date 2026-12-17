@@ -9,3 +9,6 @@ Append dated evidence; do not alter historical approvals. Initial entries are do
 
 ## New entry template
 Date/time + exact SHA; symptoms; reproduction and expected vs actual; root cause (verified or unknown); scoped correction; test commands and results; regression prevention; owner decision/release gate; links. Never fabricate root causes, tests, reviewer feedback or successful publication.
+
+### 2026-12-17 — First LOOP-002 review increment
+Legacy free threshold output is not a paid Showdown authorization. Added separate pure candidate classifier preserving existing free calculation, requiring proposed exact price, verified nonrefunded purchase and same-motion lineage. 12/12 local tests on Node 24.24.0, including 3 new test cases, based on e25bbd8. Review-only; no database/API or production test. See [review evidence](../../owner-finalizations/QM-001-PATH-CLASSIFICATION-REVIEW-2026-12-17.md).
