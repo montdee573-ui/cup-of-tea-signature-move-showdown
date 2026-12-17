@@ -1,0 +1,48 @@
+name: SigDuel private core candidate
+on:
+  push:
+    branches: ["review/sigduel-core-private-2026-12-17"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PORT: "5173"
+      BASE_PATH: "/"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Browser for review-only tests
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+            echo "SIGDUEL_CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm --filter @workspace/signature-move-showdown exec playwright-core install --with-deps chromium
+            echo "CHROMIUM_PATH=$(pnpm --filter @workspace/signature-move-showdown exec node -e 'console.log(require("playwright-core").chromium.executablePath())')" >> "$GITHUB_ENV"
+            echo "SIGDUEL_CHROMIUM_PATH=$(pnpm --filter @workspace/signature-move-showdown exec node -e 'console.log(require("playwright-core").chromium.executablePath())')" >> "$GITHUB_ENV"
+          fi
+      - run: pnpm run typecheck
+      - run: pnpm --filter @workspace/api-server test
+      - run: pnpm --filter @workspace/signature-move-showdown test
+      - run: pnpm run build
+      - run: node --experimental-strip-types --test artifacts/api-server/src/lib/smie-core-review.test.mjs
+      - name: Recovered offline engine and simulated DOM
+        run: node --test docs/owner-finalizations/source-material/SIGDUEL-009A-CORE-Show-Trial/core-engine.test.cjs docs/owner-finalizations/source-material/SIGDUEL-009A-CORE-Show-Trial/dom-harness.test.cjs
+      - name: Recovered offline Chromium interaction
+        run: |
+          node -e "const fs=require('fs'),p='docs/owner-finalizations/source-material/SIGDUEL-009A-CORE-Show-Trial/';fs.writeFileSync(p+'browser-test-ci.cjs',fs.readFileSync(p+'browser-test.cjs','utf8').replace(\"require('playwright')\",\"require('playwright-core')\"))"
+          NODE_PATH="$PWD/artifacts/signature-move-showdown/node_modules" node docs/owner-finalizations/source-material/SIGDUEL-009A-CORE-Show-Trial/browser-test-ci.cjs
+      - name: Built private page browser test
+        working-directory: artifacts/signature-move-showdown
+        run: node --test tests/core-review.browser.review.test.mjs

@@ -23,5 +23,8 @@ Scope: review development, QA, content; not effective Official Rules or producti
 - [Repository rules](05-Code-Templates/repo-rules.md) — pnpm, monorepo boundaries and mandatory full PR gates. **Build, QA**
 - [Core contest template](05-Code-Templates/sigduel-core.template.ts) — Canonical scoring and free showcase adapter; no duplicate logic. **Build, QA**
 
+- [Express owner route reference](05-Code-Templates/express5-api-route.template.ts) — Candidate private route and schema validation; pending full test gates. **Build, QA**
+- [Frontend contest reference](05-Code-Templates/frontend-contest.template.tsx) — Wouter/TanStack Query owner review pattern; pending full test gates. **Build, QA**
+
 ## Loop mapping
 LOOP-001 continuity is incorporated into LOOP-002; LOOP-002 uses Build and QA tags; LOOP-003 uses Content/Growth tags. Read all-loop references plus only task-specific tags. The library is a retrieval reference, not a model-training mechanism. Engineering guidance is original practical checklists, not book excerpts.
