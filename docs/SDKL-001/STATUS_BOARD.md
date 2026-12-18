@@ -2,9 +2,9 @@
 
 **Repository:** `montdee573-ui/cup-of-tea-signature-move-showdown`  
 **Owner:** Dee Mont · **Head of Projects:** Cee Mont  
-**Observed:** 2026-12-18T00:28:37.448Z (December 17, 2026, Chicago)  
+**Observed:** 2026-12-18T00:33:42.717Z (December 17, 2026, Chicago)  
 **Source:** standing review `cc09e63f4af90bcac7ae5d3557d0341784583bfd`  
-**Publication:** dedicated status branch; manually verified snapshot, not an active workflow.
+**Publication:** dedicated status branch; hourly change-only reporter enabled; GitHub push-triggered workflow not installed.
 
 ## Loop health
 
@@ -12,10 +12,10 @@
 |---|---|---|---|
 | 001 Knowledge/continuity | Reference; incorporated into 002 | SDKL index, approvals and postmortems | Read current source index |
 | 002 Build | PAUSED (scheduler record) | Private 009/009A candidate [bd4742e](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/commit/bd4742eae41ddf955784672a9fb81de16e32d4e2); latest QA log cc09e63 | Restore only under owner direction; correct candidate and reconcile divergent branch |
-| QA (within 002) | CANDIDATE FAIL; standing CI in progress at observation | [Candidate CI failure](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/50186608413); [standing CI](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/50192410465) | Correct seven TS18046 diagnostics; rerun full gates; no promotion |
+| QA (within 002) | CANDIDATE FAIL; standing review CI PASS | [Candidate CI failure](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/50186608413); [standing CI](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/actions/runs/50192410465) | Correct seven TS18046 diagnostics; rerun full gates; no promotion |
 | 003 Content | SCHEDULED; no scheduled run recorded | Last manually reported 8 existing public posts and 2 drafts (not refreshed in this status run) | Verify @sigduel and publication evidence; no paid promotion |
 | 004 Speed | SCHEDULED; no scheduled run recorded | [02449f3](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/commit/02449f36d1ac8a5446ed27f2a528212679949750): synthetic benchmark P95 0.1886–0.2402 ms; 16/16 extracted tests | Measure real HTTP, gzip bundle and complete build; no accepted speed gain |
-| 005 Status reporter (proposed ID) | SNAPSHOT PUBLISHED; recurring setup not activated | This board | Owner confirms issue destination and recurring workflow |
+| 005 Status reporter | SCHEDULED (hourly change-only) | Owner approval; [Issue #4](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/issues/4) | Preserve checklist; publish only substantive changes |
 
 Next scheduler occurrences as observed: LOOP-003 Dec 18 17:26 CST; LOOP-004 Dec 17 19:23 CST. LOOP-002 paused; its previously scheduled occurrence is not proof of future execution.
 
@@ -24,7 +24,7 @@ Next scheduler occurrences as observed: LOOP-003 Dec 18 17:26 CST; LOOP-004 Dec 
 | Revision | Typecheck | Build | Evidence |
 |---|---|---|---|
 | Private candidate bd4742e | FAIL | NOT RUN | Seven TS18046 errors in core-review-api.review.test.ts, lines 23–25; subsequent gates skipped. |
-| Standing review cc09e63 | IN PROGRESS | PENDING | Shared library and API package typechecks passed in the running job; frontend typecheck in progress when inspected. Prior stages passed including synthetic, Express/disposable DB and browser capture. Full result not known at observation. |
+| Standing review cc09e63 | PASS (recorded scoped checks) | PASS (API and frontend) | CI 50192410465 completed successfully: shared libraries, API/frontend typechecks, API/frontend builds, accessibility smoke and earlier test steps passed. Not a claim that every root/package gate was run or that private candidate passed. |
 | Main 49c83d0 | NOT VERIFIED | NOT VERIFIED | No production change by reporter |
 | Local report environment | NOT RUN | NOT RUN | No complete checkout; connector-based read; no false PASS/FAIL from missing prerequisites |
 
@@ -67,7 +67,7 @@ No qa/* or perf/* branches found. Authorship/committer identity is not proof of 
 - [PR #1](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/pull/1) — three contest stages, targets cup-of-tea-unified-contest; not a status issue.
 - [Issue #2](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/issues/2) — Agent 3 playable free entry verification.
 - [Issue #3](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/issues/3) — Whop/Replicate and December promotion; not authorization to spend.
-- No dedicated status issue selected. No comments posted.
+- [Issue #4](https://github.com/montdee573-ui/cup-of-tea-signature-move-showdown/issues/4) — owner-approved dedicated status and coordination thread.
 
 ## Team action checklist (preserve manual edits in future refreshes)
 
