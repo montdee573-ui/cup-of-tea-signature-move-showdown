@@ -110,7 +110,7 @@ export function StillCardGallery({qualified=false,leaderboard=false}:{qualified?
   },[offset,qualified,leaderboard,version]);
   return <section className="archive">
     <div className="eyebrow">{qualified?"STAGE 3":"STAGE 2"}</div>
-    <h1>{qualified?"Championship qualification":leaderboard?"Still-card leaderboard":"Free still-card voting"}</h1>
+    <h1>{qualified?"Championship qualification review":leaderboard?"Still-card leaderboard":"Free still-card voting"}</h1>
     <p>{qualified?"Review candidates: approved still cards with at least 1,000 active server-recorded likes. Official qualification requires voting-integrity review; bracket placement is not automatic.":"Like any approved card for free. No account, email, or sign-in required. One independent like per anonymous browser identifier per card. Matchup voting is separate; the still-versus-still matchup workflow is not yet released."}</p>
     <p>{qualified?"Anonymous identifiers are not proof of unique people; official eligibility remains subject to voting integrity review.":"Only independent valid card likes count toward Stage 3. Repeat requests from the same browser identifier do not add likes; this review method does not prove distinct people. No purchase is required."}</p>
     <Link href={qualified?"/gallery":"/create-still"} className="button-primary">{qualified?"Return to free voting":"Upload a free still card"}</Link>

@@ -15,3 +15,6 @@ Use review SHA 37cddfb9436c2f8d22aa796f5a2205ae5a88b929. Do not begin migrations
 | P0 release | .github/workflows/still-voting-review.yml, docs/owner-finalizations legal readiness and release checklist | Full CI plus independent acceptance against approved isolated staging; secure storage/backup, effective notices/consent and support, domain tested, owner separately authorizes merge/deploy. |
 
 Unresolved owner decisions: meaningful verified-voter definition and anti-abuse/privacy tradeoff; unique contestant identity without mandatory sign-in; official category and pathway mapping, entrant cutoff, seeding/bye policy, appeals; acceptance of decimal rounding; official prizes and design judging; original soundtrack/asset provenance and rights. Separate later decisions can be reconciled only under their own authority. Do not interpret this backlog as approval.
+
+## December 18 proposed base clarification
+The 37cddfb base above is historical. For the latest review-only proposal use 3cfdcb6dd3e43eaf0e4b96e77a55ca40809a4f52 and [December 18 acceptance checks](ACCEPTANCE-2026-12-18.md); preserve earlier checkpoint history and do not apply prior patches blindly.
