@@ -89,9 +89,11 @@ after(async () => {
   await Promise.all([
     new Promise<void>((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve());
+      server.closeAllConnections();
     }),
     new Promise<void>((resolve, reject) => {
       publicApiServer.close((error) => error ? reject(error) : resolve());
+      publicApiServer.closeAllConnections();
     }),
   ]);
 });

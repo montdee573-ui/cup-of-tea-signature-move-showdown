@@ -85,6 +85,7 @@ after(async () => {
   else process.env.REEL_STUDIO_ADMIN_PASSWORD = originalOwnerPassword;
   await new Promise<void>((resolve, reject) => {
     server.close((error) => error ? reject(error) : resolve());
+    server.closeAllConnections();
   });
 });
 

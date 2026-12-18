@@ -37,5 +37,5 @@ test("private core route: deny anonymous, default disabled, validate, synthetic 
   // Zod strips unknown keys; verify the raw response does not leak comparison fields.
   assert.deepEqual(originalRaw,original);
   assert.equal((await fetch(base+query,{method:"POST",...owner})).status,404);
- }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
+ }finally{await new Promise<void>((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeAllConnections();});}
 });
