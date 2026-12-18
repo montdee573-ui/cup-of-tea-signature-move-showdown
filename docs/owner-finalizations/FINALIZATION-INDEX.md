@@ -71,3 +71,6 @@ Dee Mont, project owner, explicitly approved both #009 and #009A for development
 
 ## Valentine's transition — December 17
 [Valentine's promotion preparation](VALENTINES-PROMOTION-2027-PLANNING.md) records December 18 Christmas close and February 14 target. No promotional activity, payment, prize, rule change or launch authorized. Scoped 009/009A tests are included in review CI; full result for this revision must be checked separately.
+
+## December 17 read-only reconciliation — pinned d0d5810
+[Report](RECONCILIATION-d0d5810-2026-12-17.md) and [acceptance gates](ACCEPTANCE-d0d5810-2026-12-17.md) record current standing review CI 50186832922 (passed) and separate private candidate CI 50186608413 (failed root typecheck). This checkpoint reconciles #001–008 only. Preserve the later #009/#009A development-only decision record but request owner reconfirmation before incorporating it into this scope. No activation or release.

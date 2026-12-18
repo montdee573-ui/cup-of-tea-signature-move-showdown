@@ -22,11 +22,14 @@ Collection retail and Gold Edition free design competition distinct. Eight categ
 ## #008 reference library
 Owner-approved Dec 14, source includes 335 candidate rows (247 animals, 88 pro athletes/performers), not generated media or verified attributions. Millions-scale requirement, no per-athlete/sport ceiling; 500+ moves per athlete in a sport possible, not quota. Distinct subject/sport/move IDs, source/rights/approval, search, archive, realistic four-second motion and animated still avatar, communication, host explanation. Animal natural movements only, no unsafe imitation; animal recreation competition not approved. Bulk import, indexed search, pagination, queues and storage are proposed implementation choices. No auto-publish.
 
-## #009
-Not approved. On-demand discovery remains outside this update. No new implementation scope authorized.
+## #009 — December 13–14 approval boundary
+On-demand discovery is outside the #001–008 controlling scope of this reconciliation. The December 17 FINALIZATION-INDEX records a later development-only decision for #009/#009A; preserve that record, but do not infer approval in this reconciliation without explicit owner reconfirmation. No trial promotion, live discovery, official scoring automation or release is authorized. The later QM-001 review-only paid path classification does not replace the free Stage 3 rules above.
 
 ## December 17 evidence boundary (proposed review addendum)
 All archived #001–008 text/catalog members match original archive Git blob hashes; #006 nontext references remain in Library. Open approval does not imply legal or production clearance. The review branch has 12 destinations, accountless browser-ID still voting, separate review matchup ballots, Stage 3 threshold query, private bracket simulation/saved judgment and output validation. These are review implementations, not official human-verified votes or 64 unique contestants, final character assets or fully implemented generators. Do not count Stage 2 moderation as qualification. The 12-day Christmas window is historical, not a new launch authorization. #009 remains outside scope. Later #010/QM records are not incorporated here. See [reconciliation](RECONCILIATION-2026-12-17.md) and [acceptance backlog](ACCEPTANCE-2026-12-17.md).
 
 ## Latest review-head clarification — proposed
 Stage 3 review qualification lists threshold-reaching candidates only, not verified human qualification or official bracket placement. The existing browser-ID scheme does not satisfy a proven unique-person standard. The 64-card preview is not proof of 64 distinct contestants. The Dec 17 rhythm trial is optional and does not establish original soundtrack provenance or character completion. See [latest reconciliation](RECONCILIATION-LATEST-2026-12-17.md).
+
+## Pinned review evidence — December 17
+See [reconciliation at d0d5810](RECONCILIATION-d0d5810-2026-12-17.md) and [proposed acceptance gates](ACCEPTANCE-d0d5810-2026-12-17.md). The standing review CI passed; the separate private candidate failed typecheck. Neither constitutes release authority.
