@@ -10,6 +10,7 @@ import studioRouter from "./studio";
 import {
   getContestResultHistoryForTest,
   getContestResultRowsForTest,
+  getUnexpectedPoolCallsForTest,
   resetContestResultRows,
   resetStudioLoginAttempts,
   setStudioLoginAttempt,
@@ -174,6 +175,20 @@ test("unauthenticated requests cannot list, create, clear, or email contest resu
   assert.doesNotMatch(await updateEmailDestination.text(), /private-results@example\.test/);
   const results = await request("/studio/contest-results", {}, true);
   assert.deepEqual((await results.json() as { results: unknown[] }).results, []);
+});
+
+test("disabled still-card routes do not reach the test database pool", async () => {
+  const previous=process.env.SIGDUEL_STILL_VOTING_ENABLED;
+  delete process.env.SIGDUEL_STILL_VOTING_ENABLED;
+  const before=getUnexpectedPoolCallsForTest();
+  try {
+    const response=await fetch(`${publicApiBaseUrl}/api/still-cards`);
+    assert.equal(response.status,503);
+    assert.equal(getUnexpectedPoolCallsForTest(),before);
+  } finally {
+    if(previous===undefined)delete process.env.SIGDUEL_STILL_VOTING_ENABLED;
+    else process.env.SIGDUEL_STILL_VOTING_ENABLED=previous;
+  }
 });
 
 test("anonymous visitors cannot read studio settings, reel history, or reel video", async () => {
