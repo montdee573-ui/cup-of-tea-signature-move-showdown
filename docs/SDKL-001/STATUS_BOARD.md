@@ -1,7 +1,7 @@
 # Cup of Tea / SigDuel — Live AI Loop Status Board
 
 **Repository:** `montdee573-ui/cup-of-tea-signature-move-showdown`  
-**Owner:** Dee Mont · **Head of Projects:** Cee Mont  
+**Owner and build mentor:** Dee Mont · **Build team:** seven AI roles  
 **Observed:** 2026-12-18T00:33:42.717Z (December 17, 2026, Chicago)  
 **Source:** standing review `cc09e63f4af90bcac7ae5d3557d0341784583bfd`  
 **Publication:** dedicated status branch; hourly change-only reporter enabled; GitHub push-triggered workflow not installed.
@@ -71,7 +71,7 @@ No qa/* or perf/* branches found. Authorship/committer identity is not proof of 
 
 ## Team action checklist (preserve manual edits in future refreshes)
 
-- [ ] Cee Mont: review status and select a dedicated issue or confirm an existing issue explicitly.
+- [ ] Seven AI build roles: report changes and blockers directly to Dee Mont via the established Issue #4 process. An independent human reviewer, when confirmed, reports separately to Dee and is not part of the build team.
 - [ ] Build/QA: determine why LOOP-002 is paused; confirm resumption with owner.
 - [ ] Build/QA: use shared CoreReviewResponseSchema to narrow unknown response JSON; preserve authorization/disabled-mode/invalid-query/method checks.
 - [ ] Build/QA: reconcile candidate divergence on isolated review branch and rerun root typecheck/build, both package tests and required browser/HTTP checks before review promotion.
