@@ -1,0 +1,14 @@
+.idle-review{display:flex;align-items:center;gap:12px;max-width:1120px;margin:12px auto;padding:8px 12px;border:1px solid rgba(88,221,236,.18);border-radius:12px;background:#101a24;color:#f5f2fb;overflow:hidden}
+.idle-review-stage{position:relative;display:flex;align-items:center;gap:8px;isolation:isolate;overflow:hidden;flex:none;pointer-events:none}
+.idle-review-stage img{object-fit:contain;display:block;position:relative;width:76px;height:76px;border-radius:8px;animation-duration:12s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-play-state:paused}
+.idle-review-riff{animation-name:idle-riff-sway}.idle-review-host{animation-name:idle-host-breathe}
+.idle-review-light{position:absolute;inset:0;background:linear-gradient(105deg,transparent,#58ddec25,transparent);animation:idle-light 14s ease-in-out infinite;animation-play-state:paused;z-index:-1}
+.idle-review[data-motion=running] .idle-review-stage>*{animation-play-state:running}
+.idle-review-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;min-width:0}
+.idle-review-controls span{color:#bac2d2}.idle-review-controls button{background:#192b3b;color:#e9fbff;border:1px solid #58ddec80;border-radius:7px;min-height:36px;padding:6px 10px}
+.idle-review-controls button:focus-visible{outline:2px solid #58ddec;outline-offset:3px}
+@keyframes idle-riff-sway{0%,100%{transform:translateY(0) rotate(0)}25%,35%{transform:translateY(-3px) rotate(-2deg)}60%,80%{transform:translateY(0) rotate(1deg)}}
+@keyframes idle-host-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.97)}}
+@keyframes idle-light{0%,100%{transform:translateX(-75%)}50%{transform:translateX(75%)}}
+@media(max-width:520px){.idle-review{margin:8px;align-items:flex-start;gap:8px}.idle-review-stage img{width:48px;height:48px}.idle-review-controls{gap:6px;flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.idle-review-stage>*{animation:none!important;transform:none!important}}
