@@ -18,7 +18,7 @@ import { RefundQueueChecks } from "../lib/refund-queue-checks";
 import { creatorMotionVideoState, resetCreatorMotionVideo } from "./creator-cards-test-storage";
 
 const CREATOR_TOKEN = "creator-link-token-for-checkout-regression-tests";
-const PRICE_USD = 9.99;
+const PRICE_USD = 2;
 
 test("payment amounts require exact base plus verified tax, not arbitrary overpayments", () => {
   assert.equal(paymentMatchesBasePrice({ subtotal: 2, tax_amount: 0.16, total: 2.16 }, 2), true);
@@ -33,6 +33,7 @@ test("payment amounts require exact base plus verified tax, not arbitrary overpa
   ]) assert.equal(paymentMatchesBasePrice(payment, 2), false);
 });
 const OWNER_ENV = [
+  "SIGDUEL_LIVE_PAYMENTS_ENABLED",
   "CREATOR_MOTION_SALES_APPROVED",
   "CREATOR_MOTION_PAYMENT_PROVIDER",
   "CREATOR_MOTION_PRICE_USD",
@@ -55,6 +56,8 @@ type SentEmail = { path: string; idempotencyKey?: string; body: Record<string, u
 let sentEmails: SentEmail[] = [];
 
 function configureOwner(planId = "plan_test"): void {
+  // Synthetic checkout only; Whop is mocked by this test suite.
+  process.env.SIGDUEL_LIVE_PAYMENTS_ENABLED = "true";
   process.env.CREATOR_MOTION_SALES_APPROVED = "true";
   process.env.CREATOR_MOTION_PAYMENT_PROVIDER = "whop";
   process.env.CREATOR_MOTION_PRICE_USD = String(PRICE_USD);
@@ -349,6 +352,9 @@ async function ownerRefundNotificationRetry(cookie = ownerCookie()): Promise<Res
 
 test("checkout stays unavailable until every owner setting is present and approved", async () => {
   const invalidSettings: Array<[string, string | undefined]> = [
+    ["SIGDUEL_LIVE_PAYMENTS_ENABLED", "false"],
+    ["SIGDUEL_LIVE_PAYMENTS_ENABLED", undefined],
+    ["CREATOR_MOTION_PRICE_USD", "9.99"],
     ["CREATOR_MOTION_SALES_APPROVED", "false"],
     ["CREATOR_MOTION_SALES_APPROVED", undefined],
     ["CREATOR_MOTION_PAYMENT_PROVIDER", "stripe"],
