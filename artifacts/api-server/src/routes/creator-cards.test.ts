@@ -10,7 +10,7 @@ import {
   creatorCardState,
   db,
   resetCreatorCardState,
-  seedCreatorMotionOrder,
+  seedCreatorMotionOrder as seedCreatorMotionOrderFixture,
 } from "./creator-cards-test-db";
 import { creatorMotionVideoUrl } from "../lib/creator-motion-generation";
 import { paymentMatchesBasePrice } from "../lib/whop-payment-amounts";
@@ -19,6 +19,13 @@ import { creatorMotionVideoState, resetCreatorMotionVideo } from "./creator-card
 
 const CREATOR_TOKEN = "creator-link-token-for-checkout-regression-tests";
 const PRICE_USD = 2;
+const LEGACY_PRICE_USD = 9.99;
+
+// Default only this synthetic suite to the current new-order price.
+// Existing historical seed defaults and stored prices remain unchanged.
+function seedCreatorMotionOrder(overrides: Parameters<typeof seedCreatorMotionOrderFixture>[0] = {}): void {
+  seedCreatorMotionOrderFixture({ priceUsd: PRICE_USD, ...overrides });
+}
 
 test("payment amounts require exact base plus verified tax, not arbitrary overpayments", () => {
   assert.equal(paymentMatchesBasePrice({ subtotal: 2, tax_amount: 0.16, total: 2.16 }, 2), true);
@@ -233,6 +240,19 @@ async function withWhop(
     await run(calls, () => checkoutCreationCount);
   } finally {
     ReplitConnectors.prototype.proxy = originalProxy;
+  }
+}
+
+async function waitForMockStart(started: Promise<void>, request: Promise<Response>, label: string): Promise<void> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      started,
+      request.then(response => { throw new Error(`${label} returned HTTP ${response.status} before reaching its mock`); }),
+      new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error(`${label} mock did not start`)), 5000); }),
+    ]);
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
   }
 }
 
@@ -561,12 +581,14 @@ test("overlapping checkouts create one Whop session and keep the winning order",
 
   await withWhop(approvedPlan(), async (calls) => {
     const firstRequest = checkout();
-    await checkoutStarted;
-
-    const secondResponse = await checkout();
-    assert.equal(secondResponse.status, 409);
-    assert.match((await secondResponse.json() as { error: string }).error, /being prepared/);
-    releaseCheckout();
+    try {
+      await waitForMockStart(checkoutStarted, firstRequest, "checkout");
+      const secondResponse = await checkout();
+      assert.equal(secondResponse.status, 409);
+      assert.match((await secondResponse.json() as { error: string }).error, /being prepared/);
+    } finally {
+      releaseCheckout();
+    }
 
     const firstResponse = await firstRequest;
     assert.equal(firstResponse.status, 200);
@@ -804,6 +826,19 @@ test("owner can issue a full Whop refund and persist the completed result", asyn
   assert.deepEqual(state.writes, ["creator_motion_orders"]);
 });
 
+test("historical paid order refunds use the recorded legacy price, not the current offer", async () => {
+  resetTestState();
+  seedCreatorMotionOrder({ priceUsd: LEGACY_PRICE_USD, refundRequestStatus: "requested", refundRequestedAt: new Date() });
+  await withWhop(approvedPlan(), async (calls) => {
+    const response = await ownerRefundDecision("refund");
+    assert.equal(response.status, 200);
+    assert.equal((await response.json() as { refundRequestStatus: string }).refundRequestStatus, "completed");
+    assert.equal(calls.filter(call => call.path.endsWith("/refund")).length, 1);
+  }, undefined, { subtotal: LEGACY_PRICE_USD, total: LEGACY_PRICE_USD }, { refundAmount: LEGACY_PRICE_USD });
+  assert.equal(creatorCardState().orders[0].priceUsd, LEGACY_PRICE_USD);
+  assert.equal(creatorCardState().orders[0].refundVerifiedAmountUsd, LEGACY_PRICE_USD);
+});
+
 test("owner refund stays open when Whop payment identity or amount does not match", async () => {
   const mismatches: Array<Record<string, unknown>> = [
     { id: "pay_other" },
@@ -838,7 +873,7 @@ test("a partial Whop refund is queued with its verified amount and can be safely
       refundVerifiedAmountUsd: number | null;
     };
     assert.equal(detected.refundRequestStatus, "partial_review");
-    assert.equal(detected.refundVerifiedAmountUsd, 2.5);
+    assert.equal(detected.refundVerifiedAmountUsd, 0.5);
     assert.deepEqual(calls.map((call) => call.method), ["GET", "POST", "GET"]);
 
     const queueResponse = await fetch(`${baseUrl}/studio/creator-refunds`, { headers: { Cookie: ownerCookie() } });
@@ -848,7 +883,7 @@ test("a partial Whop refund is queued with its verified amount and can be safely
       refundVerifiedAmountUsd: number | null;
     }>;
     assert.equal(request.refundRequestStatus, "partial_review");
-    assert.equal(request.refundVerifiedAmountUsd, 2.5);
+    assert.equal(request.refundVerifiedAmountUsd, 0.5);
 
     const unsafeRetry = await ownerRefundDecision("refund");
     assert.equal(unsafeRetry.status, 409);
@@ -863,10 +898,10 @@ test("a partial Whop refund is queued with its verified amount and can be safely
       notificationStatus: string;
     };
     assert.equal(resolved.refundRequestStatus, "partial_resolved");
-    assert.equal(resolved.refundVerifiedAmountUsd, 2.5);
+    assert.equal(resolved.refundVerifiedAmountUsd, 0.5);
     assert.equal(resolved.notificationStatus, "sent");
     assert.equal(calls.filter((call) => call.path.endsWith("/refund")).length, 1);
-    assert.match(String(sentEmails[0].body.text), /partial refund of \$2\.50 USD; this is not a full refund/);
+    assert.match(String(sentEmails[0].body.text), /partial refund of \$0\.50 USD; this is not a full refund/);
 
     const refreshedQueue = await fetch(`${baseUrl}/studio/creator-refunds`, { headers: { Cookie: ownerCookie() } });
     assert.deepEqual(await refreshedQueue.json(), []);
@@ -879,12 +914,12 @@ test("a partial Whop refund is queued with its verified amount and can be safely
       motionStatus: string;
     };
     assert.equal(creator.refundRequestStatus, "partial_resolved");
-    assert.equal(creator.refundVerifiedAmountUsd, 2.5);
+    assert.equal(creator.refundVerifiedAmountUsd, 0.5);
     assert.equal(creator.motionStatus, "unavailable");
-  }, undefined, {}, { refundAmount: 2.5 });
+  }, undefined, {}, { refundAmount: 0.5 });
   const order = creatorCardState().orders[0];
   assert.equal(order.refundRequestStatus, "partial_resolved");
-  assert.equal(order.refundVerifiedAmountUsd, 2.5);
+  assert.equal(order.refundVerifiedAmountUsd, 0.5);
   assert.equal(order.refundProcessingAt, null);
 });
 
@@ -1273,13 +1308,13 @@ test("a stale partial refund is recorded for review without another refund", asy
       refundVerifiedAmountUsd: number | null;
     }>;
     assert.equal(request.refundRequestStatus, "partial_review");
-    assert.equal(request.refundVerifiedAmountUsd, 2.5);
+    assert.equal(request.refundVerifiedAmountUsd, 0.5);
     assert.equal(calls.some((call) => call.path.endsWith("/refund")), false);
-  }, undefined, { refunded_amount: 2.5 });
+  }, undefined, { refunded_amount: 0.5 });
 
   const [order] = creatorCardState().orders;
   assert.equal(order.refundRequestStatus, "partial_review");
-  assert.equal(order.refundVerifiedAmountUsd, 2.5);
+  assert.equal(order.refundVerifiedAmountUsd, 0.5);
   assert.equal(order.refundProcessingAt, null);
 });
 
@@ -1293,12 +1328,14 @@ test("overlapping owner refund decisions can issue only one Whop refund", async 
 
   await withWhop(approvedPlan(), async (calls) => {
     const firstDecision = ownerRefundDecision("refund");
-    await refundStarted;
-    const secondResponse = await ownerRefundDecision("refund");
-    assert.equal(secondResponse.status, 409);
-    assert.equal(calls.filter((call) => call.path.endsWith("/refund")).length, 1);
-
-    releaseRefund();
+    try {
+      await waitForMockStart(refundStarted, firstDecision, "refund");
+      const secondResponse = await ownerRefundDecision("refund");
+      assert.equal(secondResponse.status, 409);
+      assert.equal(calls.filter((call) => call.path.endsWith("/refund")).length, 1);
+    } finally {
+      releaseRefund();
+    }
     const firstResponse = await firstDecision;
     assert.equal(firstResponse.status, 200);
     assert.equal((await firstResponse.json() as { refundRequestStatus: string }).refundRequestStatus, "completed");
