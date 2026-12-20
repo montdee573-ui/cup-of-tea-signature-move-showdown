@@ -1,0 +1,48 @@
+name: SigDuel DESIGN-004 idle review
+on:
+  push:
+    branches: ["review/sigduel-design-004-2026-12-17", "review/sigduel-checkout-fixture-2026-12-19", "review/sigduel-prod-003-integration-2026-12-20"]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PORT: "5173"
+      BASE_PATH: "/"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Set up Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "SIGDUEL_CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm --filter @workspace/signature-move-showdown exec playwright-core install --with-deps chromium
+          fi
+      - run: node --experimental-strip-types --test artifacts/signature-move-showdown/src/lib/idle-review.test.mjs artifacts/signature-move-showdown/src/lib/rhythm-review.test.mjs
+      - run: pnpm run typecheck
+      - run: pnpm --filter @workspace/signature-move-showdown test
+      - run: pnpm run build
+      - name: Default-off and navigation smoke
+        working-directory: artifacts/signature-move-showdown
+        run: node --test tests/idle-motion.browser.review.test.mjs tests/public-navigation.browser.review.test.mjs
+      - name: Build enabled review presentation
+        run: pnpm --filter @workspace/signature-move-showdown build
+        env:
+          VITE_SIGDUEL_IDLE_REVIEW: "true"
+      - name: Enabled idle motion desktop/mobile verification
+        working-directory: artifacts/signature-move-showdown
+        env:
+          SIGDUEL_EXPECT_IDLE: "true"
+        run: node --test tests/idle-motion.browser.review.test.mjs
+      - name: Full backend package gate
+        run: pnpm --filter @workspace/api-server test

@@ -1,7 +1,7 @@
 name: SigDuel still voting review
 on:
   push:
-    branches: ["review/sigduel-finalizations-001-008-2026-12-15"]
+    branches: ["review/sigduel-finalizations-001-008-2026-12-15", "review/sigduel-prod-003-integration-2026-12-20"]
   workflow_dispatch:
 permissions:
   contents: read

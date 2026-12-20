@@ -361,3 +361,13 @@ export {
   studioLoginAttemptsTable,
   studioReelsTable,
 };
+
+// Full-app contest-result tests import the still-card router, but must never
+// acquire a real SQL connection. Actual still-card DB tests run separately.
+let unexpectedPoolCalls=0;
+export function getUnexpectedPoolCallsForTest():number{return unexpectedPoolCalls;}
+async function rejectUnexpectedPoolCall():Promise<never>{
+  unexpectedPoolCalls+=1;
+  throw new Error("Raw SQL is not supported by the contest-results test fixture.");
+}
+export const pool={connect:rejectUnexpectedPoolCall,query:rejectUnexpectedPoolCall};
