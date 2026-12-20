@@ -829,14 +829,26 @@ test("owner can issue a full Whop refund and persist the completed result", asyn
 test("historical paid order refunds use the recorded legacy price, not the current offer", async () => {
   resetTestState();
   seedCreatorMotionOrder({ priceUsd: LEGACY_PRICE_USD, refundRequestStatus: "requested", refundRequestedAt: new Date() });
+  // A current-price mock must not be accepted for a historical order.
+  await withWhop(approvedPlan(), async (calls) => {
+    const response = await ownerRefundDecision("refund");
+    assert.equal(response.status, 409);
+    assert.deepEqual(calls.map(call => call.method), ["GET"]);
+  });
+  assert.equal(creatorCardState().orders[0].refundRequestStatus, "requested");
   await withWhop(approvedPlan(), async (calls) => {
     const response = await ownerRefundDecision("refund");
     assert.equal(response.status, 200);
     assert.equal((await response.json() as { refundRequestStatus: string }).refundRequestStatus, "completed");
+    assert.deepEqual(calls.map(call => call.method), ["GET", "POST", "GET"]);
     assert.equal(calls.filter(call => call.path.endsWith("/refund")).length, 1);
   }, undefined, { subtotal: LEGACY_PRICE_USD, total: LEGACY_PRICE_USD }, { refundAmount: LEGACY_PRICE_USD });
-  assert.equal(creatorCardState().orders[0].priceUsd, LEGACY_PRICE_USD);
-  assert.equal(creatorCardState().orders[0].refundVerifiedAmountUsd, LEGACY_PRICE_USD);
+  const order = creatorCardState().orders[0];
+  assert.equal(order.priceUsd, LEGACY_PRICE_USD);
+  assert.equal(order.refundRequestStatus, "completed");
+  assert.equal(order.refundProcessingAt, null);
+  // This field records a partial refund; a completed full refund does not populate it.
+  assert.equal(order.refundVerifiedAmountUsd, null);
 });
 
 test("owner refund stays open when Whop payment identity or amount does not match", async () => {
