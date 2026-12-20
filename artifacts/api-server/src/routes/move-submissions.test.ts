@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { request as httpRequest } from "node:http";
 import { after, before, beforeEach, test } from "node:test";
 import express, { type Request } from "express";
@@ -42,13 +46,24 @@ const app = express();
 let server: ReturnType<typeof app.listen>;
 let baseUrl: string;
 let requestNumber = 0;
+let validVideo: Buffer;
 let catalogMode: "available" | "missing" | "unavailable" = "available";
 let catalogCalls = 0;
 const originalProxy = ReplitConnectors.prototype.proxy;
 const originalSessionSecret = process.env.SESSION_SECRET;
 const originalOwnerPassword = process.env.REEL_STUDIO_ADMIN_PASSWORD;
 
+function videoFixture(seconds:number, ext:"mp4"|"mov"|"webm"|"mkv"="mp4"):Buffer {
+  const dir=mkdtempSync(join(tmpdir(),"sigduel-upload-fixture-"));
+  try{
+    const path=join(dir,"fixture."+ext);
+    execFileSync("ffmpeg",["-v","error","-y","-f","lavfi","-i","color=c=black:s=32x32:r=10","-t",String(seconds),"-c:v",ext==="webm"?"libvpx":"libx264","-threads","1",path],{timeout:10000});
+    return readFileSync(path);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+}
+
 before(async () => {
+  validVideo=videoFixture(4);
   process.env.SESSION_SECRET = "move-card-test-secret";
   process.env.REEL_STUDIO_ADMIN_PASSWORD = "move-card-test-owner";
   app.set("trust proxy", true);
@@ -204,7 +219,7 @@ test("professional-card attempts keep their card link through anonymous submissi
       "X-Submission-Metadata": metadataHeader({ ...metadataBase, professionalMoveCardId: 1 }),
       "X-Forwarded-For": "198.51.100.51",
     },
-    body: Buffer.from("video bytes for a linked professional move challenge"),
+    body: new Uint8Array(validVideo),
   });
   assert.equal(response.status, 201);
   assert.equal(moveSubmissionPersistenceState().lastInsertedSubmission?.professionalMoveCardId, 1);
@@ -219,7 +234,7 @@ test("a removed professional card cannot be used for a new participant attempt",
       "X-Submission-Metadata": metadataHeader({ ...metadataBase, professionalMoveCardId: 2 }),
       "X-Forwarded-For": "198.51.100.52",
     },
-    body: Buffer.from("video bytes for a removed professional move challenge"),
+    body: new Uint8Array(validVideo),
   });
   assert.equal(response.status, 400);
   assert.equal(moveSubmissionPersistenceState().insertCalls, 0);
@@ -506,7 +521,7 @@ test("submission accepts a merchandise ID confirmed by the live catalog", async 
       "X-Submission-Metadata": metadataHeader({ ...metadataBase, merchProductId: 42 }),
       "X-Forwarded-For": `192.0.2.${requestNumber}`,
     },
-    body: Buffer.from("test video"),
+    body: new Uint8Array(validVideo),
   });
 
   assert.equal(response.status, 201);
@@ -525,7 +540,7 @@ test("submission rejects a merchandise ID missing from the live catalog", async 
       "X-Submission-Metadata": metadataHeader({ ...metadataBase, merchProductId: 42 }),
       "X-Forwarded-For": `192.0.2.${requestNumber}`,
     },
-    body: Buffer.from("test video"),
+    body: new Uint8Array(validVideo),
   });
 
   assert.equal(response.status, 400);
@@ -547,7 +562,7 @@ test("catalog outages do not block submissions without a merchandise selection",
       "X-Submission-Metadata": metadataHeader(metadataBase),
       "X-Forwarded-For": `192.0.2.${requestNumber}`,
     },
-    body: Buffer.from("test video"),
+    body: new Uint8Array(validVideo),
   });
 
   assert.equal(response.status, 201);
@@ -566,7 +581,7 @@ test("catalog outages are reported for submissions with an unverified merchandis
       "X-Submission-Metadata": metadataHeader({ ...metadataBase, merchProductId: 42 }),
       "X-Forwarded-For": `192.0.2.${requestNumber}`,
     },
-    body: Buffer.from("test video"),
+    body: new Uint8Array(validVideo),
   });
 
   assert.equal(response.status, 503);
@@ -576,4 +591,57 @@ test("catalog outages are reported for submissions with an unverified merchandis
   assert.equal(catalogCalls, 1);
   assert.equal(moveSubmissionStorageState().saveCalls, 0);
   assert.equal(moveSubmissionPersistenceState().insertCalls, 0);
+});
+
+// The real submission router, synthetic media, mocked catalog/DB/storage.
+test("source-video route accepts 4 and 90 seconds and recognized MOV/WebM; stores only validated inputs", async () => {
+  for(const [type,body] of [
+    ["video/mp4",validVideo],
+    ["video/mp4",videoFixture(90)],
+    ["video/quicktime",videoFixture(4,"mov")],
+    ["video/webm",videoFixture(4,"webm")],
+  ] as const){
+    resetMoveSubmissionPersistenceState();resetMoveSubmissionStorageState();
+    const result=await fetch(baseUrl+"/move-submissions",{method:"POST",headers:{"Content-Type":type,"X-Submission-Metadata":metadataHeader(metadataBase),"X-Forwarded-For":"203.0.113."+(++requestNumber)},body:new Uint8Array(body)});
+    assert.equal(result.status,201,type+" "+await result.clone().text());
+    assert.equal(moveSubmissionStorageState().saveCalls,1);
+    assert.equal(moveSubmissionPersistenceState().insertCalls,1);
+    assert.equal(catalogCalls,0);
+  }
+});
+
+test("source-video route rejects 3.9/90.1 seconds, truncation, fake and mislabeled video before provider/storage/DB", async () => {
+  for(const [type,body,error] of [
+    ["video/mp4",videoFixture(3.9),"The source video must be 4–90 seconds long."],
+    ["video/mp4",videoFixture(90.1),"The source video must be 4–90 seconds long."],
+    ["video/mp4",validVideo.subarray(0,Math.floor(validVideo.length/2)),"Choose a playable MP4, WebM, or MOV video."],
+    ["video/mp4",Buffer.from("fake bytes with no actual video"),"Choose a playable MP4, WebM, or MOV video."],
+    ["video/webm",videoFixture(4,"mkv"),"Choose a playable MP4, WebM, or MOV video."],
+    ["video/quicktime",validVideo,"Choose a playable MP4, WebM, or MOV video."],
+    ["video/unsupported",validVideo,"Choose an MP4, WebM, or MOV video."],
+  ] as const){
+    const result=await fetch(baseUrl+"/move-submissions",{method:"POST",headers:{"Content-Type":type,"X-Submission-Metadata":metadataHeader({...metadataBase,merchProductId:42}),"X-Forwarded-For":"203.0.113."+(++requestNumber)},body:new Uint8Array(body)});
+    assert.equal(result.status,400,type+" "+await result.clone().text());
+    assert.deepEqual(await result.json(),{error});
+    assert.equal(moveSubmissionStorageState().saveCalls,0);
+    assert.equal(moveSubmissionPersistenceState().insertCalls,0);
+    assert.equal(catalogCalls,0);
+  }
+});
+
+test("source-video route fails closed when local decoder is unavailable, then recovers", async()=>{
+  const dir=mkdtempSync(join(tmpdir(),"sigduel-no-decoder-"));
+  const previous=process.env.PATH;
+  try{
+    process.env.PATH=dir;
+    const result=await fetch(baseUrl+"/move-submissions",{method:"POST",headers:{"Content-Type":"video/mp4","X-Submission-Metadata":metadataHeader({...metadataBase,merchProductId:42}),"X-Forwarded-For":"203.0.113."+(++requestNumber)},body:new Uint8Array(validVideo)});
+    assert.equal(result.status,503);assert.deepEqual(await result.json(),{error:"Video validation is temporarily unavailable. Please try again."});
+    assert.equal(moveSubmissionStorageState().saveCalls,0);assert.equal(moveSubmissionPersistenceState().insertCalls,0);assert.equal(catalogCalls,0);
+  }finally{
+    if(previous===undefined)delete process.env.PATH;else process.env.PATH=previous;
+    rmSync(dir,{recursive:true,force:true});
+  }
+  const recovered=await fetch(baseUrl+"/move-submissions",{method:"POST",headers:{"Content-Type":"video/mp4","X-Submission-Metadata":metadataHeader(metadataBase),"X-Forwarded-For":"203.0.113."+(++requestNumber)},body:new Uint8Array(validVideo)});
+  assert.equal(recovered.status,201);
+  assert.equal(moveSubmissionStorageState().saveCalls,1);
 });

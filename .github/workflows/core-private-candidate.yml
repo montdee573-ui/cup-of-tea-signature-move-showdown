@@ -22,6 +22,12 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Ensure local synthetic media tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version | head -n 1
       - name: Browser for review-only tests
         run: |
           if command -v google-chrome >/dev/null; then

@@ -4,6 +4,7 @@ import { after, before, test } from "node:test";
 import cookieParser from "cookie-parser";
 import express, { type Express, type Request } from "express";
 import { ReplitConnectors } from "@replit/connectors-sdk";
+import { CoreReviewResponseSchema } from "@workspace/api-zod";
 import contestResultsRouter from "./contest-results";
 import resendWebhookRouter from "./resend-webhook";
 import studioRouter from "./studio";
@@ -223,9 +224,9 @@ test("full application CORE trial requires live owner-cookie signature and expli
     }
     const valid=await fetchTrial(query,goodCookie);assert.equal(valid.status,200);assert.equal(valid.headers.get("cache-control"),"no-store");
     assert.match(valid.headers.get("vary")??"",/Cookie/i);
-    const data=await valid.json();assert.equal(data.trialOnly,true);assert.equal(data.officialResultId,null);assert.equal(data.evidence.length,2);
+    const data=CoreReviewResponseSchema.parse(await valid.json());assert.equal(data.trialOnly,true);assert.equal(data.officialResultId,null);assert.equal(data.evidence.length,2);
     const original=await fetchTrial("?mode=original&occluded=B&catalogVersion=synthetic-v1",goodCookie);assert.equal(original.status,200);
-    const originalData=await original.json();assert.equal(originalData.reference,null);assert.equal(originalData.evidence[0].status,"original-declaration");assert.equal("meanDeviationDegrees" in originalData.evidence[0],false);assert.equal(originalData.evidence[1].status,"unavailable");
+    const originalRaw:unknown=await original.json();const originalData=CoreReviewResponseSchema.parse(originalRaw);assert.deepEqual(originalRaw,originalData);assert.equal(originalData.reference,null);const declared=originalData.evidence[0];assert.ok(declared?.status==="original-declaration");assert.equal("meanDeviationDegrees" in declared,false);assert.equal(originalData.evidence[1]?.status,"unavailable");
     for(const method of ["POST","PUT","PATCH","DELETE"])assert.equal((await fetchTrial(query,goodCookie,method)).status,404,method);
     assert.equal(getUnexpectedPoolCallsForTest(),dbBefore);
   }finally{

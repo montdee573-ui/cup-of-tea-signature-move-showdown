@@ -17,6 +17,7 @@ import {
   saveMoveSubmissionVideo,
 } from "../lib/studio-object-storage";
 import { isStudioOwner } from "./studio";
+import { inspectSourceVideo } from "../lib/source-video-review";
 import {
   encodeMoveSubmissionForReview,
   parseSubmissionMetadataHeader,
@@ -137,6 +138,19 @@ router.post("/move-submissions", submissionRateLimit, validateSubmissionMetadata
   }
   if (video.length > MAX_VIDEO_BYTES) {
     res.status(413).json({ error: "This video is larger than the 100 MB limit." });
+    return;
+  }
+
+  // Reject invalid source videos before any catalog, persistence, or object-storage work.
+  const videoCheck = await inspectSourceVideo(video, contentType);
+  if (!videoCheck.ok) {
+    if (videoCheck.reason === "probe-unavailable") {
+      res.status(503).json({ error: "Video validation is temporarily unavailable. Please try again." });
+    } else if (videoCheck.reason === "duration") {
+      res.status(400).json({ error: "The source video must be 4–90 seconds long." });
+    } else {
+      res.status(400).json({ error: "Choose a playable MP4, WebM, or MOV video." });
+    }
     return;
   }
 
