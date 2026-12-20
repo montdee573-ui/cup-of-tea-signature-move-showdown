@@ -33,6 +33,7 @@ import { FreeStillUpload, StillCardGallery, IndividualStillCard, StillCardOwnerR
 import CommunityCardPage from './pages/CommunityCard';
 import ChampionshipReview from './pages/ChampionshipReview';
 import ChampionshipResultsReview from './pages/ChampionshipResultsReview';
+import CoreTrialReview from './pages/CoreTrialReview';
 import ChampionshipVoteReview from './pages/ChampionshipVoteReview';
 import Showdown from './pages/Showdown';
 import ContestResults from './pages/ContestResults';
@@ -689,7 +690,7 @@ function OwnerPromoters() {
 
 function OwnerStudio() {
   const session = useGetStudioSession({ query: { queryKey: getGetStudioSessionQueryKey(), retry: false, refetchOnWindowFocus: true } });
-  return <main className="page"><Studio />{session.data?.authenticated && <Link href="/owner/still-cards">Review uploaded still cards</Link>}</main>;
+  return <main className="page"><Studio />{session.data?.authenticated && <><Link href="/owner/still-cards">Review uploaded still cards</Link> · <Link href="/owner/core-review">S.M.I.E. / C.O.R.E. trial</Link></>}</main>;
 }
 function StillCardDetailRoute() {
   const { id = "" } = useParams<{id:string}>();
@@ -774,6 +775,7 @@ export default function App() {
     <Route path="/still-cards/:id" component={StillCardDetailRoute} />
     <Route path="/championship-vote-review/:id/:matchId">{() => <Shell><main className="page"><ChampionshipVoteReview/></main></Shell>}</Route>
     <Route path="/owner/championship-results-review">{() => <main className="page"><ChampionshipResultsReview/></main>}</Route>
+    <Route path="/owner/core-review">{() => <main className="page"><CoreTrialReview/></main>}</Route>
     <Route path="/owner/championship-review">{() => <main className="page"><ChampionshipReview/></main>}</Route>
     <Route path="/owner/still-cards">{() => <main className="page"><StillCardOwnerReview/></main>}</Route>
     <Route path="/leaderboard">{() => <Shell><main className="page"><StillCardGallery leaderboard/></main></Shell>}</Route>

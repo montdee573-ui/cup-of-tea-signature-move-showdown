@@ -193,6 +193,47 @@ test("disabled still-card routes do not reach the test database pool", async () 
   }
 });
 
+test("full application CORE trial requires live owner-cookie signature and explicit review flag; rejects writes", async () => {
+  const previous=process.env.SIGDUEL_CORE_TRIAL_ENABLED;
+  const path=publicApiBaseUrl+"/api/studio/core-review";
+  const query="?mode=recreation&occluded=none&catalogVersion=synthetic-v1";
+  const goodCookie=ownerCookie();
+  const signedCookie=(role:string,exp:number)=>{
+    const payload=Buffer.from(JSON.stringify({role,exp})).toString("base64url");
+    const signature=createHmac("sha256",SESSION_SECRET+":"+ADMIN_PASSWORD).update(payload).digest("base64url");
+    return "reel_studio_owner="+payload+"."+signature;
+  };
+  const fetchTrial=(suffix=query,cookie?:string,method="GET")=>fetch(path+suffix,{method,headers:cookie?{cookie}:{}});
+  const dbBefore=getUnexpectedPoolCallsForTest();
+  try{
+    delete process.env.SIGDUEL_CORE_TRIAL_ENABLED;
+    const denied=await fetchTrial();assert.equal(denied.status,401);assert.equal(denied.headers.get("cache-control"),"no-store");
+    const disabled=await fetchTrial(query,goodCookie);assert.equal(disabled.status,503);assert.equal(disabled.headers.get("cache-control"),"no-store");
+    process.env.SIGDUEL_CORE_TRIAL_ENABLED="true";
+    for(const cookie of [
+      undefined,
+      goodCookie.slice(0,goodCookie.indexOf(".")+1)+"invalid-signature",
+      signedCookie("owner",Date.now()-60000),
+      signedCookie("visitor",Date.now()+60000),
+    ]){
+      assert.equal((await fetchTrial(query,cookie)).status,401);
+    }
+    for(const suffix of ["?mode=bad",query+"&participantId=not-allowed",query+"&mode=original"]){
+      const response=await fetchTrial(suffix,goodCookie);assert.equal(response.status,400);assert.equal(response.headers.get("cache-control"),"no-store");
+    }
+    const valid=await fetchTrial(query,goodCookie);assert.equal(valid.status,200);assert.equal(valid.headers.get("cache-control"),"no-store");
+    assert.match(valid.headers.get("vary")??"",/Cookie/i);
+    const data=await valid.json();assert.equal(data.trialOnly,true);assert.equal(data.officialResultId,null);assert.equal(data.evidence.length,2);
+    const original=await fetchTrial("?mode=original&occluded=B&catalogVersion=synthetic-v1",goodCookie);assert.equal(original.status,200);
+    const originalData=await original.json();assert.equal(originalData.reference,null);assert.equal(originalData.evidence[0].status,"original-declaration");assert.equal("meanDeviationDegrees" in originalData.evidence[0],false);assert.equal(originalData.evidence[1].status,"unavailable");
+    for(const method of ["POST","PUT","PATCH","DELETE"])assert.equal((await fetchTrial(query,goodCookie,method)).status,404,method);
+    assert.equal(getUnexpectedPoolCallsForTest(),dbBefore);
+  }finally{
+    if(previous===undefined)delete process.env.SIGDUEL_CORE_TRIAL_ENABLED;
+    else process.env.SIGDUEL_CORE_TRIAL_ENABLED=previous;
+  }
+});
+
 test("anonymous visitors cannot read studio settings, reel history, or reel video", async () => {
   const paths = [
     "/api/studio/settings",
