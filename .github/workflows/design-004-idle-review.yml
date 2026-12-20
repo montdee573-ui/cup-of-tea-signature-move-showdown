@@ -1,7 +1,7 @@
 name: SigDuel DESIGN-004 idle review
 on:
   push:
-    branches: ["review/sigduel-design-004-2026-12-17"]
+    branches: ["review/sigduel-design-004-2026-12-17", "review/sigduel-checkout-fixture-2026-12-19"]
 permissions:
   contents: read
 jobs:
