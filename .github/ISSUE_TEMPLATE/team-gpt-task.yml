@@ -1,0 +1,45 @@
+name: Team GPT public code task
+description: Request a reviewable, non-sensitive source-code change.
+title: "[Team GPT] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. Do not include participant information, videos, private URLs, credentials, or confidential reviewer notes.
+  - type: textarea
+    id: approval
+    attributes:
+      label: Owner approval and scope
+      description: State the approved scope in a public-safe way; do not paste private approval links.
+      placeholder: Describe the approved outcome and boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: Describe observable behavior, not just implementation steps.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and prohibited actions
+      description: Include any no-spending, no-deployment, or no-production-write limits.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      description: List expected results and test commands.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public-repository safety
+      options:
+        - label: This issue contains no private participant data, media, credentials, or confidential review notes.
+          required: true
+
