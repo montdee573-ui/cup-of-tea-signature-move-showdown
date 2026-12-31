@@ -26,7 +26,9 @@ Use this list for each manual Team GPT pull request.
 
 ## Review status
 
-The current repository does not have a verified PR-only branch rule. A pull
-request convention alone does not prevent an authorized writer from pushing to
-`main`. Repository owners must review and configure any enforcement separately.
+As verified on 2026-12-31, the default branch has an active ruleset requiring a
+pull request and one approving review. Configured bypass actors can bypass some
+rules; the owner must resolve their identities and confirm a Team GPT identity
+does not inherit a bypass before relying on PR-only behavior. This ruleset does
+not grant Team GPT access.
 

@@ -30,9 +30,11 @@ GPT access.
    and remaining blockers in the pull request.
 5. Keep work pending until an authorized maintainer reviews it.
 
-This is a documented convention, not an enforced branch-protection rule. A
-repository owner must separately configure and verify GitHub rules if enforced
-PR-only writes are required.
+As verified on 2026-12-31, the repository has an active ruleset for the default
+branch that requires a pull request and one approving review. The ruleset has
+configured bypass actors. The owner must resolve their identities and verify
+that any Team GPT connection cannot use a bypass before describing access as
+PR-only. Ruleset enforcement does not itself grant Team GPT access.
 
 ## Private material
 

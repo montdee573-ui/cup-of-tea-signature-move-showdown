@@ -21,7 +21,7 @@ For each task, record:
 
 | Area | Status | Blocker |
 | --- | --- | --- |
-| Manual public-code PR workflow | Scaffold prepared for review | Not enforced by branch protection |
+| Manual public-code PR workflow | Active default-branch PR + one-review ruleset | Bypass actors need identity and access review |
 | Team GPT GitHub connection | Unverified | The Replit connection is not Team GPT access |
 | Unattended Team GPT execution | Not available | No external runner is connected |
 | Separate private repository | Not created | Owner-side repository and access setup remains |
