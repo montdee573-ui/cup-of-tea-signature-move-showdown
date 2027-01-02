@@ -6,6 +6,10 @@ Record only owner-authorized public-safe decisions. Retain original directives i
 | --- | --- | --- | --- |
 | NETWORK-OF-AGENTS-TEAM-GPT-001 | 2027-01-02 | Create the Team GPT documentation folder in the existing public SigDuel repository on a separate branch after verifying workflow safety. | Documentation only; no spending, merging, deployment or direct main writes. |
 
+| TEAM-GPT-002 | 2027-01-02 | Organize recovered completed work and approved specifications for one Signature Move Showdown application in the existing Team GPT branch. | Public-safe documentation only; no spending, merging, deployment or direct main writes. |
+
+[Approved specification crosswalk](TEAM-GPT-002-APPROVED-SPECS.md).
+
 ## Decision format
 
 - Directive ID and date

@@ -4,7 +4,8 @@ Use this register to coordinate work against the existing SigDuel application. T
 
 | ID | Scope | Owner | State | Next step |
 | --- | --- | --- | --- | --- |
-| NETWORK-OF-AGENTS-TEAM-GPT-001 | Documentation scaffold | Team GPT coordinator | Owner-approved | Verify branch contents and provide owner handoff. |
+| NETWORK-OF-AGENTS-TEAM-GPT-001 | Documentation scaffold | Team GPT coordinator | Verified deliverable | See completed assignments. |
+| TEAM-GPT-002 | Continuity index and approved-spec reconciliation | Team GPT coordinator | Owner-approved documentation | [Review consolidated registers and next actions](TEAM-GPT-002-NEXT-ACTIONS.md); no runtime changes. |
 
 ## Assignment template
 

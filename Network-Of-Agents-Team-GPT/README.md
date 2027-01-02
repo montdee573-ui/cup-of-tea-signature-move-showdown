@@ -4,6 +4,10 @@
 
 Purpose: keep development, decisions, testing and handoffs organized around one existing application. This folder is the public-facing documentation workspace, not a second app, a deployment, or an automated agent service.
 
+## Latest continuity checkpoint
+
+[TEAM-GPT-002 — One SigDuel application continuity index](10-PROJECT-INDEX/TEAM-GPT-002-CONTINUITY-INDEX.md): approved specifications, completed deliverables, test evidence, source boundaries and priority next actions. No private artifacts are copied here.
+
 ## Start here
 
 - [Team handbook](00-TEAM-HANDBOOK/README.md) — responsibilities and operating rules.

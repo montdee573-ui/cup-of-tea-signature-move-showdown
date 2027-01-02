@@ -4,6 +4,7 @@ This index is the public navigation point for the Network Of Agents Team GPT bui
 
 | Section | Path |
 | --- | --- |
+| Latest continuity checkpoint | [TEAM-GPT-002 consolidated index](TEAM-GPT-002-CONTINUITY-INDEX.md) |
 | Start | [Root README](../README.md) |
 | Team operations | [Handbook](../00-TEAM-HANDBOOK/README.md) |
 | Decisions | [Owner directives](../01-OWNER-DIRECTIVES/README.md) |
